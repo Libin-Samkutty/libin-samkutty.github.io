@@ -2,7 +2,7 @@
 layout: layouts/case-study.njk
 title: One evaluation framework, extended by data instead of forked by code
 shortTitle: One framework, extended by data
-description: How I built one evaluation framework so a new generation architecture is a new field value and a dataset, not a new codebase — and what it gated by October 2026.
+description: How I built an evaluation framework so a new generation architecture is a new field value and a dataset, not a new codebase — and what it gated by October 2026.
 outcome: One reusable evaluation framework, driven by a single field on each test case, gates four AI product lines across two generation architectures; a third architecture needs a new field value and a dataset, not a new framework.
 flagship: true
 demos:
