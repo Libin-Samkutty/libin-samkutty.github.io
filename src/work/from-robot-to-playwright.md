@@ -103,7 +103,7 @@ By late 2025 the framework's only remaining role was its original API regression
 
 The port was deliberately slow: a three-week proof of concept on the eight highest-traffic cases (hardest cases first, the same discipline as the original migration POC) folded into the shared fixture layer built for [the contract testing work](/work/contract-testing-pact/). Then both suites ran side by side in CI for a full release cycle, and only after zero divergence did the rest follow: {% metric "robot_retirement_ported" %}. It also closed a defect the suite had carried since it was built (timestamp-based data meant a negative test depended on a preceding positive test's cleanup) because each ported case now creates and tears down its own data.
 
-Separately, Robot Framework continues as the company-wide API automation base framework, which I still co-own. Retiring a tool from one platform is not a verdict on the tool.
+Separately, Robot Framework continues as the company-wide API automation base framework, which I co-owned until October 2026. Retiring a tool from one platform is not a verdict on the tool.
 
 ## Results
 
@@ -117,10 +117,10 @@ Separately, Robot Framework continues as the company-wide API automation base fr
 
 - **Measure the decay curve, not just the endpoints.** I knew the runtime was 39 minutes and a year later 65, but I did not watch it move. So I re-ran a diagnosis a trend line would have handed me months earlier. That is the argument in [threshold gates vs trend views](/writing/threshold-gates-vs-trend-views/), learned by making the mistake.
 - **Move the non-browser scenarios to the API layer before deciding to migrate, not during.** Removing them first would have shown how much of the ceiling was the framework and how much was me testing the wrong things in the wrong place.
-- **Still open: no scheduled re-evaluation of the current framework.** A tool can be right at adoption and wrong three years later, and last time I found that out by hitting a wall. "I would notice" is exactly what I would have said in 2022.
+- **Still open: no scheduled re-evaluation of the Playwright suite.** A tool can be right at adoption and wrong three years later, and last time I found that out by hitting a wall. "I would notice" is exactly what I would have said in 2022.
 - **The visual regression layer is a trade I would make again and would not extend.** {% metric "visual_regression" %}, at roughly 200–400ms per scenario. That ratio only holds at tight tolerance on a small, chosen set of screens.
 
 ## Credit
 
-The conversational suite depends on `botium-core`, whose community adoption collapsed after its 2022 acquisition. We maintain it as an internally-patched fork rather than tracking upstream: a maintenance liability I took on knowingly and would name in any conversation about that suite's future.
+The conversational suite depends on `botium-core`, whose community adoption collapsed after its 2022 acquisition. We maintained it as an internally-patched fork rather than tracking upstream: a maintenance liability I took on knowingly and would name in any conversation about that suite's future.
 

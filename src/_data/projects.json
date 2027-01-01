@@ -23,9 +23,9 @@
     {
       "id": "data-platform",
       "title": "Data platform ownership and automated validation",
-      "period": "2024–present",
+      "period": "2024–2026",
       "tech": ["BigQuery", "SQL", "Looker Studio", "Google Apps Script"],
-      "body": "The analytics function came with the sole-QA role, and it turned out to be where a large share of real defects live. Dashboards are believed. A dashboard that quietly drops a segment of users is worse than one that is obviously broken, because nobody investigates it. The work here is validating the pipeline that feeds the dashboards rather than the charts themselves: reconciling event-level pulls against reported figures, and gating the reconciliation. One attribution gap I found this way was undercounting a meaningful share of users across three markets. The events existed; they just were not being attributed to a journey, so they were absent from every rollup."
+      "body": "The analytics function came with the sole-QA role, and it turned out to be where a large share of real defects lived. Dashboards are believed. A dashboard that quietly drops a segment of users is worse than one that is obviously broken, because nobody investigates it. The work there was validating the pipeline that feeds the dashboards rather than the charts themselves: reconciling event-level pulls against reported figures, and gating the reconciliation. One attribution gap I found this way was undercounting a meaningful share of users across three markets. The events existed; they just were not being attributed to a journey, so they were absent from every rollup."
     },
     {
       "id": "security-testing",
@@ -89,23 +89,23 @@
   "whatIOwn": [
     {
       "title": "Release governance",
-      "body": "I decide what ships. Quality strategy across concurrent product lines, the entry and exit criteria for a release, and the standing authority to hold one."
+      "body": "I decided what shipped. Quality strategy across concurrent product lines, the entry and exit criteria for a release, and the standing authority to hold one."
     },
     {
       "title": "Test infrastructure",
-      "body": "Playwright, API and contract suites, the CI they run in, and the discipline to retire the ones that have stopped earning their runtime."
+      "body": "Playwright, API and contract suites, the CI they ran in, and the discipline to retire the ones that had stopped earning their runtime."
     },
     {
       "title": "Evaluation systems",
-      "body": "Golden datasets, judge design and calibration, nightly gates. The question is always the same: on what evidence do we believe this answer is safe to send?"
+      "body": "Golden datasets, judge design and calibration, nightly gates. The question was always the same: on what evidence do we believe this answer is safe to send?"
     },
     {
       "title": "Production quality signal",
-      "body": "Sampling live traffic, judging it, routing the disagreements to people who know medicine better than I do, and feeding what they find back into the datasets."
+      "body": "Sampling live traffic, judging it, routing the disagreements to people who knew medicine better than I did, and feeding what they found back into the datasets."
     },
     {
       "title": "The data platform",
-      "body": "The analytics function came with the role, and it turned out to be where a large share of real defects live. I validate the pipeline that feeds the dashboards rather than the charts, because a dashboard that quietly drops a segment of users is worse than one that is obviously broken."
+      "body": "The analytics function came with the role, and it turned out to be where a large share of real defects lived. I validated the pipeline that fed the dashboards rather than the charts, because a dashboard that quietly drops a segment of users is worse than one that is obviously broken."
     },
     {
       "title": "Performance and security",

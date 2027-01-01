@@ -3,7 +3,7 @@ layout: layouts/page.njk
 permalink: /contact/
 title: Contact
 shortTitle: Contact
-description: How to reach Libin Samkutty about senior AI quality engineering roles, evaluation system design, or anything on this site that looks wrong.
+description: How to reach Libin Samkutty about platform quality, test infrastructure, AI evaluation, or anything on this site that looks wrong.
 lede: Email is best. There is no form on this page on purpose.
 ---
 <p class="button-row">
@@ -17,16 +17,13 @@ lede: Email is best. There is no form on this page on purpose.
     <li><a href="{{ site.profiles.pypi }}" rel="noopener">PyPI</a></li>
 </ul>
 
-<h2>What I am open to</h2>
+<h2>What I like talking about</h2>
 
 <p>
-    {{ site.targetRoles | join(", ") }}. Also happy to talk about evaluation design without a role
-    attached: judge calibration, golden dataset construction, and what to do when your only
-    ground truth is a domain expert's time.
-</p>
-
-<p class="button-row">
-    <a class="button button--primary" href="mailto:{{ site.email }}">Email me about a role</a>
+    Testing platforms and distributed systems: contracts between services, suites that run in
+    parallel, and failures you can trigger on demand. Also evaluation design: judge calibration,
+    golden dataset construction, and what to do when your only ground truth is a domain expert's
+    time.
 </p>
 
 {#

@@ -128,11 +128,11 @@ export default function (eleventyConfig) {
     eleventyConfig.on("eleventy.before", () => {
         if (typeof site.experienceYears !== "string") {
             throw new Error(
-                `site.experienceYears must be a string. As a number, "4.5+" silently becomes 4.5 and drops the plus.`
+                `site.experienceYears must be a string. As a number, "5+" silently becomes 5 and drops the plus.`
             );
         }
-        if (/^4\+/.test(site.experienceYears)) {
-            throw new Error(`site.experienceYears is "4+", which is the stale figure. It is "4.5+".`);
+        if (/^4(\.5)?\+/.test(site.experienceYears)) {
+            throw new Error(`site.experienceYears is stale. It is "5+".`);
         }
 
         const publishedIds = Object.entries(metrics.items)

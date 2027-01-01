@@ -29,7 +29,7 @@ These symptoms look like timing flake and are not:
 - Fails, then passes after someone manually "cleans things up".
 - Two tests that each pass in isolation and never pass in the same run.
 
-The instinctive fix is isolation by environment: a fresh database per run, a container per worker. When you can have that, take it. Sometimes you cannot. On the platform I look after, staging and production route through different function aliases over the same underlying database and cache rather than running as separate instances. There is no clean schema to hand out per run and no realistic path to creating one. Isolation had to be designed inside shared, live infrastructure.
+The instinctive fix is isolation by environment: a fresh database per run, a container per worker. When you can have that, take it. Sometimes you cannot. On the platform I looked after, staging and production route through different function aliases over the same underlying database and cache rather than running as separate instances. There is no clean schema to hand out per run and no realistic path to creating one. Isolation had to be designed inside shared, live infrastructure.
 
 The target that fell out of that constraint turned out to be a better target generally: **after a test run, shared state is exactly what it was before.** Zero net writes.
 

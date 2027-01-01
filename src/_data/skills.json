@@ -24,29 +24,24 @@
 
   "groups": [
     {
-      "id": "ai-evaluation",
-      "name": "AI evaluation and quality",
-      "lede": "The centre of what I do. Deciding whether a generated answer is good enough to send to a person asking about their pregnancy.",
+      "id": "infrastructure",
+      "name": "Infrastructure and pipelines",
+      "lede": "Enough to own the systems my tests run on, and to be useful in a design review about them.",
       "skills": [
-        { "name": "LLM-as-a-judge design", "level": "core", "evidence": "/work/llm-judge-independence/", "note": "Judge independence, binary verdicts over floating scores, calibration against human annotation." },
-        { "name": "Golden dataset design", "level": "core", "evidence": "/work/ai-evaluation-framework/", "note": "Multilingual, stratified, versioned in git alongside the code it gates." },
-        { "name": "DeepEval", "level": "core", "evidence": "/work/ai-evaluation-framework/" },
-        { "name": "RAGAS", "level": "core", "evidence": "/work/ai-evaluation-framework/", "note": "Faithfulness and context precision as nightly CI signals, not a report nobody opens." },
-        { "name": "G-Eval custom criteria", "level": "core", "evidence": "/work/llm-judge-independence/" },
-        { "name": "Production evaluation pipelines", "level": "core", "evidence": "/work/production-evaluation-pipeline/", "note": "Anomaly-triggered sampling on live traffic, human annotation loop, alerting." },
-        { "name": "Snapshot testing for non-deterministic output", "level": "core", "evidence": "/work/snapshot-testing-nondeterministic-ai/" },
-        { "name": "Prompt regression and guardrail tuning", "level": "core", "evidence": "/work/snapshot-testing-nondeterministic-ai/" },
-        { "name": "Semantic cache correctness validation", "level": "core", "evidence": "/writing/asymmetric-thresholds/", "note": "Precision and recall gated at different thresholds, because a false hit and a miss are not the same failure." },
-        { "name": "NLP intent classification testing", "level": "core", "evidence": "/writing/decompose-by-tool-call/" },
-        { "name": "LangSmith", "level": "working" },
-        { "name": "STT provider benchmarking", "level": "working", "evidence": "/writing/aggregate-metrics-hide-the-failure/" },
-        { "name": "RAG retrieval evaluation", "level": "working", "evidence": "/writing/dont-call-it-rag/", "note": "One of the six programs I cover is RAG. I evaluate it; I did not build the retrieval architecture." }
+        { "name": "GitHub Actions", "level": "core", "evidence": "/work/from-robot-to-playwright/" },
+        { "name": "Docker", "level": "working", "note": "Containerising the test environment eliminated a class of CI breakage caused by Chrome and driver versions drifting apart." },
+        { "name": "AWS (Lambda, MSK, EC2, SQS, Parameter Store)", "level": "working", "evidence": "/work/production-evaluation-pipeline/" },
+        { "name": "Kafka", "level": "working", "evidence": "/work/production-evaluation-pipeline/" },
+        { "name": "Prometheus and Grafana", "level": "working", "evidence": "/writing/threshold-gates-vs-trend-views/" },
+        { "name": "Linux and shell", "level": "working" },
+        { "name": "CircleCI", "level": "familiar" },
+        { "name": "GCP (BigQuery, Vertex AI, Cloud Functions)", "level": "familiar" }
       ]
     },
     {
       "id": "automation",
       "name": "Test automation",
-      "lede": "Four and a half years of it, including the part where I retired two frameworks I had built.",
+      "lede": "Including the part where I retired two frameworks I had built.",
       "skills": [
         { "name": "Playwright", "level": "core", "evidence": "/work/from-robot-to-playwright/", "note": "300+ scenarios, native sharding across six runners, visual regression." },
         { "name": "Python", "level": "core", "evidence": "/work/contract-testing-pact/" },
@@ -63,24 +58,29 @@
       ]
     },
     {
-      "id": "infrastructure",
-      "name": "Infrastructure and pipelines",
-      "lede": "Enough to own the systems my tests run on, and to be useful in a design review about them.",
+      "id": "ai-evaluation",
+      "name": "AI evaluation and quality",
+      "lede": "Where most of my published work is. Deciding whether a generated answer is good enough to send to a person asking about their pregnancy.",
       "skills": [
-        { "name": "GitHub Actions", "level": "core", "evidence": "/work/from-robot-to-playwright/" },
-        { "name": "Docker", "level": "working", "note": "Containerising the test environment eliminated a class of CI breakage caused by Chrome and driver versions drifting apart." },
-        { "name": "AWS (Lambda, MSK, EC2, SQS, Parameter Store)", "level": "working", "evidence": "/work/production-evaluation-pipeline/" },
-        { "name": "Kafka", "level": "working", "evidence": "/work/production-evaluation-pipeline/" },
-        { "name": "Prometheus and Grafana", "level": "working", "evidence": "/writing/threshold-gates-vs-trend-views/" },
-        { "name": "Linux and shell", "level": "working" },
-        { "name": "CircleCI", "level": "familiar" },
-        { "name": "GCP (BigQuery, Vertex AI, Cloud Functions)", "level": "familiar" }
+        { "name": "LLM-as-a-judge design", "level": "core", "evidence": "/work/llm-judge-independence/", "note": "Judge independence, binary verdicts over floating scores, calibration against human annotation." },
+        { "name": "Golden dataset design", "level": "core", "evidence": "/work/ai-evaluation-framework/", "note": "Multilingual, stratified, versioned in git alongside the code it gates." },
+        { "name": "DeepEval", "level": "core", "evidence": "/work/ai-evaluation-framework/" },
+        { "name": "RAGAS", "level": "core", "evidence": "/work/ai-evaluation-framework/", "note": "Faithfulness and context precision as nightly CI signals, not a report nobody opens." },
+        { "name": "G-Eval custom criteria", "level": "core", "evidence": "/work/llm-judge-independence/" },
+        { "name": "Production evaluation pipelines", "level": "core", "evidence": "/work/production-evaluation-pipeline/", "note": "Anomaly-triggered sampling on live traffic, human annotation loop, alerting." },
+        { "name": "Snapshot testing for non-deterministic output", "level": "core", "evidence": "/work/snapshot-testing-nondeterministic-ai/" },
+        { "name": "Prompt regression and guardrail tuning", "level": "core", "evidence": "/work/snapshot-testing-nondeterministic-ai/" },
+        { "name": "Semantic cache correctness validation", "level": "core", "evidence": "/writing/asymmetric-thresholds/", "note": "Precision and recall gated at different thresholds, because a false hit and a miss are not the same failure." },
+        { "name": "NLP intent classification testing", "level": "core", "evidence": "/writing/decompose-by-tool-call/" },
+        { "name": "LangSmith", "level": "working" },
+        { "name": "STT provider benchmarking", "level": "working", "evidence": "/writing/aggregate-metrics-hide-the-failure/" },
+        { "name": "RAG retrieval evaluation", "level": "working", "evidence": "/writing/dont-call-it-rag/", "note": "One of the six programs I covered was RAG. I evaluated it; I did not build the retrieval architecture." }
       ]
     },
     {
       "id": "data",
       "name": "Data and analytics",
-      "lede": "The data platform function came with the sole-QA role. Most of the quality problems I find now are data problems.",
+      "lede": "The data platform function came with the sole-QA role at Nivi. A lot of the quality problems I found there were data problems.",
       "skills": [
         { "name": "SQL", "level": "core", "note": "Window functions, CTEs, geospatial predicates. Test design, not just reporting." },
         { "name": "BigQuery", "level": "core", "evidence": "/writing/audit-your-own-traffic/" },
@@ -102,10 +102,10 @@
       "id": "practice",
       "name": "Practice and leadership",
       "skills": [
-        { "name": "Quality strategy ownership", "level": "core", "note": "Sole QA across six country programs and six-plus AI product lines." },
+        { "name": "Quality strategy ownership", "level": "core", "note": "Sole QA at Nivi across six country programs and six-plus AI product lines." },
         { "name": "Release governance and sign-off gates", "level": "core" },
         { "name": "Framework retirement discipline", "level": "core", "evidence": "/work/from-robot-to-playwright/", "note": "The hard half of framework work. Retiring one I built, with a full parallel-run cycle proving zero divergence before decommissioning." },
-        { "name": "Scrum Master", "level": "working", "note": "Since April 2025, concurrently with the QA and analytics ownership." },
+        { "name": "Scrum Master", "level": "working", "note": "April 2025 to October 2026, concurrently with the QA and analytics ownership." },
         { "name": "Client-facing communication at CTO/CEO level", "level": "working" },
         { "name": "Mentoring", "level": "working", "note": "One senior engineer with no automation background and two campus recruits through a four-month programme." }
       ]

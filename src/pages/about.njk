@@ -3,34 +3,38 @@ layout: layouts/page.njk
 permalink: /about/
 title: About
 shortTitle: About
-description: "Libin Samkutty, Senior QA Automation Engineer: how he got here, what he is like to work with, and where he disagrees with the rest of testing."
-lede: I started as the person who wrote test cases. I am now the person who decides what "correct" means for a system that generates its answers.
+description: "Libin Samkutty, Quality Engineer 3 at Arctic Wolf: how he got here, what he is like to work with, and where he disagrees with the rest of testing."
+lede: I started as the person who wrote test cases. Now I test the platforms that AI and distributed systems run on.
 outline: true
 asidePartial: about-aside.njk
 ---
 <h2>What I actually do</h2>
 
 <p>
-    I am the only QA engineer on this digital health platform, which reaches
-    {% metric "monthly_users" %} in {% metric "languages" %} languages across
-    {% metric "countries" %} countries. My job is the evidence layer underneath a claim nobody can
-    make by inspection: that a generated answer is safe to send.
+    I work on the quality of platform services and developer products. I joined Arctic Wolf as a Quality Engineer 3
+    in November 2026.
 </p>
 
 <p>
-    That breaks down into three things. Golden datasets and judge design, which is how we decide
-    what good looks like before a release. Production monitoring, which is how we find out we were
-    wrong about it. And the test infrastructure underneath both: Playwright, API and contract
-    suites, and the CI they run in.
+    Before this I was the QA on a digital health platform that reaches
+    {% metric "monthly_users" %} in {% metric "languages" %} languages across
+    {% metric "countries" %} countries. The work was golden datasets and judge design, production
+    monitoring, and the test infrastructure underneath both: Playwright, API and contract suites,
+    and the CI they ran in.
+</p>
+
+<p>
+    Where I'm heading: the Ginkgo and Pytest suites that large AI and distributed systems depend
+    on. Pytest I know well. Go, Ginkgo and Kubernetes in depth are what I'm adding next.
 </p>
 
 <h2>How I got here</h2>
 
 <p>
-    Jeavio put me on Nivi in January 2022, as an intern, and never took me off it.
-    {{ timeline.roles | length }} titles since, one platform, one client, {% metric "experience_years" %}.
-    The most recent one changed nothing about the scope; the title just caught up with it. Depth
-    over breadth, and I know which of those a hiring manager is usually told to prefer.
+    Jeavio put me on Nivi in January 2022, as an intern, and kept me there until October 2026.
+    {{ timeline.roles | selectattr("client") | length }} titles, one platform, one client. The last of those changed nothing about the scope; the
+    title just caught up with it. Depth over breadth, and I know which of those a hiring manager is
+    usually told to prefer.
 </p>
 
 <p>
@@ -75,8 +79,8 @@ asidePartial: about-aside.njk
 </p>
 
 <p>
-    I have been Scrum Master since April 2025, on top of QA and analytics,
-    {% metric "scrum_master_sprints" %} of it by now. Earlier this year a ticket we needed sat
+    I was Scrum Master from April 2025, on top of QA and analytics, for
+    {% metric "scrum_master_sprints" %}. In 2026 a ticket we needed sat
     unacknowledged for three days, blocking two of my engineers, because it depended on a firewall
     change only the platform team could make. Instead of adding another comment to the ticket, I
     called their Product Owner directly, Scrum Master to Product Owner, and we agreed on a fix in
@@ -94,7 +98,7 @@ asidePartial: about-aside.njk
 
 <p>
     I am careful about attribution. Two of the largest performance improvements in the pipeline I
-    work on were other engineers' work; I built the measurement that attributed them. Where that
+    worked on were other engineers' work; I built the measurement that attributed them. Where that
     is true on this site, it says so on the same line as the number, not in a footnote.
 </p>
 
@@ -127,7 +131,7 @@ asidePartial: about-aside.njk
     discarded too quickly under AI pressure.
 </p>
 
-<h3>Contested in 2026</h3>
+<h3>Still contested</h3>
 
 <p>Where I land on the arguments still open.</p>
 
@@ -184,13 +188,5 @@ asidePartial: about-aside.njk
         </p>
     </div>
 </div>
-
-<h2>What I am looking for</h2>
-
-<p>
-    {{ site.targetRoles | join(", ") }}. The common thread is systems where a wrong answer has a
-    cost: health, finance, safety, anything regulated. I have spent {% metric "experience_years" %} learning
-    how to be specific about that cost.
-</p>
 
 <p><a href="{{ '/contact/' | url }}">Get in touch</a>, or read <a href="{{ '/work/' | url }}">the work</a>.</p>

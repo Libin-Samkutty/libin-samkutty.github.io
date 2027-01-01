@@ -6,7 +6,7 @@ description: Anomaly-triggered sampling on live traffic surfaced a clinical-safe
 outcome: Live-traffic sampling caught a clinical-safety gap that four independent offline testing layers had all missed for the same reason, and routed the fix back into the datasets that missed it.
 number: 3
 order: 3
-period: Q4 2025 – present
+period: Q4 2025 – October 2026
 roleAtTime: QA Engineer, then Senior QA Automation Engineer from June 2026
 scope: Real-time evaluation of production conversations, with a human annotation loop back into the datasets.
 stack: ["AWS MSK (Kafka)", "AWS Lambda", "AWS Glue Schema Registry", "LangSmith", "Prometheus", "Grafana", "Python", "Parameter Store"]
@@ -32,7 +32,7 @@ related:
 
 - The golden-dataset framework answered whether the pipeline passed the cases someone thought to write. It could not answer whether the pipeline worked for what users actually sent. Different questions.
 - Within two weeks of go-live, anomaly-triggered sampling surfaced a clinical-safety failure class that four independent offline layers had each missed for the same reason. Diagnosed, fixed, closed: {% metric "danger_sign_fix_time" %}.
-- The honest limitation, published as a limitation: {% metric "annotation_override_rate" %}. The judge is too conservative on non-urgent symptom mentions because the criteria do not distinguish severity.
+- The honest limitation, published as a limitation: {% metric "annotation_override_rate" %}. The judge was too conservative on non-urgent symptom mentions because the criteria do not distinguish severity.
 
 ## The problem
 
@@ -105,8 +105,8 @@ The two weeks are not the interesting number. The interesting fact is that four 
 
 - **Build the annotation loop with the pipeline, not six months after it.** The judge ran unaudited for two quarters. Nothing bad came of it, which is luck rather than design. An unaudited judge has no error bar, so every number it produced in that window is softer than it looked.
 - **Put conversation history in the event schema from the start.** The schema captures single exchanges, so a follow-up question that only makes sense given the previous turn is unjudgeable, and the judge marks some of them down for missing context the user had already supplied.
-- **Still open: {% metric "annotation_override_rate" %}.** The judge is too conservative on non-urgent symptom mentions, because the Clinical Safety criterion does not distinguish severity. The fix is a criterion separating urgent from routine, which needs the health content team to define the boundary, and that work is scheduled rather than done. I publish the number because a judge with a known, quantified bias is more useful than one whose bias nobody has measured.
-- **Still open: the anomaly thresholds are unvalidated in one direction.** I can see what they catch. I cannot see what passes all three conditions and is still wrong. The honest close is a periodic audit that judges the events the anomaly gate rejected.
+- **Still open: {% metric "annotation_override_rate" %}.** The judge was too conservative on non-urgent symptom mentions, because the Clinical Safety criterion does not distinguish severity. The fix is a criterion separating urgent from routine, which needs the health content team to define the boundary, and that work was scheduled, not done, when I left. I publish the number because a judge with a known, quantified bias is more useful than one whose bias nobody has measured.
+- **Still open: the anomaly thresholds are unvalidated in one direction.** I could see what they catch. I could not see what passes all three conditions and is still wrong. The honest close is a periodic audit that judges the events the anomaly gate rejected.
 
 ## Credit
 
