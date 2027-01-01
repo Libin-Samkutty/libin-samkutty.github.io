@@ -12,6 +12,7 @@ demos:
     url: https://github.com/Libin-Samkutty/rag-chatbot-eval
 number: 2
 order: 2
+workOrder: 5
 period: Q1 2025 – October 2026
 roleAtTime: QA Engineer, then Senior QA Automation Engineer from June 2026
 scope: Golden datasets, judge configuration, nightly CI gating, and reuse across four AI product lines on two generation architectures.
@@ -76,7 +77,7 @@ So one framework had to run against a retrieval pipeline and a classifier-plus-s
 
 One runner, one judge layer, two workflows, one results table: the architecture difference is expressed as data rather than as code branches.
 
-The principle: **what varies between programs should be a field on a test case, not a fork in the framework.** A `domain_type` field on every case declares whether it is RAG, LLM-only, deterministic classification, or adversarial/safety, and dispatch reads a declared value on the case, never a naming convention or a directory path. That decision is what made the framework reusable, and reuse is the only reason one engineer covers four programs.
+The principle: **what varies between programs should be a field on a test case, not a fork in the framework.** A `domain_type` field on every case declares whether it is RAG, LLM-only, deterministic classification, or adversarial/safety, and dispatch reads a declared value on the case, never a naming convention or a directory path. That decision is what made the framework reusable, and reuse is the only reason one engineer covered four programs as of October 2026.
 
 ## Implementation
 

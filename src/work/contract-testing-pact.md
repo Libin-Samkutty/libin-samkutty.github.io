@@ -6,6 +6,7 @@ description: A classifier refactor broke every user's journey with valid, schema
 outcome: Consumer-driven contracts catch what a schema diff cannot, a refactor that changes what a field means while leaving its shape perfectly valid.
 number: 4
 order: 4
+workOrder: 1
 period: Q4 2024 – Q4 2025
 roleAtTime: QA Engineer
 scope: Consumer-driven contracts between two independently deployed services, plus the API test layer underneath them.

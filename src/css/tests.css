@@ -2,13 +2,13 @@
   /tests/ — the published record of the suite that gates this site.
 
   Borrows the site's existing voices rather than introducing a reporting
-  aesthetic: `.record`'s mono labels, the chart's figure frame, the ordinary
+  aesthetic: `.record`'s labels, the chart's figure frame, the ordinary
   table styles. It should read as a page of this site that happens to be a
   report, not as an embedded dashboard.
 
   Every colour is a token. The pass and fail states use the existing signal
   tokens rather than introducing green and red, for the same reason the rest of
-  the site does not: the accent lavender fails as text at 2.72:1, and a state
+  the site does not: a decorative fill is not a text colour, and a state
   that is only a colour is not a state every reader can see. The verdict carries
   the word "Passed" or "Failed" too, and so does every row that has a state.
 */
@@ -18,25 +18,23 @@
 .run-status {
     margin-block: var(--space-l);
     padding: var(--space-m);
-    border-radius: var(--radius-s);
-    border-inline-start: 2px solid var(--color-border-strong);
-    background-color: var(--color-surface-sunken);
+    border-radius: var(--radius-l);
+    border-block-start: 4px solid var(--color-border-strong);
+    background-color: var(--color-surface);
 }
 
 .run-status.is-pass {
-    border-inline-start-color: var(--color-accent);
+    border-block-start-color: var(--color-pass);
 }
 
 .run-status.is-fail {
-    border-inline-start-color: var(--color-signal);
+    border-block-start-color: var(--color-signal);
 }
 
 .run-status__verdict {
-    font-family: var(--font-mono);
-    font-size: var(--step-1);
-    font-weight: var(--weight-semibold);
-    letter-spacing: var(--tracking-wide);
-    text-transform: uppercase;
+    font-family: var(--font-display);
+    font-size: var(--step-3);
+    font-weight: var(--weight-heavy);
     line-height: var(--leading-tight);
 }
 
@@ -61,15 +59,12 @@
     gap: var(--space-m);
     margin-block: var(--space-l);
     padding-block: var(--space-m);
-    border-block: var(--hairline);
+    border-block: var(--rule);
 }
 
 .run-summary dt {
-    font-family: var(--font-mono);
     font-size: var(--step--2);
     font-weight: var(--weight-semibold);
-    letter-spacing: var(--tracking-wide);
-    text-transform: uppercase;
     color: var(--color-text-subtle);
     margin-block-end: var(--space-3xs);
 }
@@ -79,25 +74,28 @@
 }
 
 .run-summary__figure {
-    font-family: var(--font-mono);
+    font-family: var(--font-display);
     font-size: var(--step-3);
-    font-weight: var(--weight-semibold);
+    font-weight: var(--weight-heavy);
     letter-spacing: var(--tracking-tight);
     line-height: var(--leading-tight);
     font-variant-numeric: tabular-nums;
 }
 
 .run-summary__meta {
-    font-family: var(--font-mono);
     font-size: var(--step--2);
     color: var(--color-text-subtle);
+}
+
+/* Scrolls the table before it squeezes the sentences into a ribbon. */
+.run-purpose {
+    min-inline-size: 16rem;
 }
 
 /* The second line in a table cell, for the pair of viewports a suite runs at. */
 .run-projects {
     display: block;
     margin-block-start: var(--space-3xs);
-    font-family: var(--font-mono);
     font-size: var(--step--2);
     color: var(--color-text-subtle);
 }
@@ -139,7 +137,6 @@
   scalable, and legible at any zoom.
 */
 .chart__now {
-    font-family: var(--font-mono);
     font-weight: var(--weight-semibold);
     color: var(--color-text);
     font-variant-numeric: tabular-nums;

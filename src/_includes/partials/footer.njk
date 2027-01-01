@@ -1,5 +1,17 @@
 {# Footer. Carries the demoted nav items and the profiles. #}
 <footer class="site-footer">
+    {# The homepage's one call to action. Case studies carry their own. #}
+    {% if bodyClass == "home" %}
+    <div class="wrap site-footer__cta" id="contact">
+        <p class="site-footer__statement">{{ home.footer.statement }}</p>
+        <div class="site-footer__actions">
+            <a class="button button--primary" href="mailto:{{ site.email }}">Email me</a>
+            <a href="{{ site.profiles.linkedin }}" rel="me noopener">LinkedIn</a>
+            <a href="{{ site.profiles.github }}" rel="me noopener">GitHub</a>
+        </div>
+    </div>
+    {% endif %}
+
     <div class="wrap site-footer__inner">
         <nav class="site-footer__nav" aria-label="Footer">
             <ul class="site-footer__list">
@@ -12,12 +24,14 @@
             </ul>
         </nav>
 
+        {% if bodyClass != "home" %}
         <ul class="site-footer__profiles">
-            <li><a href="mailto:{{ site.email }}">{{ site.email }}</a></li>
+            <li><a class="site-footer__mail" href="mailto:{{ site.email }}">{{ site.email }}</a></li>
             <li><a href="{{ site.profiles.linkedin }}" rel="me noopener">LinkedIn</a></li>
             <li><a href="{{ site.profiles.github }}" rel="me noopener">GitHub</a></li>
             <li><a href="{{ site.profiles.pypi }}" rel="noopener">PyPI</a></li>
         </ul>
+        {% endif %}
 
         {# `data-volatile` marks text that changes without any design change, so
            the visual suite can mask it. Without that, editing site.lastUpdated —

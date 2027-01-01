@@ -6,6 +6,7 @@ description: Anomaly-triggered sampling on live traffic surfaced a clinical-safe
 outcome: Live-traffic sampling caught a clinical-safety gap that four independent offline testing layers had all missed for the same reason, and routed the fix back into the datasets that missed it.
 number: 3
 order: 3
+workOrder: 3
 period: Q4 2025 – October 2026
 roleAtTime: QA Engineer, then Senior QA Automation Engineer from June 2026
 scope: Real-time evaluation of production conversations, with a human annotation loop back into the datasets.

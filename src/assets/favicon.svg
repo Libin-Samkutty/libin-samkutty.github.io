@@ -6,18 +6,18 @@
 
       Geometric rather than a monogram: two initials are unreadable at 16px, and
       an emoji is not a mark. This is an L set as a corner rule — the same
-      hairline the site uses to build every surface — with the lavender accent
+      hairline the site uses to build every surface — with the amber accent
       squared off against it.
     -->
     <style>
-        .ground { fill: #131A2A; }
-        .rule   { stroke: #C4B5FD; }
-        .accent { fill: #A78BFA; }
+        .ground { fill: #14213A; }
+        .rule   { stroke: #EDF1F5; }
+        .accent { fill: #F5A524; }
 
         @media (prefers-color-scheme: dark) {
-            .ground { fill: #1B2438; }
-            .rule   { stroke: #C4B5FD; }
-            .accent { fill: #C4B5FD; }
+            .ground { fill: #2A3752; }
+            .rule   { stroke: #EDF1F5; }
+            .accent { fill: #F5A524; }
         }
     </style>
 

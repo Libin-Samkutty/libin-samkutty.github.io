@@ -1,11 +1,8 @@
 /*
   Site chrome and the homepage components.
 
-  Body text defaults to the serif reading face (base.css), so every interface
-  element below — nav, buttons, the toggle, footer links — sets IBM Plex Sans
-  explicitly rather than inheriting it. Anything that is a short uppercase
-  label, a date or a count sets IBM Plex Mono explicitly for the same reason,
-  in the other direction.
+  Headings and large figures take the display face; everything else inherits the
+  body face from base.css.
 
   Flat single-class BEM throughout. `is-` classes are state written by site.js;
   `data-` attributes are behaviour hooks. Neither is renamed here, because
@@ -34,7 +31,6 @@
     border-start-end-radius: 0;
     border-end-start-radius: var(--radius-s);
     border-end-end-radius: var(--radius-s);
-    font-family: var(--font-display);
     text-decoration: none;
     font-size: var(--step--1);
     font-weight: var(--weight-medium);
@@ -85,17 +81,14 @@
 
 .site-header__name {
     font-family: var(--font-display);
-    font-size: var(--step-0);
-    font-weight: var(--weight-semibold);
+    font-size: var(--step-1);
+    font-weight: var(--weight-bold);
     letter-spacing: var(--tracking-tight);
 }
 
 .site-header__role {
-    font-family: var(--font-mono);
     font-size: var(--step--2);
     color: var(--color-text-subtle);
-    letter-spacing: var(--tracking-wide);
-    text-transform: uppercase;
 }
 
 /* ---------------------------------------------------------------- nav toggle */
@@ -105,12 +98,11 @@
     align-items: center;
     gap: var(--space-2xs);
     padding: var(--space-2xs) var(--space-xs);
-    border: 1px solid var(--color-border-interactive);
+    border: 2px solid var(--color-border-interactive);
     border-radius: var(--radius-s);
     color: var(--color-text);
-    font-family: var(--font-display);
     font-size: var(--step--1);
-    font-weight: var(--weight-medium);
+    font-weight: var(--weight-semibold);
 }
 
 /*
@@ -156,6 +148,17 @@
 .nav-toggle[aria-expanded="true"] .nav-toggle__bars::after {
     translate: 0 0;
     rotate: -45deg;
+}
+
+@media (max-width: 23.99em) {
+    .nav-toggle__label {
+        position: absolute;
+        inline-size: 1px;
+        block-size: 1px;
+        overflow: hidden;
+        clip-path: inset(50%);
+        white-space: nowrap;
+    }
 }
 
 /* ---------------------------------------------------------------- nav */
@@ -210,14 +213,17 @@
     display: block;
     padding: var(--space-2xs) 0;
     color: var(--color-text);
-    font-family: var(--font-display);
     text-decoration: none;
     font-size: var(--step-0);
     font-weight: var(--weight-medium);
+
+    /* The underline is a background so it can grow from the left. */
+    background: linear-gradient(var(--color-accent), var(--color-accent)) 0 100% / 0 2px no-repeat;
+    transition: background-size var(--duration-slow) var(--ease-out);
 }
 
 .site-nav__link:hover {
-    color: var(--color-accent-text);
+    background-size: 100% 2px;
 }
 
 /*
@@ -228,6 +234,7 @@
 .site-nav__link[aria-current] {
     color: var(--color-accent-text);
     font-weight: var(--weight-semibold);
+    background-size: 100% 2px;
 }
 
 /* Body scroll lock while the drawer is open. */
@@ -250,7 +257,6 @@
     border-radius: var(--radius-pill);
     background: none;
     color: var(--color-text-subtle);
-    font-family: var(--font-mono);
     font-size: var(--step--2);
     cursor: pointer;
 }
@@ -266,9 +272,9 @@
     display: inline-flex;
     align-items: center;
     justify-content: center;
-    inline-size: 2.25rem;
-    block-size: 2.25rem;
-    border: 1px solid var(--color-border-interactive);
+    inline-size: 2.5rem;
+    block-size: 2.5rem;
+    border: 2px solid var(--color-border-interactive);
     border-radius: var(--radius-s);
     color: var(--color-text);
 }
@@ -362,7 +368,7 @@ html:not(.js) .theme-toggle {
 
     .site-nav__link {
         font-size: var(--step--1);
-        padding: 0;
+        padding: var(--space-3xs) 0;
     }
 }
 
@@ -370,16 +376,15 @@ html:not(.js) .theme-toggle {
 
 .site-footer {
     margin-block-start: var(--space-2xl);
-    border-block-start: var(--hairline);
-    background-color: var(--color-surface-sunken);
     padding-block: var(--space-xl);
-    font-family: var(--font-display);
     font-size: var(--step--1);
 }
 
 .site-footer__inner {
     display: grid;
-    gap: var(--space-m);
+    gap: var(--space-l);
+    padding-block-start: var(--space-xl);
+    border-block-start: var(--rule);
 }
 
 .site-footer__list,
@@ -388,7 +393,31 @@ html:not(.js) .theme-toggle {
     padding: 0;
     display: flex;
     flex-wrap: wrap;
-    gap: var(--space-2xs) var(--space-m);
+    align-items: center;
+    gap: var(--space-xs) var(--space-m);
+    font-weight: var(--weight-semibold);
+}
+
+.site-footer a {
+    color: var(--color-text);
+}
+
+.site-footer__profiles .site-footer__mail {
+    display: inline-block;
+    padding: var(--space-xs) var(--space-m);
+    border-radius: var(--radius-m);
+    background-color: var(--color-surface-inverse);
+    color: var(--color-text-inverse);
+    text-decoration: none;
+    overflow-wrap: anywhere;
+    transition:
+        translate var(--duration-base) var(--ease-spring),
+        background-color var(--duration-base) var(--ease-standard);
+}
+
+.site-footer__profiles .site-footer__mail:hover {
+    translate: 0 calc(-1 * var(--lift-shift));
+    background-color: var(--color-accent-text);
 }
 
 .site-footer__meta {
@@ -396,254 +425,13 @@ html:not(.js) .theme-toggle {
     flex-wrap: wrap;
     gap: var(--space-2xs) var(--space-m);
     color: var(--color-text-subtle);
-    font-family: var(--font-mono);
     font-size: var(--step--2);
-    padding-block-start: var(--space-s);
-    border-block-start: var(--hairline);
-}
-
-@media (min-width: 64em) {
-    .site-footer__inner {
-        grid-template-columns: repeat(2, minmax(0, 1fr));
-        gap: var(--space-l) var(--space-xl);
-    }
-
-    .site-footer__list,
-    .site-footer__profiles {
-        flex-direction: column;
-        gap: var(--space-3xs);
-    }
-
-    .site-footer__meta {
-        grid-column: 1 / -1;
-    }
-}
-
-/* ================================================================ hero */
-
-/*
-  The hero has three background layers behind the portrait, in this order:
-
-  1. A dot grid at 4% opacity. It reads as graph paper rather than as texture,
-     which is the only decorative element on the site that is allowed to exist
-     purely because it looks like the subject matter — an instrument reads its
-     measurements against a grid.
-  2. A teal radial glow positioned behind the head. This is the one place the
-     accent earns its keep at scale: it separates a dark jacket from a
-     near-black ground, which would otherwise merge into an unreadable
-     silhouette in dark mode.
-  3. A feathered bottom mask on the portrait itself. Without it the photo ends in
-     a straight horizontal cut through the jacket and reads as something pasted
-     onto the page.
-
-  All three are painted with `background-image` and `mask-image`, so none of them
-  can shift layout, and the LCP element is untouched.
-*/
-.hero {
-    padding-block: var(--space-xl) var(--space-2xl);
-    position: relative;
-    isolation: isolate;
-    overflow: clip;
-}
-
-.hero::before {
-    content: "";
-    position: absolute;
-    inset: 0;
-    z-index: -1;
-    pointer-events: none;
-
-    background-image:
-        radial-gradient(circle at 1px 1px, var(--color-text) 1px, transparent 0);
-    background-size: 32px 32px;
-    opacity: 0.04;
-
-    /* Fades out toward the bottom so the grid does not collide with the hairline
-       above the evidence list, which is doing structural work and should not
-       have to compete with decoration. */
-    mask-image: linear-gradient(to bottom, #000 30%, transparent 92%);
-}
-
-/*
-  Sized and placed in the portrait's own grid cell rather than the section's, so
-  it stays behind the head when the layout goes single-column and the portrait
-  moves to the top.
-*/
-.hero__portrait::before {
-    content: "";
-    position: absolute;
-    z-index: -1;
-    inset-block-start: -8%;
-    inset-inline: -20%;
-    aspect-ratio: 1;
-    pointer-events: none;
-
-    /*
-      The two themes need different strengths, and not by a little. Against
-      near-black the glow has to carry enough light to lift the jacket off the
-      ground. Against near-white the same value renders as a grey disc with a
-      visible edge — the eye reads a boundary long before it reads a light
-      source. A third of the dark value, with the falloff pushed most of the way
-      to the edge, is the point where it stops being a shape.
-    */
-    background-image: radial-gradient(
-        circle closest-side,
-        light-dark(
-            color-mix(in oklab, var(--teal-500) 11%, transparent),
-            color-mix(in oklab, var(--teal-500) 30%, transparent)
-        ),
-        transparent 88%
-    );
-
-    /* The glow is a lighting effect, not a shape. Blurring it removes the
-       banding a raw radial-gradient shows across a large flat area, and takes
-       the last of the edge off. */
-    filter: blur(36px);
-}
-
-.hero__inner {
-    display: grid;
-    gap: var(--space-l);
-    align-items: center;
-}
-
-.hero__eyebrow {
-    font-family: var(--font-mono);
-    font-size: var(--step--2);
-    font-weight: var(--weight-medium);
-    letter-spacing: var(--tracking-wide);
-    text-transform: uppercase;
-    color: var(--color-text-subtle);
-    margin-block-end: var(--space-s);
-}
-
-/*
-  Capped near 18ch so the sentence breaks into three or four strong lines rather
-  than running the full container. This is the LCP element on the homepage and it
-  is deliberately not revealed, not faded and not transitioned.
-*/
-.hero__title {
-    font-size: var(--step-5);
-    max-inline-size: var(--measure-title);
-    margin-block-end: var(--space-m);
-}
-
-/*
-  18ch is right while the headline is the only thing on the screen. Once the
-  hero is sharing the first screen with the evidence rows it costs a line: at
-  1920 the claim broke across four, and the fourth was "person ever sees them."
-  22ch takes it to three without touching the type size, which is what was
-  actually doing the work.
-*/
-@media (min-width: 64em) {
-    .hero__title {
-        max-inline-size: 22ch;
-    }
-}
-
-.hero__lede {
-    font-size: var(--step-1);
-    line-height: var(--leading-normal);
-    color: var(--color-text-muted);
-    max-inline-size: 52ch;
-}
-
-/* Same fix as .page__lede (article.css) and for the same reason: --step-1
-   drops below a 45-character line at narrow widths before the column has
-   room to grow. */
-@media (max-width: 48em) {
-    .hero__lede {
-        font-size: var(--step-0);
-    }
-}
-
-.hero__actions {
-    display: flex;
-    flex-wrap: wrap;
-    gap: var(--space-s);
-    margin-block-start: var(--space-l);
-}
-
-.hero__portrait {
-    order: -1;
-    max-inline-size: 20rem;
-    position: relative;
-}
-
-.hero__portrait img {
-    inline-size: 100%;
-    block-size: auto;
-
-    /* The feather. The photo is cut at the waist, and a straight edge there
-       reads as a mistake — the eye looks for the rest of the body and finds a
-       ruled line instead. Dissolving the last eighth into the page removes the
-       question. Kept shallow: any deeper and the jacket loses the shoulders that
-       carry the palette. */
-    mask-image: linear-gradient(to bottom, #000 78%, transparent 98%);
-}
-
-/*
-  48em, not 64em: the site's own tablet boundary everywhere else (site.js's
-  nav matchMedia, tokens.css). Below this the hero used to stay single-column
-  with the portrait ordered first, which meant the eyebrow, H1, lede and both
-  CTAs all landed below a full-height portrait — at 768px the fold closed
-  before the lede; at 390px the H1 itself was cut mid-sentence. Switching to
-  two columns here, same as desktop, lets the copy lead at tablet width too.
-*/
-@media (min-width: 48em) {
-    .hero__inner {
-        grid-template-columns: minmax(0, 1.15fr) minmax(0, 0.85fr);
-        gap: var(--space-l);
-
-        /* Centering a shorter portrait against a taller text column drops its
-           top edge below the headline's. Top-aligning puts the two where a
-           reader's eye actually lands first. */
-        align-items: start;
-    }
-
-    .hero__portrait {
-        order: 0;
-        max-inline-size: 16rem;
-        justify-self: end;
-    }
-}
-
-@media (min-width: 64em) {
-    /*
-      Was `--space-2xl --space-3xl`, which is 96px above and 128px below. On a
-      900px viewport that padding plus a four-line headline filled the entire
-      first screen with the hero and nothing else — no evidence, no work, no
-      reason to keep scrolling except faith. A hero is an introduction, not a
-      splash screen, so it now gives back 64px and the evidence rows clear the
-      fold.
-    */
-    .hero {
-        padding-block: var(--space-xl) var(--space-l);
-    }
-
-    .hero__inner {
-        gap: var(--space-xl);
-    }
-
-    .hero__portrait {
-        max-inline-size: none;
-    }
-}
-
-/*
-  The hero is not a `.section`, so the rule that zeroes a section's top padding
-  after another section does not match it, and the evidence rows were paying
-  the hero's bottom padding and their own top padding back to back — 160px of
-  nothing between the buttons and the first figure.
-*/
-.hero + .section {
-    padding-block-start: var(--space-l);
 }
 
 /* ================================================================ buttons */
 
 /* Shared by every high-intent moment that pairs a primary and a ghost
-   button: the hero, the homepage closing CTA, a case study's closing CTA. */
+   button: a case study's closing CTA, the contact page. */
 .button-row {
     display: flex;
     flex-wrap: wrap;
@@ -655,17 +443,17 @@ html:not(.js) .theme-toggle {
     align-items: center;
     justify-content: center;
     gap: var(--space-2xs);
-    padding: var(--space-2xs) var(--space-m);
-    border-radius: var(--radius-s);
-    border: 1px solid transparent;
-    font-family: var(--font-display);
+    padding: var(--space-xs) var(--space-m);
+    border-radius: var(--radius-m);
+    border: 2px solid transparent;
     font-size: var(--step--1);
-    font-weight: var(--weight-medium);
-    line-height: 1.5;
+    font-weight: var(--weight-semibold);
+    line-height: 1.3;
     text-decoration: none;
     transition:
-        translate var(--duration-fast) var(--ease-out),
-        opacity var(--duration-fast) var(--ease-standard);
+        translate var(--duration-base) var(--ease-spring),
+        background-color var(--duration-base) var(--ease-standard),
+        color var(--duration-base) var(--ease-standard);
 }
 
 .button:hover {
@@ -682,17 +470,18 @@ html:not(.js) .theme-toggle {
 }
 
 .button--primary:hover {
-    opacity: 0.9;
+    background-color: var(--color-accent-text);
 }
 
 .button--ghost {
-    border-color: var(--color-border-interactive);
+    border-color: var(--color-text);
     color: var(--color-text);
 }
 
 .button--ghost:hover {
-    border-color: var(--color-accent-text);
-    color: var(--color-accent-text);
+    background-color: var(--color-surface-inverse);
+    border-color: var(--color-surface-inverse);
+    color: var(--color-text-inverse);
 }
 
 /* ================================================================ evidence record */
@@ -707,7 +496,7 @@ html:not(.js) .theme-toggle {
 
 .evidence__item {
     padding-block: var(--space-m);
-    border-block-start: var(--hairline);
+    border-block-start: var(--rule);
 }
 
 .evidence__item:first-child {
@@ -716,7 +505,6 @@ html:not(.js) .theme-toggle {
 }
 
 .evidence__grade {
-    font-family: var(--font-mono);
     font-size: var(--step--2);
     line-height: var(--leading-normal);
     color: var(--color-text-subtle);
@@ -725,8 +513,6 @@ html:not(.js) .theme-toggle {
 .evidence__grade .grade__label {
     display: inline-block;
     font-weight: var(--weight-medium);
-    letter-spacing: var(--tracking-wide);
-    text-transform: uppercase;
     color: var(--color-text-muted);
 }
 
@@ -747,11 +533,20 @@ html:not(.js) .theme-toggle {
 }
 
 .evidence__value {
-    font-family: var(--font-mono);
+    font-family: var(--font-display);
     font-size: var(--step-3);
-    font-weight: var(--weight-semibold);
+    font-weight: var(--weight-heavy);
     letter-spacing: var(--tracking-tight);
     line-height: var(--leading-tight);
+}
+
+.evidence__value .metric__hedge,
+.evidence__value .metric__basis,
+.evidence__value .metric__credit {
+    font-family: var(--font-body);
+    font-size: var(--step--1);
+    font-weight: var(--weight-regular);
+    letter-spacing: 0;
 }
 
 .evidence__label {
@@ -861,307 +656,451 @@ html:not(.js) .theme-toggle {
 
 .gate__item {
     padding: var(--space-m);
-    border: var(--hairline);
-    border-inline-start-width: 3px;
+    border-radius: var(--radius-l);
+    border-block-start: 4px solid;
+    background-color: var(--color-surface);
 }
 
 .gate__tag {
     display: inline-block;
     margin-inline-end: var(--space-2xs);
-    font-family: var(--font-mono);
-    font-size: var(--step--2);
-    font-weight: var(--weight-semibold);
-    letter-spacing: var(--tracking-wide);
-    text-transform: uppercase;
+    font-size: var(--step--1);
+    font-weight: var(--weight-bold);
 }
 
 .gate__item--pass {
-    border-inline-start-color: var(--color-accent);
+    border-block-start-color: var(--color-pass);
 }
 
 .gate__item--pass .gate__tag {
-    color: var(--color-accent-text);
+    color: var(--color-pass);
 }
 
 .gate__item--fail {
-    border-inline-start-color: var(--color-signal);
+    border-block-start-color: var(--color-signal);
 }
 
 .gate__item--fail .gate__tag {
     color: var(--color-signal-text);
 }
 
-/* ================================================================ cards */
+/* ================================================================ blocks */
 
-.card-list {
-    list-style: none;
-    padding: 0;
-    display: grid;
-    gap: var(--space-m);
+/* A page is a run of blocks, each opened by a display heading. */
+.block {
+    padding-block-start: var(--space-3xl);
 }
 
-@media (min-width: 48em) {
-    .card-list {
-        grid-template-columns: repeat(2, minmax(0, 1fr));
-        gap: var(--space-l);
-    }
+.page__header + .block {
+    padding-block-start: var(--space-xl);
+}
 
-    /* Exactly 3 items, always (the homepage's featured case studies and its
-       latest-posts list): the 2-column stage above can never balance an odd
-       count, so this skips it, same reasoning as .grid--three. */
-    .card-list--three {
-        grid-template-columns: repeat(1, minmax(0, 1fr));
-    }
+.block-title {
+    font-size: var(--step-4);
+}
+
+.block__intro {
+    max-inline-size: var(--measure);
+    margin-block-start: var(--space-s);
+}
+
+/* A dark band that stays dark in both themes. */
+.band-desk {
+    background-color: var(--color-desk);
+    color: var(--color-on-desk);
+}
+
+.band-desk :focus-visible {
+    outline-color: var(--color-signal);
+}
+
+.panel {
+    padding: var(--space-m);
+    border-radius: var(--radius-l);
+    background-color: var(--color-surface);
+}
+
+/* ================================================================ two columns */
+
+.with {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: var(--space-l) var(--space-xl);
+    align-items: start;
+}
+
+.with > h2,
+.with__head > h2,
+.page__body .with > h2,
+.page__body .with__head > h2 {
+    margin-block-start: 0;
+}
+
+.with > div > * + * {
+    margin-block-start: var(--space-s);
+}
+
+.with > .rows,
+.with__body > :first-child,
+.with__body > .rows {
+    margin-block-start: 0;
+}
+
+.with__body > :first-child > h3:first-child {
+    margin-block-start: 0;
+}
+
+.with__head > * + * {
+    margin-block-start: var(--space-s);
+}
+
+.with > .with__body > * + * {
+    margin-block-start: var(--space-m);
+}
+
+.with > .with__body > h3:not(:first-child) {
+    margin-block-start: var(--space-l);
+}
+
+/* A table or other data takes the whole band under its heading. */
+.with__full {
+    grid-column: 1 / -1;
+    min-inline-size: 0;
+}
+
+/* Ruled like the résumé's sections, so each heading starts on its own line. */
+.doc--bar .with:first-child,
+.doc--bar .level-key + .with {
+    padding-block-start: 0;
+}
+
+.doc--bar .with + .with {
+    margin-block-start: var(--space-xl);
+    padding-block-start: var(--space-xl);
+    border-block-start: var(--rule);
 }
 
 @media (min-width: 60em) {
-    .card-list--three {
-        grid-template-columns: repeat(3, minmax(0, 1fr));
+    .with {
+        grid-template-columns: minmax(0, 1fr) minmax(0, 1.5fr);
+    }
+
+    .with > .with__body {
+        grid-column: 2;
     }
 }
 
-@media (min-width: 64em) {
-    .card-list--posts {
-        grid-template-columns: repeat(3, minmax(0, 1fr));
+/* ================================================================ brings and next */
+
+.brings {
+    display: grid;
+    gap: var(--space-l) var(--space-xl);
+    margin-block-start: var(--space-l);
+}
+
+.brings__title {
+    font-size: var(--step-2);
+}
+
+.brings p {
+    margin-block-start: var(--space-2xs);
+    max-inline-size: var(--measure);
+}
+
+.heading-next {
+    display: grid;
+    gap: var(--space-xs) var(--space-xl);
+    align-items: center;
+    margin-block-start: var(--space-xl);
+    padding: var(--space-m);
+    border-radius: var(--radius-l);
+    background-color: var(--color-surface);
+}
+
+.heading-next__title {
+    font-family: var(--font-display);
+    font-size: var(--step-3);
+    font-weight: var(--weight-bold);
+    line-height: var(--leading-tight);
+}
+
+@media (min-width: 60em) {
+    .brings {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .heading-next {
+        grid-template-columns: minmax(0, 1fr) minmax(0, 1.5fr);
+        padding: var(--space-l);
     }
 }
 
-.card {
-    display: flex;
-    flex-direction: column;
-    gap: var(--space-2xs);
+/* ================================================================ rows */
+
+.rows {
+    margin-block-start: var(--space-m);
+    padding: 0;
+    border-block-end: var(--rule);
+    list-style: none;
 }
 
-.card__eyebrow {
+/* `max-inline-size` undoes the prose measure where rows sit in a page body. */
+.rows li {
+    max-inline-size: none;
+    border-block-start: var(--rule);
+}
+
+.rows__link {
+    position: relative;
+    isolation: isolate;
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) 1.75rem;
+    align-items: center;
+    gap: var(--space-3xs) var(--space-l);
+    padding-block: var(--space-m);
+    color: var(--color-text);
+    text-decoration: none;
+}
+
+.rows__link::before {
+    content: "";
+    position: absolute;
+    z-index: -1;
+    inset: 0;
+    border-radius: var(--radius-m);
+    background-color: var(--color-surface-inverse);
+    transform: scaleY(0);
+}
+
+.rows__title {
+    grid-column: 1;
+    margin-block: 0;
+    font-family: var(--font-display);
+    font-size: var(--step-2);
+    font-weight: var(--weight-bold);
+    line-height: var(--leading-tight);
+}
+
+.rows__head,
+.rows__summary {
+    grid-column: 1;
+}
+
+.rows__meta {
     display: flex;
     flex-wrap: wrap;
-    gap: var(--space-2xs) var(--space-s);
-    font-family: var(--font-mono);
-    font-size: var(--step--2);
-    font-weight: var(--weight-medium);
-    letter-spacing: var(--tracking-wide);
-    text-transform: uppercase;
+    gap: var(--space-3xs) var(--space-s);
+    margin-block-end: var(--space-2xs);
     color: var(--color-text-subtle);
+    font-size: var(--step--1);
+    font-weight: var(--weight-semibold);
 }
 
-.card__title {
-    font-size: var(--step-1);
-}
-
-.card__title a {
-    color: inherit;
-    text-decoration-color: color-mix(in oklab, var(--color-accent) 70%, transparent);
-    text-decoration-thickness: 1px;
-    text-underline-offset: 0.16em;
-}
-
-.card__title a:hover {
+.rows__flag {
     color: var(--color-accent-text);
 }
 
-/*
-  The scan-first reader's answer, sitting between the hook title and the
-  fuller body copy so both a skim and a read are served without flattening
-  the title itself into generic problem/solution phrasing.
-*/
-.card__outcome {
-    color: var(--color-text-muted);
+.rows__summary > * + * {
+    margin-block-start: var(--space-2xs);
+}
+
+.rows__summary p {
+    max-inline-size: var(--measure);
+}
+
+.rows__lead {
+    font-weight: var(--weight-semibold);
+}
+
+.rows svg {
+    grid-column: 2;
+    grid-row: 1 / span 2;
+    inline-size: 1.75rem;
+    block-size: 1.75rem;
+    fill: none;
+    stroke: currentcolor;
+    stroke-width: 2.5;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+}
+
+.rows--writing .rows__link {
+    padding-block: var(--space-s);
+}
+
+.rows--writing .rows__title {
+    font-family: var(--font-body);
+    font-size: var(--step-1);
     font-weight: var(--weight-medium);
-    max-inline-size: var(--measure);
 }
 
-.card__body {
-    color: var(--color-text-muted);
-    max-inline-size: var(--measure);
-}
-
-.card__meta {
-    margin-block-start: auto;
-    padding-block-start: var(--space-2xs);
-    font-family: var(--font-mono);
-    font-size: var(--step--1);
-    color: var(--color-text-subtle);
-}
-
-/* A bordered card for things that are a destination. Padding and a hairline —
-   the depth is the space, not a shadow. */
-.card--case-study,
-.card--post {
-    position: relative;
-    border: var(--hairline);
-    border-radius: var(--radius-s);
-    background-color: var(--color-surface);
-    padding: var(--space-m);
-    transition: border-color var(--duration-base) var(--ease-standard);
-}
-
-.card--case-study:hover,
-.card--post:hover {
-    border-color: var(--color-border-interactive);
+.rows--writing svg {
+    grid-row: 1;
 }
 
 /*
-  There is exactly one link in each of these cards (the title), so extending
-  its hit area to the card's own bounds is unambiguous: a screen reader still
-  sees one link named for the title, and a pointer user can click anywhere in
-  the card. `position: relative` above on `.card--case-study`/`.card--post` is
-  what this positions against, not the `<h3>` in between, which sets no
-  position of its own.
+  Rows that hold more than one thing to say. The title is the only link that
+  names the row, stretched over it with ::before, because ::after belongs to the
+  external-link arrow in utilities.css. Padding is constant, so the text does
+  not re-wrap under the pointer.
 */
-.card--case-study .card__title a::after,
-.card--post .card__title a::after {
+.rows--rich .rows__link {
+    align-items: start;
+    column-gap: var(--space-s);
+    margin-inline: calc(-1 * var(--space-s));
+    padding-inline: var(--space-s);
+}
+
+/* On a phone only the title shares the line with the arrow. */
+.rows--rich:not(.rows--writing) .rows__summary {
+    grid-column: 1 / -1;
+}
+
+.rows--rich:not(.rows--writing) svg {
+    grid-row: 1;
+}
+
+.rows--rich.rows--writing .rows__title {
+    font-size: var(--step-0);
+}
+
+.rows--rich.rows--writing .rows__summary {
+    font-size: var(--step--1);
+}
+
+@media (min-width: 24em) {
+    .rows--rich.rows--writing .rows__title {
+        font-size: var(--step-1);
+    }
+}
+
+.rows--rich .rows__title a {
+    color: inherit;
+    text-decoration: none;
+}
+
+.rows__title a::before {
     content: "";
     position: absolute;
     inset: 0;
 }
 
-/*
-  The one entry a hiring manager evaluating AI-evaluation work should read
-  first. A colour change on a border most readers never consciously notice,
-  paired with a labelled eyebrow flag that says the actual reason: content,
-  not decoration.
-*/
-.card--flagship {
-    border-color: var(--color-accent);
+/* Anything else that can be clicked sits above the stretched title. */
+.rows__meta a,
+.rows .email-copy {
+    position: relative;
+    z-index: 1;
 }
 
-.card--flagship:hover {
-    border-color: var(--color-accent-text);
+.rows .email-copy {
+    font-family: var(--font-body);
+    font-weight: var(--weight-medium);
 }
 
-.card__flag {
-    color: var(--color-accent-text);
-}
-
-/* An unbordered card for things that are a statement. A single accent rule at
-   the top instead of a box. */
-.card--plain {
-    border-block-start: 2px solid var(--color-accent);
-    padding-block-start: var(--space-s);
-    background: none;
-}
-
-/* ================================================================ numbered list */
-
-/*
-  Selected work and the archive both read as a numbered list rather than a card
-  grid — content that is genuinely a ranked or dated sequence, which is the one
-  case the frontend-design brief calls out numbered markers as earning their
-  keep rather than decorating.
-*/
-
-.numbered-list {
-    list-style: none;
-    padding: 0;
-    counter-reset: numbered-list;
-}
-
-.numbered-list__item {
-    counter-increment: numbered-list;
-    display: grid;
-    grid-template-columns: var(--rail-width) minmax(0, 1fr);
-    gap: var(--space-3xs) var(--space-m);
-    padding-block: var(--space-l);
-    border-block-start: var(--hairline);
-}
-
-.numbered-list__item:first-child {
-    border-block-start: none;
-    padding-block-start: 0;
-}
-
-.numbered-list__item::before {
-    content: counter(numbered-list, decimal-leading-zero);
-    font-family: var(--font-mono);
-    font-size: var(--step--1);
-    color: var(--color-text-subtle);
-}
-
-.numbered-list__eyebrow {
-    font-family: var(--font-mono);
-    font-size: var(--step--2);
-    letter-spacing: var(--tracking-wide);
-    text-transform: uppercase;
-    color: var(--color-text-subtle);
-}
-
-.numbered-list__title {
-    font-size: var(--step-1);
-    margin-block-start: var(--space-3xs);
-}
-
-.numbered-list__title a {
-    color: inherit;
-}
-
-.numbered-list__body {
-    margin-block-start: var(--space-2xs);
-    color: var(--color-text-muted);
-    max-inline-size: var(--measure);
-}
-
-@media (max-width: 47.99em) {
-    .numbered-list__item {
-        grid-template-columns: minmax(0, 1fr);
+@media (hover: hover) {
+    .rows__link:hover {
+        padding-inline: var(--space-m);
+        color: var(--color-text-inverse);
     }
 
-    .numbered-list__item::before {
+    .rows--rich .rows__link:hover {
+        padding-inline: var(--space-s);
+    }
+
+    .rows__link:hover * {
+        color: inherit;
+    }
+
+    .rows__link:hover :focus-visible {
+        outline-color: currentcolor;
+    }
+
+    .rows__link:hover::before {
+        transform: none;
+    }
+
+    .rows__link:hover svg {
+        translate: 6px 0;
+    }
+}
+
+@media (min-width: 60em) {
+    .rows--split .rows__link {
+        column-gap: var(--space-l);
+        grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr) 1.75rem;
+    }
+
+    .rows--split .rows__summary,
+    .rows--rich.rows--split .rows__summary {
+        grid-column: 2;
+        grid-row: 1;
+    }
+
+    .rows--split svg {
+        grid-column: 3;
         grid-row: 1;
     }
 }
 
-/* ================================================================ definition list */
+@media (prefers-reduced-motion: no-preference) {
+    .rows__link {
+        transition:
+            padding 400ms var(--ease-out),
+            color 250ms;
+    }
 
-/*
-  "What I own" as a hairline-ruled definition list rather than a card grid —
-  short statements read faster as a list than as boxes the eye has to scan
-  independently.
-*/
+    .rows__link::before {
+        transition: transform 350ms var(--ease-out);
+    }
 
-.definition-list {
-    display: grid;
-    gap: 0;
+    .rows svg {
+        transition: translate 400ms var(--ease-spring);
+    }
 }
 
-/*
-  Six items in a single column is most of a screen on its own. Two columns at
-  60em halves that without turning the list back into cards. Both items in the
-  first row lose their rule the way a single column's first item does, so the
-  top edge of the list stays clean.
-*/
-.definition-list--columns {
-    column-gap: var(--space-xl);
+/* ================================================================ ledger */
+
+/* Ruled like rows, for records that are read rather than clicked through. */
+.ledger {
+    margin-block-start: var(--space-m);
+    padding: 0;
+    border-block-end: var(--rule);
+    list-style: none;
+}
+
+.ledger > li {
+    display: grid;
+    max-inline-size: none;
+    gap: var(--space-s) var(--space-xl);
+    align-items: start;
+    padding-block: var(--space-l);
+    border-block-start: var(--rule);
+    scroll-margin-block-start: var(--header-height);
+}
+
+.ledger__title {
+    margin-block-start: 0;
+    margin-block-end: var(--space-2xs);
+    font-size: var(--step-2);
+}
+
+.ledger__body > * + * {
+    margin-block-start: var(--space-s);
+}
+
+.ledger__body p {
+    max-inline-size: var(--measure);
+}
+
+.ledger__note {
+    color: var(--color-text-subtle);
+    font-size: var(--step--1);
 }
 
 @media (min-width: 60em) {
-    .definition-list--columns {
-        grid-template-columns: repeat(2, 1fr);
+    .ledger > li {
+        grid-template-columns: minmax(0, 1fr) minmax(0, 1.5fr);
     }
-
-    .definition-list--columns .definition-list__item:nth-child(-n + 2) {
-        border-block-start: none;
-        padding-block-start: 0;
-    }
-}
-
-.definition-list__item {
-    padding-block: var(--space-m);
-    border-block-start: var(--hairline);
-}
-
-.definition-list__item:first-child {
-    border-block-start: none;
-    padding-block-start: 0;
-}
-
-.definition-list__term {
-    font-size: var(--step-1);
-}
-
-.definition-list__description {
-    margin-block-start: var(--space-2xs);
-    color: var(--color-text-muted);
-    max-inline-size: var(--measure);
 }
 
 /* ================================================================ timeline */
@@ -1169,8 +1108,8 @@ html:not(.js) .theme-toggle {
 .timeline {
     list-style: none;
     padding: 0;
-    margin-inline-start: var(--space-2xs);
-    border-inline-start: var(--hairline-strong);
+    margin-inline-start: 9px;
+    border-inline-start: 4px solid var(--color-border);
 }
 
 .timeline__item {
@@ -1186,35 +1125,33 @@ html:not(.js) .theme-toggle {
 .timeline__item::before {
     content: "";
     position: absolute;
-    inset-inline-start: -4.5px;
-    inset-block-start: 0.55em;
-    inline-size: 8px;
-    block-size: 8px;
+    inset-inline-start: -13px;
+    inset-block-start: 0.1em;
+    inline-size: 22px;
+    block-size: 22px;
     border-radius: 50%;
-    background-color: var(--color-bg);
-    border: 1.5px solid var(--color-border-interactive);
+    background-color: var(--color-accent);
+    border: 5px solid var(--color-bg);
 }
 
 /*
-  The current role. The dot fills and the period goes semibold — and the period
-  itself already reads "… – present", so the state is in the text before it is in
-  the colour.
+  The current role. The dot turns amber and grows — and the period itself already
+  reads "… – present", so the state is in the text before it is in the colour.
 */
 .timeline__item--current::before {
-    background-color: var(--color-accent);
-    border-color: var(--color-accent-text);
+    inset-inline-start: -17px;
+    inline-size: 30px;
+    block-size: 30px;
+    background-color: var(--color-signal);
 }
 
 .timeline__item--current .timeline__period {
-    font-weight: var(--weight-semibold);
     color: var(--color-text);
 }
 
 .timeline__period {
-    font-family: var(--font-mono);
     font-size: var(--step--2);
-    letter-spacing: var(--tracking-wide);
-    text-transform: uppercase;
+    font-weight: var(--weight-semibold);
     color: var(--color-text-subtle);
 }
 
@@ -1229,17 +1166,9 @@ html:not(.js) .theme-toggle {
 }
 
 /*
-  Horizontal, once there is room.
-
-  Five career markers stacked vertically cost about 400px of the homepage
-  inside a 51ch column, for five short date-and-label pairs. Laid along the
-  band the same five read left to right, which is also the direction the dates
-  run, and cost about a quarter of that.
-
-  The spine rotates with it: the rule moves from the inline start to the block
-  start and the dots sit on it. `auto-fit` rather than `repeat(5, …)` because
-  the markers come from timeline.json and a sixth one should not need a CSS
-  change to land correctly.
+  Horizontal, once there is room: the same markers read left to right, the
+  direction the dates run. `auto-fit` rather than a fixed count because the
+  markers come from timeline.json.
 */
 @media (min-width: 64em) {
     .timeline {
@@ -1247,8 +1176,9 @@ html:not(.js) .theme-toggle {
         grid-template-columns: repeat(auto-fit, minmax(11rem, 1fr));
         gap: var(--space-l);
         margin-inline-start: 0;
+        margin-block-start: 13px;
         border-inline-start: none;
-        border-block-start: var(--hairline-strong);
+        border-block-start: 4px solid var(--color-border);
     }
 
     .timeline__item {
@@ -1262,36 +1192,12 @@ html:not(.js) .theme-toggle {
 
     .timeline__item::before {
         inset-inline-start: 0;
-        inset-block-start: -4.5px;
+        inset-block-start: -13px;
     }
-}
 
-/* ================================================================ other systems */
-
-.other-systems {
-    list-style: none;
-    padding: 0;
-    display: grid;
-    gap: var(--space-l);
-}
-
-/*
-  2 columns, not 3: these items carry more per-item content (eyebrow, chips,
-  body, up to three meta lines) than a case-study or post card, so 6 items
-  read better as 3 rows of 2 than 2 rows of 3.
-*/
-@media (min-width: 60em) {
-    .other-systems {
-        grid-template-columns: repeat(2, minmax(0, 1fr));
+    .timeline__item--current::before {
+        inset-block-start: -17px;
     }
-}
-
-.other-systems__item {
-    border-block-start: var(--hairline);
-    padding-block-start: var(--space-m);
-    display: flex;
-    flex-direction: column;
-    gap: var(--space-2xs);
 }
 
 /* ================================================================ stub pages */
@@ -1313,20 +1219,21 @@ html:not(.js) .theme-toggle {
     padding-block: var(--space-3xl);
 }
 
-.redirect-page h1,
-.error-page h1 {
-    font-size: var(--step-3);
+.redirect-page h1 {
+    font-size: var(--step-4);
     margin-block-end: var(--space-m);
 }
 
-.redirect-page p + p,
-.error-page p + p,
-.error-page ul {
+.redirect-page p + p {
     margin-block-start: var(--space-s);
 }
 
-.error-page li + li {
-    margin-block-start: var(--space-2xs);
+.error-page h1 {
+    margin-block-end: var(--space-m);
+}
+
+.error-page .with p {
+    max-inline-size: var(--measure);
 }
 
 /* ================================================================ touch */
@@ -1343,7 +1250,6 @@ html:not(.js) .theme-toggle {
     .site-nav__link,
     .site-footer__list a,
     .site-footer__profiles a,
-    .contact-list a,
     .capability__evidence,
     .email-copy {
         min-block-size: 44px;
@@ -1351,7 +1257,8 @@ html:not(.js) .theme-toggle {
         align-items: center;
     }
 
-    .theme-toggle {
+    .theme-toggle,
+    .nav-toggle {
         min-inline-size: 44px;
     }
 

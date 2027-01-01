@@ -1,0 +1,39 @@
+{
+  "_meta": {
+    "purpose": "The three cases on the homepage. Figures are written as {metric_id} and rendered by the `figures` filter, so a number still comes only from metrics.json.",
+    "source": "contract-testing-pact case study, threshold-gates-vs-trend-views post, and vault://projects.md#PROJ-030 for the cache case."
+  },
+
+  "title": "Every check passed. Would you ship it?",
+  "intro": "Three real ones from my work. Make the call, then see what the checks missed.",
+
+  "cases": [
+    {
+      "id": "refactor",
+      "tab": "The refactor",
+      "title": "A refactored service returns perfectly valid JSON.",
+      "checks": ["Valid JSON", "Matches the schema", "No fields removed"],
+      "verdict": "One field kept its shape and changed its meaning.",
+      "explanation": "The service reading it had no route for the new value, so safety messages would have gone to the default one. A contract test I wrote from the reader's side stopped it before staging.",
+      "link": { "url": "/work/contract-testing-pact/", "label": "Read about the contract" }
+    },
+    {
+      "id": "nightly",
+      "tab": "The nightly run",
+      "title": "The nightly load test reads {nudge_p95_latest}, under its {nudge_p95_gate} limit.",
+      "checks": ["Tonight's run passed", "So did the five before it", "Nothing odd in any report"],
+      "verdict": "Five runs earlier it was {nudge_p95_baseline}.",
+      "explanation": "A limit only judges tonight. I put the runs on a trend chart and the slope was obvious. A database query had stopped using its index.",
+      "link": { "url": "/writing/threshold-gates-vs-trend-views/", "label": "Read about limits and trends" }
+    },
+    {
+      "id": "cache",
+      "tab": "The cache",
+      "title": "A service redeploys and connects to its cache.",
+      "checks": ["Deploy succeeded", "Cache address resolves", "Cache returns answers"],
+      "verdict": "It was another country's cache.",
+      "explanation": "The address was real, just the wrong one, so messages were matched against another language's cache. A reply from it proved only that something was there. I moved the addresses into config that CI checks before merge.",
+      "link": { "url": "/work/#cache-endpoint-config", "label": "Read about the cache" }
+    }
+  ]
+}

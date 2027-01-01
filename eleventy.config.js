@@ -156,6 +156,13 @@ export default function (eleventyConfig) {
 
     eleventyConfig.addShortcode("metric", (id, options) => renderMetric(id, options ?? {}));
 
+    // For copy held in _data, which cannot call a shortcode. `{metric_id}` in a
+    // string renders exactly as {% metric "metric_id" %} would, with the same
+    // build-time failures.
+    eleventyConfig.addFilter("figures", (text) =>
+        escapeHtml(text).replace(/\{([a-z0-9_]+)\}/g, (_, id) => renderMetric(id))
+    );
+
     // The value alone, no wrapper and no hedge. For attributes, JSON-LD and titles.
     eleventyConfig.addShortcode("metricValue", (id) => {
         const metric = metrics.items[id];
@@ -647,14 +654,6 @@ export default function (eleventyConfig) {
     // in fifteen seconds" scan does not turn into twelve repositories. /skills/
     // and /work/ render the full list; only the résumé filters it.
     eleventyConfig.addFilter("resumeFeatured", (projects) => projects.filter((project) => project.resumeFeatured));
-
-    // Flattens skills.groups into one ordered list of Core skill names, for
-    // the résumé's scannable header — the "Core capabilities" section below
-    // it needs the group structure to attribute each skill, the scan block
-    // just needs the names.
-    eleventyConfig.addFilter("coreSkillNames", (groups) =>
-        groups.flatMap((group) => group.skills.filter((skill) => skill.level === "core").map((skill) => skill.name))
-    );
 
     /**
      * Resolves a page's `related` front matter against the built pages, so the

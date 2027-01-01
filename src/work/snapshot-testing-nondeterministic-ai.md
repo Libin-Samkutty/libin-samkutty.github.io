@@ -9,6 +9,7 @@ demos:
     url: https://github.com/Libin-Samkutty/prompt-regression-tester
 number: 5
 order: 5
+workOrder: 6
 period: October 2024 – May 2025
 roleAtTime: QA Engineer
 scope: Prompt-version regression for the classification prompts, extended to journey configs and outbound message templates.

@@ -1,0 +1,17 @@
+<section class="block" aria-labelledby="platform-title">
+    <div class="wrap">
+        <h2 class="block-title" id="platform-title">{{ home.platform.title }}</h2>
+        <div class="brings">
+            {% for item in home.platform.items %}
+            <div class="brings__item">
+                <h3 class="brings__title">{{ item.title }}</h3>
+                <p>{{ item.body }} <a href="{{ item.link.url | url }}">{{ item.link.label }}</a></p>
+            </div>
+            {% endfor %}
+        </div>
+        <div class="heading-next">
+            <h3 class="heading-next__title">{{ home.platform.next.title }}</h3>
+            <p>{{ home.platform.next.body }}</p>
+        </div>
+    </div>
+</section>

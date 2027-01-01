@@ -1,82 +1,48 @@
 /*
   Element defaults, the typographic rhythm, and the prose measure.
 
-  Three faces, three jobs. IBM Plex Sans carries headings and the display
-  register — set at one weight (600) with tight tracking, because the design's
-  boldness is spent on the evidence record, not on display type. IBM Plex Serif
-  is the reading face: long-form case-study and post prose, set at the loose
-  leading a serif earns back. IBM Plex Mono is the instrument register — every
-  number, grade, date and eyebrow label, so the data reads as measured rather
-  than typeset.
+  Two faces. Bricolage Grotesque carries headings and large figures, heavy and
+  tightly tracked. Instrument Sans carries everything else, labels and numbers
+  included. Monospace is for code, and comes from the system.
 */
 
 /* ---------------------------------------------------------------- webfonts */
 
 /*
-  Self-hosted, Latin-subset. Sans ships as a single variable file (one axis,
-  weight); Serif and Mono ship two static weights each because
-  @fontsource/ibm-plex-{serif,mono} has no variable build. `font-display: swap`
-  is safe here only because the fallbacks below are metric-matched — without
-  them, swap is a guaranteed layout shift.
+  Self-hosted, Latin-subset, variable weight. `font-display: swap` is safe here
+  only because the fallbacks below are metric-matched — without them, swap is a
+  guaranteed layout shift.
 */
 
 @font-face {
-    font-family: "IBM Plex Sans";
-    src: url("/assets/fonts/ibm-plex-sans-var.woff2") format("woff2");
-    font-weight: 100 700;
+    font-family: "Bricolage Grotesque";
+    src: url("/assets/fonts/bricolage-grotesque-var.woff2") format("woff2");
+    font-weight: 200 800;
     font-style: normal;
     font-display: swap;
 }
 
 @font-face {
-    font-family: "IBM Plex Serif";
-    src: url("/assets/fonts/ibm-plex-serif-400.woff2") format("woff2");
-    font-weight: 400;
+    font-family: "Instrument Sans";
+    src: url("/assets/fonts/instrument-sans-var.woff2") format("woff2");
+    font-weight: 400 700;
     font-style: normal;
     font-display: swap;
 }
 
 @font-face {
-    font-family: "IBM Plex Serif";
-    src: url("/assets/fonts/ibm-plex-serif-400-italic.woff2") format("woff2");
-    font-weight: 400;
+    font-family: "Instrument Sans";
+    src: url("/assets/fonts/instrument-sans-italic-var.woff2") format("woff2");
+    font-weight: 400 700;
     font-style: italic;
     font-display: swap;
 }
 
-@font-face {
-    font-family: "IBM Plex Serif";
-    src: url("/assets/fonts/ibm-plex-serif-600.woff2") format("woff2");
-    font-weight: 600;
-    font-style: normal;
-    font-display: swap;
-}
-
-@font-face {
-    font-family: "IBM Plex Mono";
-    src: url("/assets/fonts/ibm-plex-mono-400.woff2") format("woff2");
-    font-weight: 400;
-    font-style: normal;
-    font-display: swap;
-}
-
-@font-face {
-    font-family: "IBM Plex Mono";
-    src: url("/assets/fonts/ibm-plex-mono-600.woff2") format("woff2");
-    font-weight: 600;
-    font-style: normal;
-    font-display: swap;
-}
-
 /*
-  Metric-matched fallbacks. `size-adjust`, `ascent-override` and
-  `descent-override` are each derived from the real metrics of the webfont and
-  its local fallback — xAvgCharWidth ratio for size-adjust, then the webfont's
-  own ascent/descent divided by that ratio — not eyeballed. This is what makes
-  the swap invisible: the fallback's line box matches the webfont's, so text
-  reflows to the same height and CLS from the font swap is zero rather than
-  merely small. Re-derive all three if the font files in /assets/fonts/ are
-  ever rebuilt.
+  Metric-matched fallbacks. `size-adjust` is the webfont's width over Arial's on
+  the same sentence, and the overrides are the webfont's own ascent and descent
+  divided by it, all read from Chromium's canvas metrics. Re-derive them if the
+  font files in /assets/fonts/ are ever rebuilt.
 
   Note the generic keywords in the stacks in tokens.css are UNQUOTED. `'serif'`
   in quotes is a request for a family literally named "serif", which does not
@@ -84,29 +50,21 @@
 */
 
 @font-face {
-    font-family: "IBM Plex Sans Fallback";
+    font-family: "Bricolage Grotesque Fallback";
+    src: local("Arial Bold"), local("Arial-BoldMT"), local("Liberation Sans Bold");
+    font-weight: 500 800;
+    size-adjust: 102.87%;
+    ascent-override: 90.4%;
+    descent-override: 26.25%;
+    line-gap-override: 0%;
+}
+
+@font-face {
+    font-family: "Instrument Sans Fallback";
     src: local("Arial"), local("Helvetica Neue"), local("Liberation Sans");
-    size-adjust: 120.75%;
-    ascent-override: 84.89%;
-    descent-override: 22.77%;
-    line-gap-override: 0%;
-}
-
-@font-face {
-    font-family: "IBM Plex Serif Fallback";
-    src: local("Georgia"), local("Times New Roman"), local("Liberation Serif");
-    size-adjust: 140.02%;
-    ascent-override: 73.2%;
-    descent-override: 19.64%;
-    line-gap-override: 0%;
-}
-
-@font-face {
-    font-family: "IBM Plex Mono Fallback";
-    src: local("Consolas"), local("SFMono-Regular"), local("Liberation Mono");
-    size-adjust: 109.13%;
-    ascent-override: 93.92%;
-    descent-override: 25.2%;
+    size-adjust: 102.06%;
+    ascent-override: 95.04%;
+    descent-override: 24.49%;
     line-gap-override: 0%;
 }
 
@@ -142,20 +100,22 @@ main:focus-visible {
 
 h1,
 h2,
-h3 {
-    font-family: var(--font-display);
-    font-weight: var(--weight-semibold);
-    line-height: var(--leading-tight);
-    letter-spacing: var(--tracking-tight);
-    color: var(--color-text);
-}
-
+h3,
 h4,
 h5,
 h6 {
     font-family: var(--font-display);
-    font-weight: var(--weight-semibold);
+    font-weight: var(--weight-bold);
     line-height: var(--leading-snug);
+    color: var(--color-text);
+    text-wrap: balance;
+}
+
+h1,
+h2 {
+    font-weight: var(--weight-heavy);
+    line-height: var(--leading-display);
+    letter-spacing: var(--tracking-display);
 }
 
 h1 {
@@ -168,7 +128,8 @@ h2 {
 
 h3 {
     font-size: var(--step-1);
-    line-height: var(--leading-snug);
+    line-height: var(--leading-tight);
+    letter-spacing: var(--tracking-tight);
 }
 
 h4 {
@@ -181,7 +142,7 @@ a {
     color: var(--color-accent-text);
     text-decoration-line: underline;
     text-decoration-thickness: 1px;
-    text-underline-offset: 0.18em;
+    text-underline-offset: 0.22em;
     text-decoration-color: color-mix(in oklab, currentcolor 40%, transparent);
     transition: text-decoration-color var(--duration-fast) var(--ease-standard);
 }
@@ -191,8 +152,8 @@ a:hover {
 }
 
 :focus-visible {
-    outline: 2px solid var(--color-focus);
-    outline-offset: 2px;
+    outline: 3px solid var(--color-focus);
+    outline-offset: 3px;
     border-radius: var(--radius-xs);
 }
 
@@ -259,12 +220,12 @@ hr {
 
 :is(.page__body, .case-study__body, .post__body) h2 {
     margin-block-start: var(--space-xl);
-    font-size: var(--step-2);
+    font-size: var(--step-3);
 }
 
 :is(.page__body, .case-study__body, .post__body) h3 {
     margin-block-start: var(--space-l);
-    font-size: var(--step-1);
+    font-size: var(--step-2);
 }
 
 :is(.page__body, .case-study__body, .post__body) h2 + *,
@@ -285,7 +246,7 @@ hr {
 }
 
 :is(.page__body, .case-study__body, .post__body) blockquote {
-    border-inline-start: 2px solid var(--color-accent);
+    border-inline-start: 4px solid var(--color-accent);
     padding-inline-start: var(--space-s);
     color: var(--color-text-muted);
     font-style: italic;
@@ -310,7 +271,6 @@ hr {
 :is(.page__body, .case-study__body, .post__body) figcaption {
     margin-block-start: var(--space-2xs);
     font-size: var(--step--1);
-    font-family: var(--font-mono);
     color: var(--color-text-subtle);
 }
 
@@ -324,7 +284,7 @@ hr {
 */
 
 pre {
-    background-color: var(--color-surface-sunken);
+    background-color: var(--color-surface);
     border: var(--hairline);
     border-radius: var(--radius-m);
     padding: var(--space-s);
@@ -339,7 +299,7 @@ table {
     display: block;
     overflow-x: auto;
     font-size: var(--step--1);
-    font-family: var(--font-mono);
+    font-variant-numeric: tabular-nums;
     line-height: var(--leading-normal);
 }
 
@@ -353,11 +313,8 @@ td {
 
 th {
     font-weight: var(--weight-semibold);
-    font-size: var(--step--2);
-    letter-spacing: var(--tracking-wide);
-    text-transform: uppercase;
-    color: var(--color-text-muted);
-    border-block-end: var(--hairline-strong);
+    color: var(--color-text);
+    border-block-end: 2px solid var(--color-border-strong);
     white-space: nowrap;
 }
 
@@ -420,13 +377,11 @@ th {
 }
 
 /*
-  The portrait is the one element worth naming individually: it appears on both
-  the homepage and the About page, and `object-fit: cover` on the captured
+  The portrait is the one element worth naming individually, and `object-fit: cover` on the captured
   frames stops the browser's default `fill` behaviour from stretching it during
   the cross-fade.
 */
-.hero__portrait img,
-.about__portrait img {
+.hero__portrait img {
     view-transition-name: portrait;
 }
 

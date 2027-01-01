@@ -6,6 +6,7 @@ description: How I diagnosed circularity bias in the platform's first LLM-as-a-j
 outcome: Diagnosed why the platform's first LLM judge was grading its own homework, then rebuilt it around an independent model, binary verdicts and a calibration protocol I was moving later judges to.
 number: 1
 order: 1
+workOrder: 4
 period: Q1 2025 – Q4 2025
 roleAtTime: QA Engineer
 scope: The platform's first evaluation judge for generated text, and its redesign.

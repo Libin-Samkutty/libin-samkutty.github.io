@@ -1,0 +1,54 @@
+{# Three cases. Without JavaScript all of them show in full, answers included;
+   site.js adds `is-enhanced` and only then are any of them folded away. #}
+<section class="desk band-desk" aria-labelledby="desk-title" data-cases>
+    <div class="wrap">
+        <div class="desk__head">
+            <h2 class="desk__title" id="desk-title">{{ scenarios.title }}</h2>
+            <p class="desk__intro">{{ scenarios.intro }}</p>
+        </div>
+
+        <div class="desk__tabs" role="group" aria-label="Choose a case">
+            {% for item in scenarios.cases %}
+            <button class="desk__tab" type="button" data-case-tab aria-pressed="{{ 'true' if loop.first else 'false' }}">{{ item.tab }} <span class="desk__call" data-case-called></span></button>
+            {% endfor %}
+        </div>
+
+        {% for item in scenarios.cases %}
+        <article class="case case--{{ item.id }}" data-case aria-labelledby="case-{{ item.id }}">
+            <div class="case__say">
+                <h3 class="case__title" id="case-{{ item.id }}">{{ item.title | figures | safe }}</h3>
+
+                <ul class="case__checks">
+                    {% for check in item.checks %}
+                    <li>
+                        <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="12"/><path d="M6.5 12.5l3.5 3.5 7.5-8" pathLength="1"/></svg>
+                        <span>{{ check }}</span>
+                    </li>
+                    {% endfor %}
+                </ul>
+
+                <div class="case__ask">
+                    <button class="case__choice" type="button" data-call="ship">Ship it</button>
+                    <button class="case__choice" type="button" data-call="hold">Hold it</button>
+                </div>
+
+                <div class="case__answer" tabindex="-1" data-case-answer>
+                    <p class="case__verdict">{{ item.verdict | figures | safe }}</p>
+                    <p>{{ item.explanation }}</p>
+                    <div class="case__row">
+                        <button class="case__next" type="button" data-case-next>{{ "Start again" if loop.last else "Next one" }}</button>
+                        <a href="{{ item.link.url | url }}">{{ item.link.label }}</a>
+                    </div>
+                </div>
+            </div>
+
+            <div class="case__see">
+                {% include "partials/home/see-" + item.id + ".njk" %}
+                <span class="case__stamp">Hold</span>
+            </div>
+        </article>
+        {% endfor %}
+
+        <p class="desk__tally" aria-live="polite" data-tally></p>
+    </div>
+</section>

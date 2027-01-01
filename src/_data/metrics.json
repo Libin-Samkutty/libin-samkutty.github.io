@@ -177,8 +177,7 @@
       "attribution": "team",
       "source": "vault://career.md",
       "publish": false,
-      "unpublishedReason": "A cumulative registration total next to a monthly-active figure invites the reader to treat them as the same quantity, and the larger number is the one that sticks. One scale figure sitewide: monthly users.",
-      "pdfPattern": "\\b2\\s*M(?:illion)?\\s+registered"
+      "unpublishedReason": "A cumulative registration total next to a monthly-active figure invites the reader to treat them as the same quantity, and the larger number is the one that sticks. One scale figure sitewide: monthly users."
     },
 
     "coverage_zero_to_seventyfive": {
@@ -190,8 +189,7 @@
       "attribution": "self",
       "source": "vault://metrics.md#MET-001",
       "publish": false,
-      "unpublishedReason": "The single riskiest claim on the old site. 'Coverage' is undefined here — it is neither line coverage nor requirement coverage — the denominator moved constantly, and the figure has not been re-measured since the suite passed 225 scenarios. It reads as precise and is not. The coverage story is told qualitatively instead, or through suite size, which is countable.",
-      "pdfPattern": "coverage from 0%?\\s*to\\s*75|0%?\\s*to\\s*75%\\+?\\s*(?:automation\\s*)?coverage"
+      "unpublishedReason": "The single riskiest claim on the old site. 'Coverage' is undefined here — it is neither line coverage nor requirement coverage — the denominator moved constantly, and the figure has not been re-measured since the suite passed 225 scenarios. It reads as precise and is not. The coverage story is told qualitatively instead, or through suite size, which is countable."
     },
 
     "playwright_scenarios": {
@@ -1159,6 +1157,71 @@
       "source": "vault://metrics.md#MET-021",
       "publish": true,
       "scopeNote": "Found in a pipeline I had built and owned. My own daily validation checks reused the same flawed logic and had not caught it. Nobody reported it; it surfaced during unrelated work."
+    },
+
+    "nudge_p95_baseline": {
+      "value": 450,
+      "display": "450ms",
+      "unit": "p95 on the first of the six nightly runs",
+      "confidence": "exact",
+      "basis": "One point of nudge_api_latency_creep, quoted on its own. Same JMeter and InfluxDB data.",
+      "asOf": "2024-12-01",
+      "attribution": "self",
+      "provenSlug": "threshold-gates-vs-trend-views",
+      "source": "vault://metrics.md#MET-040",
+      "publish": true
+    },
+
+    "nudge_p95_latest": {
+      "value": 680,
+      "display": "680ms",
+      "unit": "p95 on the sixth nightly run",
+      "confidence": "exact",
+      "basis": "One point of nudge_api_latency_creep, quoted on its own. Same JMeter and InfluxDB data.",
+      "asOf": "2024-12-01",
+      "attribution": "self",
+      "provenSlug": "threshold-gates-vs-trend-views",
+      "source": "vault://metrics.md#MET-040",
+      "publish": true
+    },
+
+    "nudge_p95_gate": {
+      "value": 800,
+      "display": "800ms",
+      "unit": "p95 limit the nightly run was judged against",
+      "confidence": "exact",
+      "basis": "One point of nudge_api_latency_creep, quoted on its own. Same JMeter and InfluxDB data.",
+      "asOf": "2024-12-01",
+      "attribution": "self",
+      "provenSlug": "threshold-gates-vs-trend-views",
+      "source": "vault://metrics.md#MET-040",
+      "publish": true
+    },
+
+    "regression_runtime_before": {
+      "value": 195,
+      "display": "195 minutes",
+      "unit": "full regression suite at the start",
+      "confidence": "exact",
+      "basis": "Jenkins build timestamps. The starting point of regression_suite_runtime, quoted on its own.",
+      "asOf": "2023-06-01",
+      "attribution": "self",
+      "provenSlug": "from-robot-to-playwright",
+      "source": "vault://metrics.md#MET-018",
+      "publish": true
+    },
+
+    "regression_runtime_after": {
+      "value": 23,
+      "display": "23 minutes",
+      "unit": "full regression suite at the end",
+      "confidence": "approximate",
+      "basis": "The end point of regression_suite_runtime, quoted on its own. 22-24 min recalled from Allure observation rather than an archived report.",
+      "asOf": "2026-06-01",
+      "attribution": "self",
+      "provenSlug": "from-robot-to-playwright",
+      "source": "vault://metrics.md#MET-018",
+      "publish": true
     },
 
     "pypi_downloads_30d": {

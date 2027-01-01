@@ -1,39 +1,35 @@
 ---
-layout: layouts/page.njk
+layout: layouts/base.njk
 permalink: /resume/
 title: Résumé
 shortTitle: Résumé
-description: Résumé for Libin Samkutty, Quality Engineer 3 at Arctic Wolf, testing platform services, distributed systems and the AI that runs on them.
+description: Résumé of Libin Samkutty, Quality Engineer 3 at Arctic Wolf. I work on the quality of platform services and developer products.
 bodyClass: resume
 ---
-<div class="resume">
-    {#
-      A fast-scan layer above the detailed record below it, not a
-      replacement for it: title, years, core stack, a handful of quantified
-      wins and contact, all in one screen for a recruiter reading in fifteen
-      seconds rather than five minutes.
-    #}
-    <section class="resume__scan" aria-labelledby="scan-title">
-        <h2 class="visually-hidden" id="scan-title">At a glance</h2>
-        <p class="resume__scan-title">{{ site.title }} · {% metric "experience_years" %} experience</p>
-        <ul class="resume__scan-facts">
-            <li>Before Arctic Wolf, sole QA from October 2025 on a platform serving {% metric "monthly_users" %} across {% metric "countries" %} countries</li>
-            <li>Full regression suite: {% metric "regression_suite_runtime" %}</li>
-            <li>{% metric "golden_dataset_india_mh" %} golden-dataset cases gating every India Maternal Health release</li>
-            <li>Nightly evaluation judge cost {% metric "nightly_eval_cost" %} per run, while coverage grew from a sample to the full dataset</li>
-        </ul>
-        <p class="resume__scan-stack">{{ skills.groups | coreSkillNames | limit(7) | join(", ") }}</p>
-        <p class="button-row">
-            <a class="button button--primary" href="mailto:{{ site.email }}">Email me</a>
-            <a class="button button--ghost" href="{{ site.profiles.linkedin }}" rel="me noopener">LinkedIn</a>
-        </p>
-    </section>
+<div class="wrap resume">
+    <header class="resume__head">
+        <div>
+            <h1 class="resume__name">{{ site.name }}</h1>
+            <p class="resume__role-line">{{ site.title }} · {% metric "experience_years" %} experience · {{ site.location.city }}, {{ site.location.country }}</p>
+        </div>
 
-    <div class="resume__main">
-        <section class="resume__section" aria-labelledby="summary-title">
-            <h2 id="summary-title">Summary</h2>
+        <ul class="resume__contact">
+            <li><a href="mailto:{{ site.email }}">{{ site.email }}</a></li>
+            <li><a href="{{ site.profiles.linkedin }}" rel="me noopener">{{ site.profiles.linkedin | replace("https://", "") }}</a></li>
+            <li><a href="{{ site.profiles.github }}" rel="me noopener">{{ site.profiles.github | replace("https://", "") }}</a></li>
+            <li><a href="{{ '/' | url }}">{{ site.url | replace("https://", "") }}</a></li>
+        </ul>
+
+        {# Printing is the only way to take a copy away. Hidden without JavaScript,
+           where it could do nothing, and on paper. #}
+        <button class="button button--ghost resume__print" type="button" data-print>Print or save as PDF</button>
+    </header>
+
+    <section class="resume__section" aria-labelledby="summary-title">
+        <h2 id="summary-title">Summary</h2>
+        <div>
             <p>
-                Quality Engineer 3 with {% metric "experience_years" %} in test engineering. I work on the quality of platform services and developer products.
+                {{ site.title }} with {% metric "experience_years" %} in test engineering. I work on the quality of platform services and developer products.
                 From 2022 to 2026 I worked on a digital health platform serving
                 {% metric "monthly_users" %} across {% metric "countries" %} countries, and was its only
                 QA from October 2025. I built its test infrastructure:
@@ -41,20 +37,28 @@ bodyClass: resume
                 {% metric "api_endpoints" %} API endpoints, and consumer-driven contracts between them.
                 I also designed its golden datasets and LLM judges.
             </p>
-        </section>
+            <ul>
+                <li>Full regression suite: {% metric "regression_suite_runtime" %}</li>
+                <li>{% metric "golden_dataset_india_mh" %} golden-dataset cases gating every India Maternal Health release</li>
+                <li>Nightly evaluation judge cost {% metric "nightly_eval_cost" %} per run, while coverage grew from a sample to the full dataset</li>
+            </ul>
+        </div>
+    </section>
 
-        <section class="resume__section" aria-labelledby="experience-title">
-            <h2 id="experience-title">Experience</h2>
-
+    <section class="resume__section" aria-labelledby="experience-title">
+        <h2 id="experience-title">Experience</h2>
+        <div>
             {% for role in timeline.roles %}
             <article class="resume__role">
-                <h3>{{ role.title }}</h3>
-                <p class="resume__meta">
-                    {{ role.employer }}{% if role.client %} · client {{ role.client }}{% endif %} · {{ role.location }} ·
-                    <time datetime="{{ role.start | isoDate }}">{{ role.start | monthYear }}</time>
-                    –
-                    {% if role.end %}<time datetime="{{ role.end | isoDate }}">{{ role.end | monthYear }}</time>{% else %}present{% endif %}
-                </p>
+                <div class="resume__role-head">
+                    <h3>{{ role.title }}</h3>
+                    <p class="resume__dates">
+                        <time datetime="{{ role.start | isoDate }}">{{ role.start | monthYear }}</time>
+                        –
+                        {% if role.end %}<time datetime="{{ role.end | isoDate }}">{{ role.end | monthYear }}</time>{% else %}present{% endif %}
+                    </p>
+                </div>
+                <p class="resume__meta">{{ role.employer }}{% if role.client %} · client {{ role.client }}{% endif %} · {{ role.location }}</p>
                 <p>{{ role.summary }}</p>
                 {% if role.highlights %}
                 <ul>
@@ -63,10 +67,12 @@ bodyClass: resume
                 {% endif %}
             </article>
             {% endfor %}
-        </section>
+        </div>
+    </section>
 
-        <section class="resume__section" aria-labelledby="capabilities-title">
-            <h2 id="capabilities-title">Core capabilities</h2>
+    <section class="resume__section" aria-labelledby="skills-title">
+        <h2 id="skills-title">Skills</h2>
+        <div>
             {% for group in skills.groups %}
                 {% set core = group.skills | byLevel("core") %}
                 {% if core.length %}
@@ -76,43 +82,38 @@ bodyClass: resume
                 </p>
                 {% endif %}
             {% endfor %}
-            <p><a href="{{ '/skills/' | url }}">The full capability matrix, with definitions and evidence</a></p>
-        </section>
+            <p class="resume__more"><a href="{{ '/skills/' | url }}">The full capability matrix, with definitions and evidence</a></p>
+        </div>
+    </section>
 
-        <section class="resume__section" aria-labelledby="selected-title">
-            <h2 id="selected-title">Selected work</h2>
-            <ul>
-                {% for item in collections.caseStudies %}
-                <li><a href="{{ item.url }}">{{ item.data.title }}</a> · {{ item.data.scope }}</li>
-                {% endfor %}
-            </ul>
-        </section>
-
-        <section class="resume__section" aria-labelledby="oss-resume-title">
-            <h2 id="oss-resume-title">Open source</h2>
-            {% for project in skills.openSource | resumeFeatured %}
-            <p><a href="{{ project.url }}" rel="noopener">{{ project.name }}</a> · {{ project.description }}</p>
+    <section class="resume__section" aria-labelledby="selected-title">
+        <h2 id="selected-title">Selected work</h2>
+        <ul>
+            {% for item in collections.caseStudies %}
+            <li><a href="{{ item.url | url }}">{{ item.data.title }}</a> · {{ item.data.scope }}</li>
             {% endfor %}
-            <p><a href="{{ '/work/#open-source' | url }}">The rest of the open-source projects</a></p>
-        </section>
+        </ul>
+    </section>
 
-        <section class="resume__section" aria-labelledby="education-title">
-            <h2 id="education-title">Education</h2>
+    <section class="resume__section" aria-labelledby="oss-resume-title">
+        <h2 id="oss-resume-title">Open source</h2>
+        <div>
+            {% for project in skills.openSource | resumeFeatured %}
+            <p><a class="resume__repo" href="{{ project.url }}" rel="noopener">{{ project.name }}</a> · {{ project.description }}</p>
+            {% endfor %}
+            <p class="resume__more"><a href="{{ '/work/#open-source' | url }}">The rest of the open-source projects</a></p>
+        </div>
+    </section>
+
+    <section class="resume__section" aria-labelledby="education-title">
+        <h2 id="education-title">Education</h2>
+        <div>
             {% for item in timeline.education %}
             <p>
                 <strong>{{ item.qualification }}</strong> · {{ item.institution }}
                 ({{ item.affiliation }}) · {{ item.end | year }} · {{ item.result }}
             </p>
             {% endfor %}
-        </section>
-
-        <section class="resume__section" aria-labelledby="contact-resume-title">
-            <h2 id="contact-resume-title">Contact</h2>
-            <ul class="contact-list">
-                <li><a href="mailto:{{ site.email }}">{{ site.email }}</a></li>
-                <li><a href="{{ site.profiles.linkedin }}" rel="me noopener">{{ site.profiles.linkedin }}</a></li>
-                <li><a href="{{ site.profiles.github }}" rel="me noopener">{{ site.profiles.github }}</a></li>
-            </ul>
-        </section>
-    </div>
+        </div>
+    </section>
 </div>

@@ -3,13 +3,9 @@ layout: layouts/base.njk
 permalink: /work/
 title: Work
 shortTitle: Work
-description: Six case studies on AI evaluation systems, production monitoring and test infrastructure, each with an explicit section on what I would do differently.
+description: "Platform testing case studies: contract tests, a move from Robot Framework to Playwright, and a production pipeline, then AI evaluation work."
 ---
 <article class="page">
-    {# Plain `.wrap`, so the title and the lede sit side by side at 64em like
-       every other page header. As `.wrap--measure` this was a 520px column
-       stacked in a 1344px band: 410px of vertical space for five lines, with
-       the rest of the row empty. #}
     <header class="page__header">
         <div class="wrap">
             <h1 class="page__title">Work</h1>
@@ -26,77 +22,73 @@ description: Six case studies on AI evaluation systems, production monitoring an
         {% architectureNote %}
     </div>
 
-    <section class="section" aria-labelledby="case-studies-title">
+    <section class="block" aria-labelledby="case-studies-title">
         <div class="wrap">
-            <h2 class="section__title" id="case-studies-title">Case studies</h2>
+            <h2 class="block-title" id="case-studies-title">Case studies</h2>
 
-            <ul class="card-list card-list--posts">
-                {% for item in collections.caseStudies %}
-                <li class="card card--case-study{% if item.data.flagship %} card--flagship{% endif %}" data-reveal>
-                    <p class="card__eyebrow">
-                        <span>Case study {{ item.data.number }}</span>
-                        <span>{{ item.data.period }}</span>
-                        {% if item.data.flagship %}<span class="card__flag">Start here</span>{% endif %}
-                    </p>
-                    <h3 class="card__title"><a href="{{ item.url }}">{{ item.data.title }}</a></h3>
-                    {% if item.data.outcome %}<p class="card__outcome">{{ item.data.outcome }}</p>{% endif %}
-                    <p class="card__body">{{ item.data.description }}</p>
-                    <ul class="chips">
-                        {% for tech in item.data.stack | limit(4) %}<li class="chip">{{ tech }}</li>{% endfor %}
-                    </ul>
+            <ul class="rows rows--rich rows--split">
+                {# Platform work leads on this page.  #}
+                {% for item in collections.caseStudies | sort(false, false, "data.workOrder") %}
+                <li data-reveal>
+                    <div class="rows__link">
+                        <div class="rows__head">
+                            <p class="rows__meta">
+                                <span>{{ item.data.period }}</span>
+                            </p>
+                            <h3 class="rows__title"><a href="{{ item.url | url }}">{{ item.data.title }}</a></h3>
+                        </div>
+                        <div class="rows__summary">
+                            {% if item.data.outcome %}<p class="rows__lead">{{ item.data.outcome }}</p>{% else %}<p>{{ item.data.description }}</p>{% endif %}
+                            <ul class="chips">
+                                {% for tech in item.data.stack | limit(4) %}<li class="chip">{{ tech }}</li>{% endfor %}
+                            </ul>
+                        </div>
+                        {% include "partials/arrow.njk" %}
+                    </div>
                 </li>
                 {% endfor %}
             </ul>
         </div>
     </section>
 
-    <section class="section" id="oss" aria-labelledby="other-title">
+    <section class="block" id="oss" aria-labelledby="other-title">
         <div class="wrap">
-            <h2 class="section__title" id="other-title">Other systems I built</h2>
-            <p class="section__intro">
+            <h2 class="block-title" id="other-title">Other systems I built</h2>
+            <p class="block__intro">
                 These did not warrant a case study. They are here because breadth is part of the
                 honest picture of being a platform's only QA, and because two of them are where I learned things
                 that show up everywhere else on this site.
             </p>
 
-            <ul class="other-systems">
+            <ul class="ledger">
                 {% for project in projects.other %}
-                <li class="other-systems__item" data-reveal>
-                    <h3 class="card__title">
-                        {% if project.url %}<a href="{{ project.url }}" rel="noopener">{{ project.title }}</a>{% else %}{{ project.title }}{% endif %}
-                    </h3>
-                    <p class="card__eyebrow">{{ project.period }}</p>
-                    <ul class="chips">
-                        {% for tech in project.tech %}<li class="chip">{{ tech }}</li>{% endfor %}
-                    </ul>
-                    <p class="card__body">{{ project.body }}</p>
-                    {% if project.metric %}<p class="card__meta">{% metric project.metric %}</p>{% endif %}
-                    {% if project.relatedPost %}<p class="card__meta"><a href="{{ project.relatedPost | url }}">The general version of this lesson</a></p>{% endif %}
-                    {% if project.repo %}<p class="card__meta"><a href="{{ project.repo }}" rel="noopener">Public demo of this pattern</a></p>{% endif %}
+                <li id="{{ project.id }}" data-reveal>
+                    <div>
+                        <h3 class="ledger__title">
+                            {% if project.url %}<a href="{{ project.url }}" rel="noopener">{{ project.title }}</a>{% else %}{{ project.title }}{% endif %}
+                        </h3>
+                        <p class="rows__meta">{{ project.period }}</p>
+                        <ul class="chips">
+                            {% for tech in project.tech %}<li class="chip">{{ tech }}</li>{% endfor %}
+                        </ul>
+                    </div>
+                    <div class="ledger__body">
+                        <p>{{ project.body }}</p>
+                        {% if project.metric %}<p class="ledger__note">{% metric project.metric %}</p>{% endif %}
+                        {% if project.relatedPost %}<p class="ledger__note"><a href="{{ project.relatedPost | url }}">The general version of this lesson</a></p>{% endif %}
+                        {% if project.repo %}<p class="ledger__note"><a href="{{ project.repo }}" rel="noopener">Public demo of this pattern</a></p>{% endif %}
+                    </div>
                 </li>
                 {% endfor %}
             </ul>
         </div>
     </section>
 
-    <section class="section" id="open-source" aria-labelledby="oss-title">
+    <section class="block" id="open-source" aria-labelledby="oss-title">
         <div class="wrap">
-            <h2 class="section__title" id="oss-title">Open source</h2>
-
-            <ul class="card-list card-list--posts">
-                {% for project in skills.openSource %}
-                <li class="card card--plain">
-                    <h3 class="card__title"><a href="{{ project.url }}" rel="noopener">{{ project.name }}</a></h3>
-                    <p class="card__body">{{ project.description }}</p>
-                    <p class="card__meta">
-                        {{ project.language }}
-                        {% if project.license %}· {{ project.license }}{% endif %}
-                        {% if project.metric %}· {% metric project.metric %}{% endif %}
-                        {% if project.repo and project.repo != project.url %}· <a href="{{ project.repo }}" rel="noopener">Code</a>{% endif %}
-                    </p>
-                </li>
-                {% endfor %}
-            </ul>
+            <h2 class="block-title" id="oss-title">Open source</h2>
+            {% set showCode = true %}
+            {% include "partials/open-source.njk" %}
         </div>
     </section>
 </article>

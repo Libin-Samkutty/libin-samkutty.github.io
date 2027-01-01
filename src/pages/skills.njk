@@ -6,6 +6,7 @@ shortTitle: Capabilities
 description: A capability matrix with three honest levels rather than percentage bars, where every Core claim links to the case study that proves it.
 lede: Three levels, defined. Every Core claim links to the work that proves it. No percentages, because a "90% Playwright" bar encodes nothing you can check.
 outline: true
+sections: true
 ---
 <div class="level-key">
     <dl>
@@ -19,10 +20,13 @@ outline: true
 </div>
 
 {% for group in skills.groups %}
-<section class="capability__group" aria-labelledby="group-{{ group.id }}">
-    <h2 id="group-{{ group.id }}">{{ group.name }}</h2>
-    {% if group.lede %}<p>{{ group.lede }}</p>{% endif %}
+<section class="block with" aria-labelledby="group-{{ group.id }}">
+    <div class="with__head">
+        <h2 id="group-{{ group.id }}">{{ group.name }}</h2>
+        {% if group.lede %}<p>{{ group.lede }}</p>{% endif %}
+    </div>
 
+    <div class="with__body capability">
     {% for levelId, level in skills.levels %}
         {% set matching = group.skills | byLevel(levelId) %}
         {% if matching.length %}
@@ -40,24 +44,13 @@ outline: true
         </div>
         {% endif %}
     {% endfor %}
+    </div>
 </section>
 {% endfor %}
 
-{#
-  Twelve repositories were twelve bare paragraphs, each capped at the reading
-  measure by base.css, stacked down a 1100px column. A repository is a record —
-  name, what it does, language, licence — not a paragraph, so it gets the card
-  grid the rest of the site uses for records.
-#}
-<h2>Open source</h2>
-<ul class="card-list card-list--three">
-    {% for project in skills.openSource %}
-    <li class="card card--plain">
-        <h3 class="card__title"><a href="{{ project.url }}" rel="noopener">{{ project.name }}</a></h3>
-        <p class="card__body">{{ project.description }}</p>
-        <p class="card__meta">
-            {{ project.language }}{% if project.license %} · {{ project.license }}{% endif %}{% if project.metric %} · {% metric project.metric %}{% endif %}
-        </p>
-    </li>
-    {% endfor %}
-</ul>
+<section class="block with">
+    <h2>Open source</h2>
+    <div class="with__body">
+        {% include "partials/open-source.njk" %}
+    </div>
+</section>

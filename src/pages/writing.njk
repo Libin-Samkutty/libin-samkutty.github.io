@@ -7,12 +7,6 @@ description: "Essays on evaluating AI systems: asymmetric thresholds, why aggreg
 ---
 <article class="page">
     <header class="page__header">
-        {#
-          Plain `.wrap`, not `.wrap--measure` — see layouts/page.njk for why.
-          `.page__lede` already caps its own inline-size to the reading
-          measure (article.css), so it reads at the right width while the
-          header stays flush with the card grid below it.
-        #}
         <div class="wrap">
             <h1 class="page__title">Writing</h1>
             <p class="page__lede">
@@ -24,17 +18,22 @@ description: "Essays on evaluating AI systems: asymmetric thresholds, why aggreg
     </header>
 
     <div class="wrap">
-        <ul class="card-list card-list--posts">
+        <ul class="rows rows--rich rows--split">
             {% for item in collections.posts %}
-            <li class="card card--post" data-reveal>
-                <p class="card__eyebrow">
-                    <time datetime="{{ item.date | isoDate }}">{{ item.date | readableDate }}</time>
-                    <span data-volatile>{{ item.templateContent | readingTime }} min read</span>
-                </p>
-                {# h2, not h3. This list sits directly under the page h1 with no
-                   section heading between them, so h3 would skip a level. #}
-                <h2 class="card__title"><a href="{{ item.url }}">{{ item.data.title }}</a></h2>
-                <p class="card__body">{{ item.data.description }}</p>
+            <li data-reveal>
+                <div class="rows__link">
+                    <div class="rows__head">
+                        <p class="rows__meta">
+                            <time datetime="{{ item.date | isoDate }}">{{ item.date | readableDate }}</time>
+                            <span data-volatile>{{ item.templateContent | readingTime }} min read</span>
+                        </p>
+                        {# h2, not h3. This list sits directly under the page h1 with no
+                           section heading between them, so h3 would skip a level. #}
+                        <h2 class="rows__title"><a href="{{ item.url }}">{{ item.data.title }}</a></h2>
+                    </div>
+                    <p class="rows__summary">{{ item.data.description }}</p>
+                    {% include "partials/arrow.njk" %}
+                </div>
             </li>
             {% endfor %}
         </ul>

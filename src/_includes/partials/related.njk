@@ -1,0 +1,17 @@
+{% set relatedPages = related | resolveRelated(collections.all) %}
+{% if relatedPages.length %}
+<nav class="related" aria-label="Related reading">
+    <h2 class="related__title">Related</h2>
+    <ul class="rows rows--writing rows--rich">
+        {% for item in relatedPages %}
+        <li>
+            <div class="rows__link">
+                <p class="rows__title"><a href="{{ item.url | url }}">{{ item.title }}</a></p>
+                <p class="rows__summary">{{ item.why }}</p>
+                {% include "partials/arrow.njk" %}
+            </div>
+        </li>
+        {% endfor %}
+    </ul>
+</nav>
+{% endif %}

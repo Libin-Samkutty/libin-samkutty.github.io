@@ -7,19 +7,46 @@ description: That page does not exist on this site. Links to the case studies, t
 noindex: true
 bodyClass: error-page
 ---
-<div class="wrap wrap--measure">
-    <h1>Page not found</h1>
+<div class="wrap with">
+    <div>
+        <h1>Page not found</h1>
 
-    <p>
-        This site moved to new URLs in August 2026. Every old address still resolves, so if you
-        followed a link from somewhere and landed here, the address was probably never one of mine.
-    </p>
+        <p>
+            This site moved to new URLs in August 2026. Every old address still resolves, so if you
+            followed a link from somewhere and landed here, the address was probably never one of mine.
+        </p>
+    </div>
 
-    <ul>
-        <li><a href="{{ '/' | url }}">Homepage</a></li>
-        <li><a href="{{ '/work/' | url }}">Case studies</a></li>
-        <li><a href="{{ '/writing/' | url }}">Writing</a></li>
-        <li><a href="{{ '/resume/' | url }}">Résumé</a></li>
-        <li><a href="mailto:{{ site.email }}">Tell me the link is broken</a></li>
+    <ul class="rows rows--writing rows--rich">
+        <li>
+            <div class="rows__link">
+                <p class="rows__title"><a href="{{ '/' | url }}">Homepage</a></p>
+                {% include "partials/arrow.njk" %}
+            </div>
+        </li>
+        <li>
+            <div class="rows__link">
+                <p class="rows__title"><a href="{{ '/work/' | url }}">Case studies</a></p>
+                {% include "partials/arrow.njk" %}
+            </div>
+        </li>
+        <li>
+            <div class="rows__link">
+                <p class="rows__title"><a href="{{ '/writing/' | url }}">Writing</a></p>
+                {% include "partials/arrow.njk" %}
+            </div>
+        </li>
+        <li>
+            <div class="rows__link">
+                <p class="rows__title"><a href="{{ '/resume/' | url }}">Résumé</a></p>
+                {% include "partials/arrow.njk" %}
+            </div>
+        </li>
+        <li>
+            <div class="rows__link">
+                <p class="rows__title"><a href="mailto:{{ site.email }}">Tell me the link is broken</a></p>
+                {% include "partials/arrow.njk" %}
+            </div>
+        </li>
     </ul>
 </div>

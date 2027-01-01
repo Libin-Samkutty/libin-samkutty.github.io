@@ -1,0 +1,14 @@
+<section class="block" aria-labelledby="path-title">
+    <div class="wrap">
+        <h2 class="block-title" id="path-title">{{ home.path.title }}</h2>
+        <ol class="path">
+            {% for marker in timeline.markers %}
+            <li class="path__step{% if loop.last %} path__step--current{% endif %}">
+                <p class="path__date"><time datetime="{{ marker.date | isoDate }}">{{ marker.date | monthYear }}</time></p>
+                <h3 class="path__title">{{ marker.label }}</h3>
+                <p>{{ marker.detail }}</p>
+            </li>
+            {% endfor %}
+        </ol>
+    </div>
+</section>

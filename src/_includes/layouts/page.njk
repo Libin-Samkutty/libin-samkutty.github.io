@@ -25,21 +25,12 @@ layout: layouts/base.njk
     #}
     {% if outline %}
     {#
-      `asidePartial` names a partial to render in the third track. A page whose
-      body is nothing but prose needs one: the content track is flexible so that
-      tables and component grids can use the band, which is right for /skills/
-      and /styleguide/ but leaves a 580px void beside a page that is only
-      paragraphs. Filling it with something worth reading beats narrowing the
-      grid to hide it.
+      `sections: true` is for a page built from `.block.with` sections. Those
+      already split heading from content, so a rail beside them would make three
+      columns. The contents become one row of links above instead.
     #}
-    <div class="wrap doc{% if asidePartial %} doc--aside{% endif %}">
+    <div class="wrap doc{% if sections %} doc--bar{% endif %}">
         <div class="doc__rail" data-outline></div>
-
-        {% if asidePartial %}
-        <div class="doc__aside">
-            {% include "partials/" + asidePartial %}
-        </div>
-        {% endif %}
 
         <div class="page__body doc__main">
             <!--outline:start-->

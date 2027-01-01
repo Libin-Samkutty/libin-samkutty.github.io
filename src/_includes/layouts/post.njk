@@ -15,21 +15,16 @@ eleventyComputed:
                 <span class="post__reading-time" data-volatile>{{ content | readingTime }} min read</span>
             </p>
             <h1 class="post__title">{{ title }}</h1>
+            {% if description %}<p class="page__lede">{{ description }}</p>{% endif %}
         </div>
     </header>
 
     {#
-      The document grid, two tracks: rail and content.
-
-      An aside holding the post's tags was the first version and it lost more
-      than it gained. Reserving the third track took the content column from
-      1104px to 800, which changed nothing for prose — that is capped at 51ch in
-      base.css either way — but made every table in a post taller. One post came
-      out 119px longer than before the refit, to display four tags. They are
-      back in the footer, where a tag list reads as a coda rather than as
-      something you need before the article.
+      The case study's document grid. The facts come after the article in source
+      order, so a phone reader gets the post first; from 64em CSS places them in
+      the third track.
     #}
-    <div class="wrap doc">
+    <div class="wrap doc doc--aside">
         <div class="doc__rail" data-outline></div>
 
         <div class="post__body doc__main">
@@ -37,28 +32,22 @@ eleventyComputed:
             {{ content | safe }}
             <!--outline:end-->
         </div>
+
+        <div class="doc__aside doc__aside--sticky">
+            {% if tags.length %}
+            <dl class="context-strip">
+                <div class="context-strip__row">
+                    <dt>Tags</dt>
+                    <dd>
+                        <ul class="chips chips--tags">
+                            {% for tag in tags %}<li class="chip">{{ tag }}</li>{% endfor %}
+                        </ul>
+                    </dd>
+                </div>
+            </dl>
+            {% endif %}
+
+            {% include "partials/related.njk" %}
+        </div>
     </div>
-
-    <footer class="post__footer wrap">
-        {% if tags.length %}
-        <ul class="chips chips--tags">
-            {% for tag in tags %}<li class="chip">{{ tag }}</li>{% endfor %}
-        </ul>
-        {% endif %}
-
-        {% set relatedPages = related | resolveRelated(collections.all) %}
-        {% if relatedPages.length %}
-        <nav class="related" aria-label="Related reading">
-            <h2 class="related__title">Related</h2>
-            <ul class="related__list">
-                {% for item in relatedPages %}
-                <li>
-                    <a href="{{ item.url | url }}">{{ item.title }}</a>
-                    <span class="related__why">{{ item.why }}</span>
-                </li>
-                {% endfor %}
-            </ul>
-        </nav>
-        {% endif %}
-    </footer>
 </article>

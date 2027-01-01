@@ -1,16 +1,14 @@
 /*
-  Design tokens — Instrument.
+  Design tokens — Ship or hold.
 
   This is the only file in the system permitted to contain a hex colour. Every
   other file addresses colour through a semantic token, so a palette change is a
   change to one file rather than a search across the codebase.
 
-  The palette is warm-neutral ink on paper — a lab notebook, not a landing page —
-  plus exactly two signal colours: a deep teal for PASS and interactive elements,
-  and a warm rust for FAIL and limitations. Both were chosen for lightness
-  separation as well as hue, so the distinction survives deuteranopia, and both
-  are always paired with a text label rather than relied on alone. The portrait is
-  the only other colour on the site.
+  Navy ink on a cool pale ground, a blue for anything interactive, an amber for
+  a limitation or a held release, and a green for a passing check. Amber and
+  green are fills first: the `-text` variants are the readable ones, and every
+  state is also named in words. The portrait is the only other colour.
 
   Semantic colours are declared ONCE with `light-dark()`. The theme attribute set
   by the no-flash script flips `color-scheme`, and every token re-resolves. There
@@ -30,122 +28,150 @@
     /* ---------------------------------------------------------------- palette */
     /* Raw ramps. Referenced only by the semantic tokens below. */
 
-    --ink-950: #171310;
-    --ink-900: #211B15;
-    --ink-850: #100D0A;
-    --ink-800: #241F17;
-    --ink-700: #362F26;
-    --ink-600: #453C30;
-    --ink-500: #6E6450;
-    --ink-450: #7A6F58;
-    --ink-400: #5C5340;
-    --ink-300: #9C9078;
-    --ink-200: #A89C80;
-    --ink-150: #B8AC90;
-    --ink-100: #D2C6AE;
-    --ink-050: #E3DACB;
-    --ink-025: #EDE6D6;
+    --navy-950: #0A101C;
+    --navy-900: #0E1524;
+    --navy-800: #17213A;
+    --navy-700: #14213A;
+    --navy-600: #2A3752;
+    --navy-500: #3D4D70;
+    --slate-700: #47546B;
+    --slate-600: #52607A;
+    --slate-500: #6B7A93;
+    --slate-400: #7C8CAB;
+    --slate-300: #9BAAC1;
+    --slate-200: #B4C0D4;
+    --slate-100: #C9D3DF;
+    --slate-050: #DFE7F0;
+    --slate-025: #EDF1F5;
 
-    --paper-000: #FFFFFF;
-    --paper-100: #FAF6EE;
-    --paper-050: #F1EADC;
+    --white: #FFFFFF;
 
-    --teal-900: #12302D;
-    --teal-700: #0B5E58;
-    --teal-500: #1C8C86;
-    --teal-300: #5FC2B8;
-    --teal-100: #E1F0EE;
+    --blue-900: #1A2A52;
+    --blue-800: #0F3A9C;
+    --blue-700: #1B4FC4;
+    --blue-500: #3E6FE0;
+    --blue-300: #8FB0FF;
+    --blue-200: #A9C1F7;
+    --blue-100: #DCE6FB;
 
-    --rust-900: #3A1D10;
-    --rust-700: #8A3A18;
-    --rust-500: #B8501F;
-    --rust-300: #E28F62;
-    --rust-100: #FBEAE0;
+    --amber-900: #33270F;
+    --amber-700: #7F4C00;
+    --amber-500: #F5A524;
+    --amber-300: #F9C56B;
+    --amber-100: #FDF0D5;
+
+    --green-700: #176A43;
+    --green-300: #5CC98F;
 
     /* ---------------------------------------------------------------- surfaces */
 
-    --color-bg: light-dark(var(--paper-100), var(--ink-950));
-    --color-surface: light-dark(var(--paper-000), var(--ink-900));
-    --color-surface-sunken: light-dark(var(--paper-050), var(--ink-850));
-    --color-surface-accent: light-dark(var(--teal-100), var(--teal-900));
-    --color-surface-signal: light-dark(var(--rust-100), var(--rust-900));
-    --color-surface-inverse: light-dark(var(--ink-800), var(--ink-025));
+    --color-bg: light-dark(var(--slate-025), var(--navy-900));
+    --color-surface: light-dark(var(--white), var(--navy-800));
+    --color-surface-sunken: light-dark(var(--slate-050), var(--navy-950));
+    --color-surface-accent: light-dark(var(--blue-100), var(--blue-900));
+    --color-surface-signal: light-dark(var(--amber-100), var(--amber-900));
+    --color-surface-inverse: light-dark(var(--navy-700), var(--slate-025));
 
     /* ---------------------------------------------------------------- text */
     /*
-      `--color-accent` and `--color-signal` are DECORATIVE FILLS, held constant
-      across both themes because they read correctly against a light and a dark
-      ground alike. The `-text` variants are the readable ones and are what any
-      rule setting `color` must use — this distinction is the single most common
-      way this palette gets broken.
+      `--color-accent` and `--color-signal` are DECORATIVE FILLS. The `-text`
+      variants are the readable ones and are what any rule setting `color` must
+      use — this distinction is the single most common way a palette gets broken.
+      Amber as text on the light ground is under 2:1.
     */
 
-    --color-text: light-dark(var(--ink-800), var(--ink-025));
-    --color-text-muted: light-dark(var(--ink-400), var(--ink-150));
-    --color-text-subtle: light-dark(var(--ink-500), var(--ink-200));
-    --color-text-inverse: light-dark(var(--paper-100), var(--ink-950));
+    --color-text: light-dark(var(--navy-700), var(--slate-025));
+    --color-text-muted: light-dark(var(--slate-700), var(--slate-200));
+    --color-text-subtle: light-dark(var(--slate-600), var(--slate-300));
+    --color-text-inverse: light-dark(var(--white), var(--navy-900));
 
-    --color-accent: var(--teal-500);
-    --color-accent-text: light-dark(var(--teal-700), var(--teal-300));
+    --color-accent: light-dark(var(--blue-700), var(--blue-500));
+    --color-accent-text: light-dark(var(--blue-700), var(--blue-300));
 
-    --color-signal: var(--rust-500);
-    --color-signal-text: light-dark(var(--rust-700), var(--rust-300));
+    --color-signal: var(--amber-500);
+    --color-signal-text: light-dark(var(--amber-700), var(--amber-300));
+
+    --color-pass: light-dark(var(--green-700), var(--green-300));
+
+    /* ---------------------------------------------------------------- panels */
+    /*
+      The homepage's two dark bands. They stay dark in both themes, so they
+      cannot use the inverse pair, which flips to light in the dark theme.
+    */
+
+    --color-desk: light-dark(var(--navy-700), var(--navy-950));
+    --color-desk-control: light-dark(var(--navy-600), var(--navy-800));
+    --color-desk-control-hover: var(--navy-500);
+    --color-desk-selected: light-dark(var(--white), var(--slate-025));
+    /* The picture half of a case: in dark it has to lift off the desk, which the
+       sunken surface does not. */
+    --color-evidence: light-dark(var(--slate-050), var(--navy-900));
+    --color-on-desk: light-dark(var(--white), var(--slate-025));
+    --color-on-desk-muted: light-dark(var(--slate-100), var(--slate-200));
+    --color-on-desk-signal: var(--amber-300);
+    --color-on-selected-signal: var(--amber-700);
+    --color-on-signal: var(--navy-700);
+
+    --color-race: light-dark(var(--blue-700), var(--blue-900));
+    --color-race-track: light-dark(var(--blue-800), var(--navy-950));
+    --color-race-fill: light-dark(var(--blue-200), var(--blue-300));
+    --color-on-race: var(--white);
 
     /* ---------------------------------------------------------------- lines */
 
-    --color-border: light-dark(var(--ink-050), var(--ink-700));
-    --color-border-strong: light-dark(var(--ink-100), var(--ink-600));
-    /* 4.59:1 light, 5.87:1 dark — comfortably past the 3:1 a control's edge needs
-       as non-text contrast, which the hairline above does not attempt to clear. */
-    --color-border-interactive: light-dark(var(--ink-450), var(--ink-300));
-    --color-focus: light-dark(var(--teal-700), var(--teal-300));
+    --color-border: light-dark(var(--slate-100), var(--navy-600));
+    --color-border-strong: light-dark(var(--slate-300), var(--navy-500));
+    /* Past the 3:1 a control's edge needs as non-text contrast on both the
+       ground and a card, which the two above do not attempt to clear. */
+    --color-border-interactive: light-dark(var(--slate-500), var(--slate-400));
+    --color-focus: light-dark(var(--blue-700), var(--blue-300));
 
     --hairline: 1px solid var(--color-border);
     --hairline-strong: 1px solid var(--color-border-strong);
+    --rule: 2px solid var(--color-border);
 
     /* ---------------------------------------------------------------- type */
 
-    --font-display: "IBM Plex Sans", "IBM Plex Sans Fallback", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
-    --font-body: "IBM Plex Serif", "IBM Plex Serif Fallback", Georgia, Cambria, serif;
-    --font-mono: "IBM Plex Mono", "IBM Plex Mono Fallback", ui-monospace, SFMono-Regular, Consolas, "Liberation Mono", monospace;
+    --font-display: "Bricolage Grotesque", "Bricolage Grotesque Fallback", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+    --font-body: "Instrument Sans", "Instrument Sans Fallback", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+    /* Code only, so it is the system's own face and costs no download. */
+    --font-mono: ui-monospace, SFMono-Regular, Consolas, "Liberation Mono", monospace;
 
-    /* Fluid across 20rem–80rem (320–1280px). Below and above, the clamp holds.
-       --step--2 carries every eyebrow, tag and metadata label sitewide —
-       bumped from 12–13px to 13–14px, since scanning for what was built and
-       what it cost depends on exactly this text being easy to read, not on
-       it visibly signalling "secondary" through size alone. */
-    --step--2: clamp(0.8125rem, 0.79rem + 0.104vw, 0.875rem);
-    --step--1: clamp(0.875rem, 0.854rem + 0.104vw, 0.9375rem);
-    --step-0: clamp(1rem, 0.979rem + 0.104vw, 1.0625rem);
-    --step-1: clamp(1.2rem, 1.167rem + 0.167vw, 1.3rem);
-    --step-2: clamp(1.4rem, 1.317rem + 0.417vw, 1.65rem);
-    --step-3: clamp(1.65rem, 1.517rem + 0.667vw, 2.05rem);
-    --step-4: clamp(1.95rem, 1.733rem + 1.083vw, 2.6rem);
-    --step-5: clamp(2.25rem, 1.9rem + 1.75vw, 3.3rem);
+    /* Fluid across 20rem–80rem (320–1280px). Below and above, the clamp holds. */
+    --step--2: clamp(0.875rem, 0.854rem + 0.104vw, 0.9375rem);
+    --step--1: clamp(0.9375rem, 0.917rem + 0.104vw, 1rem);
+    --step-0: clamp(1.0625rem, 1.042rem + 0.104vw, 1.125rem);
+    --step-1: clamp(1.25rem, 1.208rem + 0.208vw, 1.375rem);
+    --step-2: clamp(1.5rem, 1.417rem + 0.417vw, 1.75rem);
+    --step-3: clamp(1.625rem, 1.417rem + 1.042vw, 2.25rem);
+    --step-4: clamp(2rem, 1.583rem + 2.083vw, 3.25rem);
+    --step-5: clamp(2.5rem, 1.875rem + 3.125vw, 4.375rem);
 
+    --leading-display: 1.02;
     --leading-tight: 1.15;
     --leading-snug: 1.3;
-    --leading-normal: 1.65;
-    --leading-loose: 1.75;
+    --leading-normal: 1.55;
+    --leading-loose: 1.65;
 
-    --tracking-tight: -0.012em;
-    --tracking-wide: 0.07em;
+    --tracking-display: -0.032em;
+    --tracking-tight: -0.018em;
 
     --weight-regular: 400;
     --weight-medium: 500;
     --weight-semibold: 600;
+    --weight-bold: 700;
+    --weight-heavy: 800;
 
     /* ---------------------------------------------------------------- measure */
 
-    /* `ch` is the advance width of "0". IBM Plex Serif's average character is
-       narrower than that — 66ch measured at 84 real characters per line against
-       rendered paragraphs, confirmed with scripts/ui-shots.mjs, well past the
-       60–70 target. 51ch was the value that brought it back into range. */
-    --measure: 51ch;
-    --measure-tight: 46ch;
+    /* `ch` is the advance width of "0". Instrument Sans's average character is
+       about two thirds of that, so 45ch holds roughly 65 characters of English,
+       confirmed against rendered paragraphs with scripts/ui-shots.mjs. */
+    --measure: 45ch;
+    --measure-tight: 40ch;
     --measure-title: 18ch;
 
-    /* The mono rail's fixed width in the record layout — a case study's date,
+    /* The label rail's fixed width in the record layout — a case study's date,
        grade or section number sits here beside the wide prose column. Tokenised
        because layout.css, article.css and the context strip all share it. */
     --rail-width: 11rem;
@@ -189,13 +215,12 @@
     --gutter: clamp(1.25rem, 0.917rem + 1.667vw, 2.25rem);
     --wrap-max: 75rem;
 
-    /* Near-zero and deliberately uneven rather than a single repeated radius —
-       a card, a chip and a tag are different levels of the same hierarchy and
-       read as such. --radius-pill is the one exception, for anything that is
-       actually a track (the theme toggle's disc, the skip link's pill). */
-    --radius-xs: 1px;
-    --radius-s: 2px;
-    --radius-m: 4px;
+    /* Soft and stepped: a control, a small box, a panel. --radius-pill is for
+       anything that is a track or a tag. */
+    --radius-xs: 4px;
+    --radius-s: 10px;
+    --radius-m: 12px;
+    --radius-l: 18px;
     --radius-pill: 999px;
 
     /* ---------------------------------------------------------------- motion */
@@ -203,14 +228,15 @@
     --duration-fast: 120ms;
     --duration-base: 180ms;
     --duration-slow: 420ms;
-    --ease-out: cubic-bezier(0.22, 0.61, 0.36, 1);
+    --ease-out: cubic-bezier(0.2, 0.8, 0.2, 1);
+    --ease-spring: cubic-bezier(0.34, 1.56, 0.64, 1);
     --ease-standard: cubic-bezier(0.4, 0, 0.2, 1);
 
     /* Distance tokens, so reduced motion can flatten the movement without
        touching a single transition declaration. */
     --reveal-shift: 0.75rem;
     --nav-shift: 0.5rem;
-    --lift-shift: 2px;
+    --lift-shift: 3px;
     --stagger: 60ms;
 
     /* ---------------------------------------------------------------- depth */
@@ -221,7 +247,7 @@
       acquires it.
     */
 
-    --shadow-overlay: 0 1px 2px rgb(23 19 16 / 0.06), 0 18px 40px -18px rgb(23 19 16 / 0.24);
+    --shadow-overlay: 0 1px 2px rgb(20 33 58 / 0.08), 0 18px 40px -18px rgb(20 33 58 / 0.28);
 }
 
 /* 64em, not 48em.

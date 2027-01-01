@@ -176,65 +176,93 @@ always named in text — colour is reinforcement, never the only signal.</p>
     </div>
 </div>
 
-<h2>Numbered list</h2>
+<h2>Rows</h2>
 
-<p>For genuinely sequential or ranked content — the homepage's selected work, the
-archive's dated entries. Not used for anything that is not actually a sequence.</p>
+<p>The list of destinations, as the homepage, the work index and the writing
+index use it. The whole row is clickable and the title is the link that names
+it. <code>rows--split</code> puts the summary beside the title from 60em.</p>
 
-<ol class="numbered-list">
-    <li class="numbered-list__item">
-        <p class="numbered-list__eyebrow">2025 – 2026</p>
-        <div>
-            <h3 class="numbered-list__title"><a href="{{ '/work/' | url }}">Numbered item title</a></h3>
-            <p class="numbered-list__body">One line naming the problem and the outcome.</p>
+<ul class="rows rows--rich rows--split">
+    <li>
+        <div class="rows__link">
+            <div class="rows__head">
+                <p class="rows__meta"><span>2025 – 2026</span> <span class="rows__flag">Start here</span></p>
+                <h3 class="rows__title"><a href="{{ '/work/' | url }}">A row with a summary</a></h3>
+            </div>
+            <div class="rows__summary">
+                <p class="rows__lead">The one-line answer for a reader who is scanning.</p>
+                <p>The fuller description under it.</p>
+                <ul class="chips">
+                    <li class="chip">Python</li>
+                    <li class="chip">Playwright</li>
+                </ul>
+            </div>
+            {% include "partials/arrow.njk" %}
         </div>
-    </li>
-</ol>
-
-<h2>Definition list</h2>
-
-<p>"What I own" on the homepage — three short statements read faster as a
-hairline-ruled list than as three cards the eye has to scan independently.</p>
-
-<div class="definition-list">
-    <div class="definition-list__item">
-        <h3 class="definition-list__term">A definition term</h3>
-        <p class="definition-list__description">Its one-sentence description.</p>
-    </div>
-</div>
-
-<h2>Cards</h2>
-
-<p>The whole card is clickable: the title's own link is the only link inside
-it, extended to the card's bounds. There is nothing here for a screen reader
-to disambiguate, and nothing here breaks if a card ever gains a second link.</p>
-
-<ul class="card-list">
-    <li class="card card--case-study">
-        <p class="card__eyebrow">2025 – 2026</p>
-        <h3 class="card__title"><a href="{{ '/work/' | url }}">Case study card</a></h3>
-        <p class="card__outcome">The one-line, number-free answer for a reader who is scanning rather than reading.</p>
-        <p class="card__body">The card used on the work index, with an eyebrow, a
-        linked title and a body.</p>
-    </li>
-    <li class="card card--case-study card--flagship">
-        <p class="card__eyebrow">2025 – 2026 <span class="card__flag">Start here</span></p>
-        <h3 class="card__title"><a href="{{ '/work/' | url }}">Flagship case study card</a></h3>
-        <p class="card__body">The one entry a reader hiring for this specific
-        work should read first. The flag is a real signal, not decoration.</p>
-    </li>
-    <li class="card card--post">
-        <p class="card__eyebrow"><time datetime="2026-01-01">1 January 2026</time></p>
-        <h3 class="card__title"><a href="{{ '/writing/' | url }}">Post card</a></h3>
-        <p class="card__body">The card used on the writing index.</p>
     </li>
 </ul>
 
-<div class="card card--plain">
-    <h3 class="card__title">Plain card</h3>
-    <p class="card__body">Used for the open-source list and the "what I own"
-    section.</p>
-    <p class="card__meta">Python · MIT · {% metric "golden_dataset_hpv" %} cases</p>
+<p>The compact form, for related reading, contact links and the 404.</p>
+
+<ul class="rows rows--writing rows--rich">
+    <li>
+        <div class="rows__link">
+            <p class="rows__title"><a href="{{ '/writing/' | url }}">A compact row</a></p>
+            <p class="rows__summary">Why it is worth opening.</p>
+            {% include "partials/arrow.njk" %}
+        </div>
+    </li>
+</ul>
+
+<h2>Ledger</h2>
+
+<p>Ruled like rows, for records that are read in place.</p>
+
+<ul class="ledger">
+    <li>
+        <div>
+            <h3 class="ledger__title">A system without a case study</h3>
+            <p class="rows__meta">2025</p>
+            <ul class="chips">
+                <li class="chip">Python</li>
+            </ul>
+        </div>
+        <div class="ledger__body">
+            <p>What it was and why it mattered.</p>
+            <p class="ledger__note">{% metric "golden_dataset_hpv" %} cases</p>
+        </div>
+    </li>
+</ul>
+
+<h2>Brings, panel and next</h2>
+
+<div class="brings">
+    <div class="brings__item">
+        <h3 class="brings__title">A short position</h3>
+        <p>One or two sentences, set two across once the column has room.</p>
+    </div>
+    <div class="brings__item">
+        <h3 class="brings__title">A second one</h3>
+        <p>Its own sentence.</p>
+    </div>
+</div>
+
+<p class="panel">A panel, for the one paragraph on a page that looks forward.</p>
+
+<div class="heading-next">
+    <p class="heading-next__title">A closing prompt</p>
+    <p class="button-row">
+        <a class="button button--primary" href="mailto:{{ site.email }}">Email me</a>
+    </p>
+</div>
+
+<h2>Dark band</h2>
+
+<div class="case-study__header band-desk">
+    <div class="wrap">
+        <p class="case-study__eyebrow"><span class="case-study__number">Case study 1</span> <span>2025 – 2026</span></p>
+        <p class="case-study__outcome">The head of a case study stays dark in both themes.</p>
+    </div>
 </div>
 
 <h2>Callout</h2>
@@ -243,7 +271,7 @@ to disambiguate, and nothing here breaks if a card ever gains a second link.</p>
 
 <div class="callout callout--limitation">
     <h3 class="callout__title">The limitation callout</h3>
-    <p>Carries the rust signal token rather than a warning icon, because the
+    <p>Carries the amber signal token rather than a warning icon, because the
     heading already says what it is.</p>
 </div>
 

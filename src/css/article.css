@@ -13,22 +13,16 @@
   eleventy.config.js from the page's own h2s, so it cannot list a section that
   does not exist or miss one that does.
 
-  Mono and small, like every other rail on this site (the record's grade
-  column, the context strip's labels, the case-study number). It is apparatus,
-  not content, and should read as the same kind of thing as the other apparatus.
+  Small, like every other rail on this site (the record's grade column, the
+  context strip's labels, the case-study number). It is apparatus, not content, and should read as the same kind of thing as the other apparatus.
 */
 .doc__rail {
-    font-family: var(--font-mono);
     font-size: var(--step--2);
-    letter-spacing: var(--tracking-wide);
 }
 
 .doc__rail-title {
-    font-family: var(--font-mono);
     font-size: var(--step--2);
     font-weight: var(--weight-semibold);
-    letter-spacing: var(--tracking-wide);
-    text-transform: uppercase;
     color: var(--color-text-subtle);
     margin-block-end: var(--space-s);
 }
@@ -72,14 +66,36 @@
     }
 }
 
+@media (min-width: 64em) {
+    .doc--bar .doc__rail-title {
+        white-space: nowrap;
+        margin-block-end: 0;
+        padding-inline-start: 0;
+    }
+
+    .doc--bar .doc__rail a {
+        border-inline-start: 0;
+        padding-inline-start: 0;
+    }
+}
+
 /* ================================================================ page header */
 
-.page__header,
+/* Stacked and unruled, like the homepage's opening. */
+.page__header {
+    padding-block: var(--space-xl) 0;
+    margin-block-end: var(--space-l);
+}
+
+/* A post opens on a band like a case study's, in the panel colour. */
 .case-study__header,
 .post__header {
-    padding-block: var(--space-xl) var(--space-l);
-    border-block-end: var(--hairline);
+    padding-block: var(--space-xl);
     margin-block-end: var(--space-xl);
+}
+
+.post__header {
+    background-color: var(--color-surface);
 }
 
 .page__eyebrow,
@@ -89,18 +105,18 @@
     flex-wrap: wrap;
     gap: var(--space-2xs) var(--space-s);
     align-items: baseline;
-    font-family: var(--font-mono);
-    font-size: var(--step--2);
-    font-weight: var(--weight-medium);
-    letter-spacing: var(--tracking-wide);
-    text-transform: uppercase;
+    font-size: var(--step--1);
+    font-weight: var(--weight-semibold);
     color: var(--color-text-subtle);
     margin-block-end: var(--space-s);
 }
 
+.case-study__eyebrow {
+    color: var(--color-on-desk-muted);
+}
+
 .case-study__number {
-    color: var(--color-accent-text);
-    font-weight: var(--weight-semibold);
+    color: var(--color-on-desk-signal);
 }
 
 .post__reading-time::before {
@@ -112,8 +128,18 @@
 .page__title,
 .case-study__title,
 .post__title {
+    max-inline-size: 22ch;
+    overflow-wrap: break-word;
+}
+
+/* A case study or post title is a sentence, so it takes a step down. */
+.case-study__title,
+.post__title {
     font-size: var(--step-4);
-    max-inline-size: 24ch;
+}
+
+.case-study__title {
+    color: var(--color-on-desk);
 }
 
 /*
@@ -121,25 +147,20 @@
   answer underneath it for a reader who is scanning rather than reading, so
   neither reader has to work for what they came for.
 */
-.case-study__outcome {
-    font-size: var(--step-1);
-    color: var(--color-text-muted);
-    max-inline-size: var(--measure);
-    margin-block-start: var(--space-s);
-}
-
+.case-study__outcome,
 .page__lede {
     margin-block-start: var(--space-m);
     font-size: var(--step-1);
     line-height: var(--leading-normal);
-    color: var(--color-text-muted);
     max-inline-size: var(--measure);
 }
 
+.case-study__outcome {
+    color: var(--color-on-desk-muted);
+}
+
 /* At narrow widths the lede's own font step drops the line below the 45ch
-   readability floor before the column has a chance to grow. Sized down to
-   the body step here specifically, rather than in the shared token, since
-   `.case-study__outcome` shares --step-1 and hits the same floor. */
+   readability floor before the column has a chance to grow. */
 @media (max-width: 48em) {
     .page__lede,
     .case-study__outcome {
@@ -147,49 +168,18 @@
     }
 }
 
-/*
-  The header, side by side.
+/* In a long read, tables, code and callouts stop at one shared edge. */
+:is(.case-study__body, .post__body) > :is(.table-scroll, pre, .callout, .gate) {
+    max-inline-size: 52rem;
+}
 
-  The title caps at 24ch and the lede at 51ch, so stacked they occupied a 600px
-  column and left the rest of a 1344px band empty — 410px of vertical space on
-  /work/ for five lines of text. Beside each other they cost one block instead
-  of two and the band is actually used.
+/* The about page's positions, inside a column the grid would squeeze. */
+.page__body .brings {
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 17rem), 1fr));
+}
 
-  No markup change and no `:has()`. The eyebrow spans both tracks and the two
-  remaining children auto-place into them, so a header with no lede simply
-  leaves the second track empty and the title keeps its cap either way.
-
-  Baseline-aligned rather than top-aligned: the title's cap height and the
-  lede's first line are what the eye pairs, and top alignment leaves the
-  smaller text visibly floating.
-*/
-@media (min-width: 64em) {
-    /*
-      `:not(.wrap--measure)` is load-bearing. /work/ composes its header as
-      `.wrap.wrap--measure`, so without the guard this split a 520px box into
-      two ~250px columns and the lede went from four lines to eight — the page
-      got 122px taller from a rule meant to shorten it. A two-column header only
-      makes sense on a container that has two columns' worth of room.
-    */
-    .case-study__header > .wrap,
-    .page__header > .wrap:not(.wrap--measure) {
-        display: grid;
-        grid-template-columns: minmax(0, 1.1fr) minmax(0, 0.9fr);
-        column-gap: var(--space-xl);
-        align-items: baseline;
-    }
-
-    .case-study__eyebrow,
-    .page__eyebrow {
-        grid-column: 1 / -1;
-    }
-
-    /* The stacking margins are what separated them vertically; side by side
-       they only push the lede's first line off the title's baseline. */
-    .case-study__outcome,
-    .page__lede {
-        margin-block-start: 0;
-    }
+.page__body .brings__title {
+    font-size: var(--step-1);
 }
 
 /* ================================================================ scroll progress */
@@ -233,9 +223,8 @@
 */
 .context-strip {
     margin-block-end: var(--space-xl);
-    border: var(--hairline);
-    border-radius: var(--radius-s);
-    background-color: var(--color-surface-sunken);
+    border-radius: var(--radius-l);
+    background-color: var(--color-surface);
     padding: var(--space-m);
     font-size: var(--step--1);
 }
@@ -247,11 +236,8 @@
 }
 
 .context-strip dt {
-    font-family: var(--font-mono);
     font-size: var(--step--2);
     font-weight: var(--weight-semibold);
-    letter-spacing: var(--tracking-wide);
-    text-transform: uppercase;
     color: var(--color-text-subtle);
     margin-block-end: var(--space-3xs);
 }
@@ -325,6 +311,43 @@
     }
 }
 
+/* Under a section heading, from where `.with` splits in two. */
+.with__head .context-strip {
+    margin-block: var(--space-l) 0;
+}
+
+@media (min-width: 60em) {
+    .with__head .context-strip__row {
+        display: block;
+    }
+
+    .with__head .context-strip dt {
+        margin-block-end: var(--space-3xs);
+    }
+}
+
+/* A post's related list, moved into the third track. */
+@media (min-width: 64em) {
+    .doc__aside .related__title {
+        font-size: var(--step-1);
+    }
+
+    .doc__aside .rows--rich .rows__link,
+    .doc__aside .rows--rich .rows__link:hover {
+        margin-inline: 0;
+        padding-inline: var(--space-2xs);
+        grid-template-columns: minmax(0, 1fr);
+    }
+
+    .doc__aside .rows--rich.rows--writing .rows__title {
+        font-size: var(--step-0);
+    }
+
+    .doc__aside .rows svg {
+        display: none;
+    }
+}
+
 /* ================================================================ figures */
 
 /*
@@ -387,7 +410,15 @@
 .chart__value,
 .chart__label {
     fill: currentColor;
-    font-family: var(--font-mono);
+    font-family: var(--font-body);
+    font-variant-numeric: tabular-nums;
+}
+
+/* Diagrams set a monospace face as an SVG attribute; this outranks it so they
+   match the page. The body face is narrower, so no label outgrows its box. */
+.diagram g,
+.diagram text {
+    font-family: var(--font-body);
 }
 
 .chart__value {
@@ -423,12 +454,12 @@
     overflow-x: auto;
     overscroll-behavior-x: contain;
     border: var(--hairline);
-    border-radius: var(--radius-s);
+    border-radius: var(--radius-m);
     padding: var(--space-s);
-    background-color: var(--color-bg);
+    background-color: var(--color-surface);
     background-image:
-        linear-gradient(to right, var(--color-bg) 30%, transparent),
-        linear-gradient(to left, var(--color-bg) 30%, transparent),
+        linear-gradient(to right, var(--color-surface) 30%, transparent),
+        linear-gradient(to left, var(--color-surface) 30%, transparent),
         linear-gradient(to right, var(--color-border-interactive), transparent),
         linear-gradient(to left, var(--color-border-interactive), transparent);
     background-repeat: no-repeat;
@@ -437,10 +468,116 @@
     background-attachment: local, local, scroll, scroll;
 }
 
+/* A file name broken across four lines is unreadable; the table scrolls. */
+.table-scroll code {
+    white-space: nowrap;
+}
+
 .table-scroll table {
     display: table;
     min-inline-size: 100%;
     inline-size: auto;
+}
+
+/* ================================================================ archive */
+
+/*
+  Thirty-odd rows of four columns. Below 48em each row stacks (year, system,
+  context, stack) instead of scrolling sideways. Paper gets the table.
+*/
+.archive .table-scroll {
+    border: 0;
+    border-radius: 0;
+    padding: 0;
+    background: none;
+}
+
+.archive :is(table, tbody, tr, td) {
+    display: block;
+}
+
+.archive .table-scroll table {
+    display: block;
+}
+
+.archive thead {
+    position: absolute;
+    inline-size: 1px;
+    block-size: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+}
+
+.archive tbody tr {
+    padding-block: var(--space-m);
+    border-block-start: var(--rule);
+}
+
+.archive td {
+    padding: 0;
+    border: 0;
+}
+
+.archive td + td {
+    margin-block-start: var(--space-2xs);
+}
+
+.archive td:first-child,
+.archive td:last-child {
+    color: var(--color-text-subtle);
+}
+
+.archive td:nth-child(2) {
+    font-family: var(--font-display);
+    font-size: var(--step-1);
+    font-weight: var(--weight-bold);
+    line-height: var(--leading-tight);
+}
+
+.archive td:nth-child(2) br + a {
+    font-family: var(--font-body);
+    font-size: var(--step--1);
+    font-weight: var(--weight-medium);
+}
+
+@media print, (min-width: 48em) {
+    .archive .table-scroll table {
+        display: table;
+    }
+
+    .archive thead {
+        position: static;
+        display: table-header-group;
+        inline-size: auto;
+        block-size: auto;
+        clip-path: none;
+    }
+
+    .archive tbody {
+        display: table-row-group;
+    }
+
+    .archive tr {
+        display: table-row;
+    }
+
+    .archive td {
+        display: table-cell;
+        padding: var(--space-s) var(--space-s) var(--space-s) 0;
+        border-block-end: var(--rule);
+    }
+
+    .archive td:first-child {
+        inline-size: 6rem;
+    }
+
+    .archive td:nth-child(2) {
+        inline-size: 28%;
+    }
+
+    .archive th {
+        border-block-end-width: 2px;
+    }
 }
 
 /* ================================================================ chips */
@@ -455,12 +592,11 @@
 
 .chip {
     display: inline-block;
-    padding: 0.15em 0.6em;
+    padding: 0.15em 0.7em;
     border: var(--hairline-strong);
     border-radius: var(--radius-pill);
-    background-color: var(--color-surface);
-    font-family: var(--font-mono);
     font-size: var(--step--2);
+    font-weight: var(--weight-medium);
     color: var(--color-text-muted);
     white-space: nowrap;
 }
@@ -473,6 +609,9 @@
 /* A chip that is also a link — an underline plus the same hover shift as
    `.button--ghost`, so it reads as clickable rather than as a tag. */
 .chip--link {
+    /* A repository name can be wider than the aside. */
+    white-space: normal;
+    overflow-wrap: anywhere;
     text-decoration: underline;
     text-decoration-color: var(--color-border-interactive);
 }
@@ -501,13 +640,11 @@
 */
 
 .metric {
-    font-family: var(--font-mono);
     font-variant-numeric: tabular-nums;
 }
 
 .metric__value {
-    font-weight: var(--weight-semibold);
-    letter-spacing: var(--tracking-tight);
+    font-weight: var(--weight-bold);
     color: var(--color-text);
 }
 
@@ -574,24 +711,19 @@
 .architecture-note {
     margin-block: var(--space-l);
     padding: var(--space-s) var(--space-m);
-    border: var(--hairline);
-    border-inline-start: 2px solid var(--color-accent);
-    border-radius: var(--radius-s);
-    background-color: var(--color-surface);
+    border-radius: var(--radius-l);
+    background-color: var(--color-surface-accent);
     font-size: var(--step--1);
     line-height: var(--leading-normal);
-    color: var(--color-text-muted);
+    color: var(--color-text);
     max-inline-size: var(--measure);
 }
 
 .architecture-note__label {
     display: inline-block;
     margin-inline-end: var(--space-2xs);
-    font-family: var(--font-mono);
     font-size: var(--step--2);
     font-weight: var(--weight-semibold);
-    letter-spacing: var(--tracking-wide);
-    text-transform: uppercase;
     color: var(--color-accent-text);
 }
 
@@ -600,9 +732,7 @@
 .callout {
     margin-block: var(--space-l);
     padding: var(--space-m);
-    border: var(--hairline);
-    border-inline-start: 3px solid var(--color-accent);
-    border-radius: var(--radius-s);
+    border-radius: var(--radius-l);
     background-color: var(--color-surface);
 }
 
@@ -616,15 +746,14 @@
 }
 
 /*
-  The signature component, and rust's entire job on this site.
+  The signature component, and amber's entire job on this site.
 
-  Everything else is ink and teal precisely so this reads as a different
-  register the moment it appears. If rust shows up more than twice in a
+  Everything else is navy and blue precisely so this reads as a different
+  register the moment it appears. If amber shows up more than twice in a
   viewport the design has stopped saying "this is the part where I was wrong"
   and started saying "this is a warning box".
 */
 .callout--limitation {
-    border-inline-start-color: var(--color-signal);
     background-color: var(--color-surface-signal);
 }
 
@@ -634,27 +763,6 @@
 
 .callout--limitation a {
     color: var(--color-signal-text);
-}
-
-/*
-  Four independent items, not a narrative that reads top to bottom, so a
-  2-column grid at desktop reads fine out of order. `gap` replaces `.callout`'s
-  own `margin-block` here — the two would otherwise stack, since margins don't
-  collapse between grid items the way they do between block siblings.
-*/
-.callout-grid {
-    display: grid;
-    gap: var(--space-l);
-}
-
-.callout-grid .callout {
-    margin-block: 0;
-}
-
-@media (min-width: 60em) {
-    .callout-grid {
-        grid-template-columns: repeat(2, minmax(0, 1fr));
-    }
 }
 
 /* ================================================================ capability matrix */
@@ -671,9 +779,8 @@
 .level-key {
     margin-block-end: var(--space-xl);
     padding: var(--space-m);
-    border: var(--hairline);
-    border-radius: var(--radius-s);
-    background-color: var(--color-surface-sunken);
+    border-radius: var(--radius-l);
+    background-color: var(--color-surface);
     font-size: var(--step--1);
 }
 
@@ -700,14 +807,9 @@
     }
 }
 
-.capability,
-.capability__group {
+.capability {
     display: grid;
     gap: var(--space-l);
-}
-
-.capability__group + .capability__group {
-    margin-block-start: var(--space-2xl);
 }
 
 .capability__level {
@@ -722,14 +824,9 @@
   its written definition are the honest version of the same claim.
 */
 .capability__level-title {
-    font-family: var(--font-mono);
-    font-size: var(--step--2);
+    font-size: var(--step--1);
     font-weight: var(--weight-semibold);
-    letter-spacing: var(--tracking-wide);
-    text-transform: uppercase;
     color: var(--color-accent-text);
-    padding-block-end: var(--space-2xs);
-    border-block-end: var(--hairline-strong);
 }
 
 .capability__list {
@@ -743,12 +840,15 @@
     display: grid;
     gap: var(--space-3xs);
     align-content: start;
+    max-inline-size: none;
+    padding-block-start: var(--space-s);
+    border-block-start: var(--rule);
 }
 
 .capability__name {
     font-family: var(--font-display);
-    font-weight: var(--weight-semibold);
-    font-size: var(--step-0);
+    font-weight: var(--weight-bold);
+    font-size: var(--step-1);
 }
 
 .capability__note {
@@ -759,11 +859,8 @@
 
 .capability__evidence {
     justify-self: start;
-    font-family: var(--font-mono);
     font-size: var(--step--2);
     font-weight: var(--weight-medium);
-    letter-spacing: var(--tracking-wide);
-    text-transform: uppercase;
 }
 
 @media (min-width: 48em) {
@@ -781,110 +878,134 @@
     }
 }
 
-/* ================================================================ contact */
-
-.contact-list {
-    list-style: none;
-    padding: 0;
-    display: grid;
-    gap: var(--space-2xs);
-    font-size: var(--step-1);
-}
-
 /* ================================================================ résumé */
 
 /*
-  A narrow sidebar (title, scan facts, stack, contact buttons) beside the
-  fuller record, rather than everything stacked in one column — the
-  conventional CV layout, and it roughly halves this page's scroll length at
-  desktop widths. Below 60em there's no room for a sidebar this size, so
-  `.resume` falls back to the single stacked column every other page uses,
-  and `.resume__scan` keeps its own bottom rule instead.
+  One sheet of paper: a name and contact block, then ruled sections with the
+  heading in a narrow left column from 48em. The column also keeps the text to a
+  readable line inside a sheet wider than the measure.
 
-  Scoped to `main .resume`, not bare `.resume`: `bodyClass: resume` puts the
-  same class name on `<body>` (resume.njk's front matter), and an
-  unqualified `.resume { display: grid }` here would turn the whole page —
-  header included — into a grid too.
+  Scoped to `main .resume`: `bodyClass: resume` puts the same class on <body>.
 */
-@media (min-width: 60em) {
-    main .resume {
-        display: grid;
-        grid-template-columns: minmax(0, 1fr) minmax(0, 2fr);
-        gap: var(--space-2xl);
-        align-items: start;
-    }
-
-    .resume__scan {
-        position: sticky;
-        top: var(--space-l);
-        padding-block-end: 0;
-        padding-inline-end: var(--space-l);
-        border-block-end: 0;
-        border-inline-end: var(--hairline);
-    }
-}
-
-.resume__section {
-    padding-block-start: var(--space-l);
+main .resume {
+    inline-size: min(100% - 2 * var(--gutter), 52rem);
     margin-block-start: var(--space-l);
-    border-block-start: var(--hairline);
+    padding: var(--space-m);
+    border: var(--hairline);
+    border-radius: var(--radius-s);
+    background-color: var(--color-surface);
+    font-size: var(--step--1);
+    line-height: var(--leading-normal);
 }
 
-.resume__section:first-of-type {
-    border-block-start: 0;
-    margin-block-start: 0;
-    padding-block-start: 0;
+.resume__head {
+    display: grid;
+    gap: var(--space-s);
+    justify-items: start;
+    padding-block-end: var(--space-m);
 }
 
-.resume__scan {
-    padding-block-end: var(--space-l);
-    border-block-end: var(--hairline-strong);
+.resume__name {
+    font-size: var(--step-4);
 }
 
-.resume__scan-title {
-    font-family: var(--font-display);
-    font-size: var(--step-1);
+.resume__role-line {
+    margin-block-start: var(--space-3xs);
+    font-size: var(--step-0);
     font-weight: var(--weight-semibold);
 }
 
-.resume__scan-facts {
+.resume__contact {
     list-style: none;
     padding: 0;
+    overflow-wrap: anywhere;
+}
+
+html:not(.js) .resume__print {
+    display: none;
+}
+
+.resume__section {
     display: grid;
-    gap: var(--space-2xs);
-    margin-block-start: var(--space-s);
-    color: var(--color-text-muted);
+    grid-template-columns: minmax(0, 1fr);
+    gap: var(--space-xs) var(--space-m);
+    padding-block: var(--space-m);
+    border-block-start: var(--rule);
 }
 
-.resume__scan-stack {
-    margin-block-start: var(--space-s);
-    font-family: var(--font-mono);
-    font-size: var(--step--1);
-    color: var(--color-text-subtle);
+.resume__section:last-child {
+    padding-block-end: 0;
 }
 
-.resume__scan .button-row {
-    margin-block-start: var(--space-m);
+.resume__section h2 {
+    font-size: var(--step-1);
+}
+
+.resume__section :is(p, ul) + :is(p, ul) {
+    margin-block-start: var(--space-2xs);
+}
+
+.resume__section ul {
+    padding-inline-start: 1.1em;
+}
+
+.resume__section li + li {
+    margin-block-start: var(--space-3xs);
 }
 
 .resume__role + .resume__role {
-    margin-block-start: var(--space-l);
+    margin-block-start: var(--space-m);
+}
+
+.resume__role-head {
+    display: flex;
+    flex-direction: column;
+    gap: 0 var(--space-s);
+}
+
+.resume__dates,
+.resume__meta {
+    color: var(--color-text-subtle);
+}
+
+.resume__dates {
+    font-variant-numeric: tabular-nums;
+    white-space: nowrap;
 }
 
 .resume__meta {
-    display: flex;
-    flex-wrap: wrap;
-    gap: var(--space-3xs) var(--space-s);
-    font-family: var(--font-mono);
-    font-size: var(--step--1);
-    color: var(--color-text-subtle);
-    margin-block-end: var(--space-2xs);
+    margin-block-end: var(--space-3xs);
+}
+
+@media (min-width: 48em) {
+    main .resume {
+        padding: var(--space-xl);
+    }
+
+    .resume__head {
+        grid-template-columns: minmax(0, 1fr) auto;
+        align-items: start;
+    }
+
+    .resume__print {
+        grid-column: 1 / -1;
+    }
+
+    .resume__section {
+        grid-template-columns: 9rem minmax(0, 1fr);
+    }
+
+    .resume__role-head {
+        flex-direction: row;
+        flex-wrap: wrap;
+        justify-content: space-between;
+        align-items: baseline;
+    }
 }
 
 /* ================================================================ footers */
 
-.case-study__footer,
-.post__footer {
+.case-study__footer {
     margin-block-start: var(--space-2xl);
     padding-block-start: var(--space-l);
     border-block-start: var(--hairline);
@@ -901,62 +1022,16 @@
 }
 
 .related__title {
-    font-family: var(--font-mono);
-    font-size: var(--step--2);
-    font-weight: var(--weight-semibold);
-    letter-spacing: var(--tracking-wide);
-    text-transform: uppercase;
-    color: var(--color-text-subtle);
-    margin-block-end: var(--space-2xs);
+    font-size: var(--step-3);
 }
 
-.related__list {
-    list-style: none;
-    padding: 0;
-    display: grid;
-    gap: var(--space-xs);
-}
-
-/*
-  The reason to click, carried over from the curated list that used to sit in
-  the body. It wraps under the title on a narrow screen and sits beside it once
-  there is room, so a four-item list stays four lines on desktop.
-*/
-.related__why {
-    display: block;
-    color: var(--color-text-muted);
-    font-size: var(--step--1);
-    max-inline-size: var(--measure);
-}
-
-@media (min-width: 48em) {
-    .related__why::before {
-        content: "· ";
-    }
-
-    .related__why {
-        display: inline;
-    }
-}
-
-/*
-  The highest-conviction moment on the page — a reader who finished the case
-  study — otherwise fell straight through "Related work" into the site
-  footer with no prompt. Same button pair as the hero, so the payoff of
-  reading gets the same visual weight as the invitation to start.
-*/
-.case-study__cta {
-    margin-block-start: var(--space-l);
-    padding-block-start: var(--space-l);
-    border-block-start: var(--hairline);
-}
-
-.case-study__cta .button-row {
+.related .rows {
     margin-block-start: var(--space-s);
+    max-inline-size: 52rem;
 }
 
-.post__footer .chips {
-    margin-block-end: var(--space-l);
+.case-study__cta {
+    margin-block-start: var(--space-xl);
 }
 
 /*
@@ -966,12 +1041,9 @@
   rule is left alone for everything else.
 */
 .capability__list > li + li,
-.contact-list > li + li,
-.related__list > li + li,
 .chips > li + li,
-.card-list > li + li,
-.other-systems > li + li,
-.timeline > li + li,
-.numbered-list > li + li {
+.rows > li + li,
+.ledger > li + li,
+.timeline > li + li {
     margin-block-start: 0;
 }

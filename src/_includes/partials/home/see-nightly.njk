@@ -1,0 +1,13 @@
+<svg class="chartlet" viewBox="0 0 480 300" role="img" aria-label="Response times climb over six nightly runs from {% metricValue "nudge_p95_baseline" %} to {% metricValue "nudge_p95_latest" %}, all under the {% metricValue "nudge_p95_gate" %} limit">
+    <line class="chartlet__gate" x1="30" x2="450" y1="62" y2="62"/>
+    <text x="30" y="46">{% metricValue "nudge_p95_gate" %} limit</text>
+    <path class="chartlet__slope" pathLength="1" d="M50 237 L430 122"/>
+    <circle class="night night--old" cx="50" cy="237" r="9"/>
+    <circle class="night night--old" cx="126" cy="214" r="9"/>
+    <circle class="night night--old" cx="202" cy="191" r="9"/>
+    <circle class="night night--old" cx="278" cy="168" r="9"/>
+    <circle class="night night--old" cx="354" cy="145" r="9"/>
+    <circle class="night" cx="430" cy="122" r="12"/>
+    <text x="446" y="98" text-anchor="end">Tonight {% metricValue "nudge_p95_latest" %}</text>
+    <text class="late" x="40" y="276">{% metricValue "nudge_p95_baseline" %}</text>
+</svg>
