@@ -66,18 +66,36 @@
     }
 }
 
+@media (min-width: 64em) {
+    .doc--bar .doc__rail-title {
+        white-space: nowrap;
+        margin-block-end: 0;
+        padding-inline-start: 0;
+    }
+
+    .doc--bar .doc__rail a {
+        border-inline-start: 0;
+        padding-inline-start: 0;
+    }
+}
+
 /* ================================================================ page header */
 
 /* Stacked and unruled, like the homepage's opening. */
-.page__header,
-.post__header {
+.page__header {
     padding-block: var(--space-xl) 0;
     margin-block-end: var(--space-l);
 }
 
-.case-study__header {
+/* A post opens on a band like a case study's, in the panel colour. */
+.case-study__header,
+.post__header {
     padding-block: var(--space-xl);
     margin-block-end: var(--space-xl);
+}
+
+.post__header {
+    background-color: var(--color-surface);
 }
 
 .page__eyebrow,
@@ -293,6 +311,43 @@
     }
 }
 
+/* Under a section heading, from where `.with` splits in two. */
+.with__head .context-strip {
+    margin-block: var(--space-l) 0;
+}
+
+@media (min-width: 60em) {
+    .with__head .context-strip__row {
+        display: block;
+    }
+
+    .with__head .context-strip dt {
+        margin-block-end: var(--space-3xs);
+    }
+}
+
+/* A post's related list, moved into the third track. */
+@media (min-width: 64em) {
+    .doc__aside .related__title {
+        font-size: var(--step-1);
+    }
+
+    .doc__aside .rows--rich .rows__link,
+    .doc__aside .rows--rich .rows__link:hover {
+        margin-inline: 0;
+        padding-inline: var(--space-2xs);
+        grid-template-columns: minmax(0, 1fr);
+    }
+
+    .doc__aside .rows--rich.rows--writing .rows__title {
+        font-size: var(--step-0);
+    }
+
+    .doc__aside .rows svg {
+        display: none;
+    }
+}
+
 /* ================================================================ figures */
 
 /*
@@ -411,6 +466,11 @@
     background-size: 24px 100%, 24px 100%, 8px 100%, 8px 100%;
     background-position: left center, right center, left center, right center;
     background-attachment: local, local, scroll, scroll;
+}
+
+/* A file name broken across four lines is unreadable; the table scrolls. */
+.table-scroll code {
+    white-space: nowrap;
 }
 
 .table-scroll table {
@@ -747,14 +807,9 @@
     }
 }
 
-.capability,
-.capability__group {
+.capability {
     display: grid;
     gap: var(--space-l);
-}
-
-.capability__group + .capability__group {
-    margin-block-start: var(--space-2xl);
 }
 
 .capability__level {
@@ -950,8 +1005,7 @@ html:not(.js) .resume__print {
 
 /* ================================================================ footers */
 
-.case-study__footer,
-.post__footer {
+.case-study__footer {
     margin-block-start: var(--space-2xl);
     padding-block-start: var(--space-l);
     border-block-start: var(--hairline);
@@ -978,10 +1032,6 @@ html:not(.js) .resume__print {
 
 .case-study__cta {
     margin-block-start: var(--space-xl);
-}
-
-.post__footer .chips {
-    margin-block-end: var(--space-l);
 }
 
 /*

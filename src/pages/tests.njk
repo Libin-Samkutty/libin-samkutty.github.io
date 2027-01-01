@@ -7,10 +7,13 @@ description: The last recorded run of this site's own Playwright suite, its tren
 lede: This site is gated by its own tests. Here is the run that let the version you are reading ship, what each suite checks, and what the whole thing costs.
 eyebrow: Evidence
 outline: true
+sections: true
 ---
 {% if testRuns.latest %}
 
+<section class="block with">
 <h2 id="the-run">The latest run</h2>
+<div class="with__body">
 
 {% set run = testRuns.latest %}
 {% set volatile = true %}
@@ -22,7 +25,12 @@ outline: true
     to the run, so nothing here has to be taken on trust.
 </p>
 
+</div>
+</section>
+
+<section class="block with">
 <h2 id="trend">Trend</h2>
+<div class="with__body">
 
 {% if testRuns.history.length > 1 %}
 {% runTrend testRuns.history %}
@@ -47,8 +55,13 @@ outline: true
 </p>
 {% endif %}
 
+</div>
+</section>
+
+<section class="block with">
 <h2 id="by-suite">By suite</h2>
 
+<div class="with__full">
 <table>
     <thead>
         <tr>
@@ -78,20 +91,29 @@ outline: true
         {% endfor %}
     </tbody>
 </table>
+</div>
 
+<div class="with__body">
 <p>
     The times are the sum of every test in that file, not wall clock. The suite
     runs in parallel across workers, so they add up to more than the run took.
 </p>
 
+</div>
+</section>
+
 {% if testRuns.latest.failures.length %}
+<section class="block with">
 <h2 id="failures">Failures</h2>
+<div class="with__body">
 
 <p>
     This section renders only when the record holds failures, so a red run cannot
     publish a bare count with nothing behind it.
 </p>
 
+</div>
+<div class="with__full">
 <table>
     <thead>
         <tr>
@@ -112,9 +134,13 @@ outline: true
         {% endfor %}
     </tbody>
 </table>
+</div>
+</section>
 {% endif %}
 
+<section class="block with">
 <h2 id="slowest">Slowest tests</h2>
+<div class="with__body">
 
 <p>
     Where the time actually goes. Screenshot comparison and axe both drive a real
@@ -122,7 +148,9 @@ outline: true
     keeping the visual suite pointed at one styleguide page and a handful of
     sample routes instead of every route on the site.
 </p>
+</div>
 
+<div class="with__full">
 <table>
     <thead>
         <tr>
@@ -143,8 +171,12 @@ outline: true
         {% endfor %}
     </tbody>
 </table>
+</div>
+</section>
 
+<section class="block with">
 <h2 id="coverage">What the suite covers</h2>
+<div class="with__body">
 
 <p>
     Routes are discovered from the build output rather than listed in a spec, so
@@ -179,9 +211,14 @@ outline: true
     time in the table above comes from.
 </p>
 
+</div>
+</section>
+
 {% else %}
 
+<section class="block with">
 <h2 id="the-run">No run recorded yet</h2>
+<div class="with__body">
 
 <p>
     This page renders a record written by the test suite on a CI runner. None has
@@ -198,9 +235,14 @@ outline: true
     reach the site.
 </p>
 
+</div>
+</section>
+
 {% endif %}
 
+<section class="block with">
 <h2 id="gates">How this site is gated</h2>
+<div class="with__body">
 
 <p>
     A quality-focused Lighthouse CI run holds every pull request to fixed
@@ -232,7 +274,12 @@ outline: true
     production.
 </p>
 
+</div>
+</section>
+
+<section class="block with">
 <h2 id="not-here">What is not here</h2>
+<div class="with__body">
 
 <div class="brings">
     <p>
@@ -269,7 +316,12 @@ outline: true
     </p>
 </div>
 
+</div>
+</section>
+
+<section class="block with">
 <h2 id="pipeline">How the record gets here</h2>
+<div class="with__body">
 
 <p>
     Playwright writes a JSON report,
@@ -290,3 +342,5 @@ outline: true
     into something nobody chose to publish. It is the same arrangement as the
     visual baselines: the machine produces it, a person accepts it.
 </p>
+</div>
+</section>

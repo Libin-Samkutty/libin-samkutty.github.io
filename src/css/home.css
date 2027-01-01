@@ -950,7 +950,7 @@
 /* A figure inside a sentence reads as part of it, and takes its surface's colour. */
 .intro .metric span,
 .race .metric span,
-.with .metric span,
+.with__list .metric span,
 .case .metric span {
     color: inherit;
     font: inherit;

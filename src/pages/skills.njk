@@ -6,6 +6,7 @@ shortTitle: Capabilities
 description: A capability matrix with three honest levels rather than percentage bars, where every Core claim links to the case study that proves it.
 lede: Three levels, defined. Every Core claim links to the work that proves it. No percentages, because a "90% Playwright" bar encodes nothing you can check.
 outline: true
+sections: true
 ---
 <div class="level-key">
     <dl>
@@ -19,10 +20,13 @@ outline: true
 </div>
 
 {% for group in skills.groups %}
-<section class="capability__group" aria-labelledby="group-{{ group.id }}">
-    <h2 id="group-{{ group.id }}">{{ group.name }}</h2>
-    {% if group.lede %}<p>{{ group.lede }}</p>{% endif %}
+<section class="block with" aria-labelledby="group-{{ group.id }}">
+    <div class="with__head">
+        <h2 id="group-{{ group.id }}">{{ group.name }}</h2>
+        {% if group.lede %}<p>{{ group.lede }}</p>{% endif %}
+    </div>
 
+    <div class="with__body capability">
     {% for levelId, level in skills.levels %}
         {% set matching = group.skills | byLevel(levelId) %}
         {% if matching.length %}
@@ -40,8 +44,13 @@ outline: true
         </div>
         {% endif %}
     {% endfor %}
+    </div>
 </section>
 {% endfor %}
 
-<h2>Open source</h2>
-{% include "partials/open-source.njk" %}
+<section class="block with">
+    <h2>Open source</h2>
+    <div class="with__body">
+        {% include "partials/open-source.njk" %}
+    </div>
+</section>

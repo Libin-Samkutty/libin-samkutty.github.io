@@ -141,6 +141,40 @@
         grid-column: 3;
         grid-row: 1;
     }
+
+    .doc__aside--sticky {
+        position: sticky;
+        inset-block-start: calc(var(--header-height) + var(--space-m));
+        max-block-size: calc(100vb - var(--header-height) - var(--space-xl));
+        overflow-y: auto;
+    }
+
+    /* The contents as one row above full-width sections. */
+    .doc--bar {
+        grid-template-columns: minmax(0, 1fr);
+    }
+
+    .doc--bar > .doc__rail {
+        display: flex;
+        gap: var(--space-m);
+        align-items: baseline;
+        position: static;
+        max-block-size: none;
+        overflow: visible;
+        border-block-end: var(--hairline);
+        padding-block-end: var(--space-2xs);
+    }
+
+    .doc--bar > .doc__rail ol {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 0 var(--space-m);
+    }
+
+    .doc--bar > .doc__main {
+        grid-column: 1;
+        grid-row: auto;
+    }
 }
 
 /*

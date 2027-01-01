@@ -6,9 +6,14 @@ shortTitle: About
 description: "Libin Samkutty, Quality Engineer 3 at Arctic Wolf: how he got here, what he is like to work with, and where he disagrees with the rest of testing."
 lede: I started as the person who wrote test cases. Now I test the platforms that AI and distributed systems run on.
 outline: true
-asidePartial: about-aside.njk
+sections: true
 ---
+<section class="block with">
+<div class="with__head">
 <h2>What I actually do</h2>
+{% include "partials/about-aside.njk" %}
+</div>
+<div class="with__body">
 
 <p>
     I work on the quality of platform services and developer products. I joined Arctic Wolf as a Quality Engineer 3
@@ -28,7 +33,14 @@ asidePartial: about-aside.njk
     on. Pytest I know well. Go, Ginkgo and Kubernetes in depth are what I'm adding next.
 </p>
 
+</div>
+</section>
+
+<section class="block with">
+<div class="with__head">
 <h2>How I got here</h2>
+</div>
+<div class="with__body">
 
 <p>
     Jeavio put me on Nivi in January 2022, as an intern, and kept me there until October 2026.
@@ -65,7 +77,14 @@ asidePartial: about-aside.njk
     total says the interest outlasted the launch.
 </p>
 
+</div>
+</section>
+
+<section class="block with">
+<div class="with__head">
 <h2>What I am like to work with</h2>
+</div>
+<div class="with__body">
 
 <p>
     A senior engineer on the team needed to start contributing to Jeavio's company-wide Robot
@@ -107,7 +126,14 @@ asidePartial: about-aside.njk
     projection says it never happened in production.
 </p>
 
+</div>
+</section>
+
+<section class="block with">
+<div class="with__head">
 <h2>What I argue about</h2>
+</div>
+<div class="with__body">
 
 {#
   Inline rather than a data file, deliberately.
@@ -189,3 +215,5 @@ asidePartial: about-aside.njk
 </div>
 
 <p><a href="{{ '/contact/' | url }}">Get in touch</a>, or read <a href="{{ '/work/' | url }}">the work</a>.</p>
+</div>
+</section>

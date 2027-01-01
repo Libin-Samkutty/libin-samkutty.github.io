@@ -724,12 +724,15 @@ html:not(.js) .theme-toggle {
 
 .with {
     display: grid;
+    grid-template-columns: minmax(0, 1fr);
     gap: var(--space-l) var(--space-xl);
     align-items: start;
 }
 
 .with > h2,
-.page__body .with > h2 {
+.with__head > h2,
+.page__body .with > h2,
+.page__body .with__head > h2 {
     margin-block-start: 0;
 }
 
@@ -737,13 +740,53 @@ html:not(.js) .theme-toggle {
     margin-block-start: var(--space-s);
 }
 
-.with > .rows {
+.with > .rows,
+.with__body > :first-child,
+.with__body > .rows {
     margin-block-start: 0;
+}
+
+.with__body > :first-child > h3:first-child {
+    margin-block-start: 0;
+}
+
+.with__head > * + * {
+    margin-block-start: var(--space-s);
+}
+
+.with > .with__body > * + * {
+    margin-block-start: var(--space-m);
+}
+
+.with > .with__body > h3:not(:first-child) {
+    margin-block-start: var(--space-l);
+}
+
+/* A table or other data takes the whole band under its heading. */
+.with__full {
+    grid-column: 1 / -1;
+    min-inline-size: 0;
+}
+
+/* Ruled like the résumé's sections, so each heading starts on its own line. */
+.doc--bar .with:first-child,
+.doc--bar .level-key + .with {
+    padding-block-start: 0;
+}
+
+.doc--bar .with + .with {
+    margin-block-start: var(--space-xl);
+    padding-block-start: var(--space-xl);
+    border-block-start: var(--rule);
 }
 
 @media (min-width: 60em) {
     .with {
         grid-template-columns: minmax(0, 1fr) minmax(0, 1.5fr);
+    }
+
+    .with > .with__body {
+        grid-column: 2;
     }
 }
 
