@@ -13,22 +13,16 @@
   eleventy.config.js from the page's own h2s, so it cannot list a section that
   does not exist or miss one that does.
 
-  Mono and small, like every other rail on this site (the record's grade
-  column, the context strip's labels, the case-study number). It is apparatus,
-  not content, and should read as the same kind of thing as the other apparatus.
+  Small, like every other rail on this site (the record's grade column, the
+  context strip's labels, the case-study number). It is apparatus, not content, and should read as the same kind of thing as the other apparatus.
 */
 .doc__rail {
-    font-family: var(--font-mono);
     font-size: var(--step--2);
-    letter-spacing: var(--tracking-wide);
 }
 
 .doc__rail-title {
-    font-family: var(--font-mono);
     font-size: var(--step--2);
     font-weight: var(--weight-semibold);
-    letter-spacing: var(--tracking-wide);
-    text-transform: uppercase;
     color: var(--color-text-subtle);
     margin-block-end: var(--space-s);
 }
@@ -78,8 +72,8 @@
 .case-study__header,
 .post__header {
     padding-block: var(--space-xl) var(--space-l);
-    border-block-end: var(--hairline);
-    margin-block-end: var(--space-xl);
+    margin-block-end: var(--space-l);
+    border-block-end: var(--rule);
 }
 
 .page__eyebrow,
@@ -89,11 +83,8 @@
     flex-wrap: wrap;
     gap: var(--space-2xs) var(--space-s);
     align-items: baseline;
-    font-family: var(--font-mono);
-    font-size: var(--step--2);
-    font-weight: var(--weight-medium);
-    letter-spacing: var(--tracking-wide);
-    text-transform: uppercase;
+    font-size: var(--step--1);
+    font-weight: var(--weight-semibold);
     color: var(--color-text-subtle);
     margin-block-end: var(--space-s);
 }
@@ -113,7 +104,8 @@
 .case-study__title,
 .post__title {
     font-size: var(--step-4);
-    max-inline-size: 24ch;
+    max-inline-size: 22ch;
+    overflow-wrap: break-word;
 }
 
 /*
@@ -233,9 +225,8 @@
 */
 .context-strip {
     margin-block-end: var(--space-xl);
-    border: var(--hairline);
-    border-radius: var(--radius-s);
-    background-color: var(--color-surface-sunken);
+    border-radius: var(--radius-l);
+    background-color: var(--color-surface);
     padding: var(--space-m);
     font-size: var(--step--1);
 }
@@ -247,11 +238,8 @@
 }
 
 .context-strip dt {
-    font-family: var(--font-mono);
     font-size: var(--step--2);
     font-weight: var(--weight-semibold);
-    letter-spacing: var(--tracking-wide);
-    text-transform: uppercase;
     color: var(--color-text-subtle);
     margin-block-end: var(--space-3xs);
 }
@@ -387,7 +375,15 @@
 .chart__value,
 .chart__label {
     fill: currentColor;
-    font-family: var(--font-mono);
+    font-family: var(--font-body);
+    font-variant-numeric: tabular-nums;
+}
+
+/* Diagrams set a monospace face as an SVG attribute; this outranks it so they
+   match the page. The body face is narrower, so no label outgrows its box. */
+.diagram g,
+.diagram text {
+    font-family: var(--font-body);
 }
 
 .chart__value {
@@ -423,12 +419,12 @@
     overflow-x: auto;
     overscroll-behavior-x: contain;
     border: var(--hairline);
-    border-radius: var(--radius-s);
+    border-radius: var(--radius-m);
     padding: var(--space-s);
-    background-color: var(--color-bg);
+    background-color: var(--color-surface);
     background-image:
-        linear-gradient(to right, var(--color-bg) 30%, transparent),
-        linear-gradient(to left, var(--color-bg) 30%, transparent),
+        linear-gradient(to right, var(--color-surface) 30%, transparent),
+        linear-gradient(to left, var(--color-surface) 30%, transparent),
         linear-gradient(to right, var(--color-border-interactive), transparent),
         linear-gradient(to left, var(--color-border-interactive), transparent);
     background-repeat: no-repeat;
@@ -455,12 +451,11 @@
 
 .chip {
     display: inline-block;
-    padding: 0.15em 0.6em;
+    padding: 0.15em 0.7em;
     border: var(--hairline-strong);
     border-radius: var(--radius-pill);
-    background-color: var(--color-surface);
-    font-family: var(--font-mono);
     font-size: var(--step--2);
+    font-weight: var(--weight-medium);
     color: var(--color-text-muted);
     white-space: nowrap;
 }
@@ -473,6 +468,9 @@
 /* A chip that is also a link — an underline plus the same hover shift as
    `.button--ghost`, so it reads as clickable rather than as a tag. */
 .chip--link {
+    /* A repository name can be wider than the aside. */
+    white-space: normal;
+    overflow-wrap: anywhere;
     text-decoration: underline;
     text-decoration-color: var(--color-border-interactive);
 }
@@ -501,13 +499,11 @@
 */
 
 .metric {
-    font-family: var(--font-mono);
     font-variant-numeric: tabular-nums;
 }
 
 .metric__value {
-    font-weight: var(--weight-semibold);
-    letter-spacing: var(--tracking-tight);
+    font-weight: var(--weight-bold);
     color: var(--color-text);
 }
 
@@ -574,24 +570,19 @@
 .architecture-note {
     margin-block: var(--space-l);
     padding: var(--space-s) var(--space-m);
-    border: var(--hairline);
-    border-inline-start: 2px solid var(--color-accent);
-    border-radius: var(--radius-s);
-    background-color: var(--color-surface);
+    border-radius: var(--radius-l);
+    background-color: var(--color-surface-accent);
     font-size: var(--step--1);
     line-height: var(--leading-normal);
-    color: var(--color-text-muted);
+    color: var(--color-text);
     max-inline-size: var(--measure);
 }
 
 .architecture-note__label {
     display: inline-block;
     margin-inline-end: var(--space-2xs);
-    font-family: var(--font-mono);
     font-size: var(--step--2);
     font-weight: var(--weight-semibold);
-    letter-spacing: var(--tracking-wide);
-    text-transform: uppercase;
     color: var(--color-accent-text);
 }
 
@@ -600,9 +591,7 @@
 .callout {
     margin-block: var(--space-l);
     padding: var(--space-m);
-    border: var(--hairline);
-    border-inline-start: 3px solid var(--color-accent);
-    border-radius: var(--radius-s);
+    border-radius: var(--radius-l);
     background-color: var(--color-surface);
 }
 
@@ -616,15 +605,14 @@
 }
 
 /*
-  The signature component, and rust's entire job on this site.
+  The signature component, and amber's entire job on this site.
 
-  Everything else is ink and teal precisely so this reads as a different
-  register the moment it appears. If rust shows up more than twice in a
+  Everything else is navy and blue precisely so this reads as a different
+  register the moment it appears. If amber shows up more than twice in a
   viewport the design has stopped saying "this is the part where I was wrong"
   and started saying "this is a warning box".
 */
 .callout--limitation {
-    border-inline-start-color: var(--color-signal);
     background-color: var(--color-surface-signal);
 }
 
@@ -671,9 +659,8 @@
 .level-key {
     margin-block-end: var(--space-xl);
     padding: var(--space-m);
-    border: var(--hairline);
-    border-radius: var(--radius-s);
-    background-color: var(--color-surface-sunken);
+    border-radius: var(--radius-l);
+    background-color: var(--color-surface);
     font-size: var(--step--1);
 }
 
@@ -722,11 +709,8 @@
   its written definition are the honest version of the same claim.
 */
 .capability__level-title {
-    font-family: var(--font-mono);
     font-size: var(--step--2);
     font-weight: var(--weight-semibold);
-    letter-spacing: var(--tracking-wide);
-    text-transform: uppercase;
     color: var(--color-accent-text);
     padding-block-end: var(--space-2xs);
     border-block-end: var(--hairline-strong);
@@ -759,11 +743,8 @@
 
 .capability__evidence {
     justify-self: start;
-    font-family: var(--font-mono);
     font-size: var(--step--2);
     font-weight: var(--weight-medium);
-    letter-spacing: var(--tracking-wide);
-    text-transform: uppercase;
 }
 
 @media (min-width: 48em) {
@@ -794,91 +775,121 @@
 /* ================================================================ résumé */
 
 /*
-  A narrow sidebar (title, scan facts, stack, contact buttons) beside the
-  fuller record, rather than everything stacked in one column — the
-  conventional CV layout, and it roughly halves this page's scroll length at
-  desktop widths. Below 60em there's no room for a sidebar this size, so
-  `.resume` falls back to the single stacked column every other page uses,
-  and `.resume__scan` keeps its own bottom rule instead.
+  One sheet of paper: a name and contact block, then ruled sections with the
+  heading in a narrow left column from 48em. The column also keeps the text to a
+  readable line inside a sheet wider than the measure.
 
-  Scoped to `main .resume`, not bare `.resume`: `bodyClass: resume` puts the
-  same class name on `<body>` (resume.njk's front matter), and an
-  unqualified `.resume { display: grid }` here would turn the whole page —
-  header included — into a grid too.
+  Scoped to `main .resume`: `bodyClass: resume` puts the same class on <body>.
 */
-@media (min-width: 60em) {
-    main .resume {
-        display: grid;
-        grid-template-columns: minmax(0, 1fr) minmax(0, 2fr);
-        gap: var(--space-2xl);
-        align-items: start;
-    }
-
-    .resume__scan {
-        position: sticky;
-        top: var(--space-l);
-        padding-block-end: 0;
-        padding-inline-end: var(--space-l);
-        border-block-end: 0;
-        border-inline-end: var(--hairline);
-    }
-}
-
-.resume__section {
-    padding-block-start: var(--space-l);
+main .resume {
+    inline-size: min(100% - 2 * var(--gutter), 52rem);
     margin-block-start: var(--space-l);
-    border-block-start: var(--hairline);
+    padding: var(--space-m);
+    border: var(--hairline);
+    border-radius: var(--radius-s);
+    background-color: var(--color-surface);
+    font-size: var(--step--1);
+    line-height: var(--leading-normal);
 }
 
-.resume__section:first-of-type {
-    border-block-start: 0;
-    margin-block-start: 0;
-    padding-block-start: 0;
+.resume__head {
+    display: grid;
+    gap: var(--space-s);
+    justify-items: start;
+    padding-block-end: var(--space-m);
 }
 
-.resume__scan {
-    padding-block-end: var(--space-l);
-    border-block-end: var(--hairline-strong);
+.resume__name {
+    font-size: var(--step-4);
 }
 
-.resume__scan-title {
-    font-family: var(--font-display);
-    font-size: var(--step-1);
+.resume__role-line {
+    margin-block-start: var(--space-3xs);
+    font-size: var(--step-0);
     font-weight: var(--weight-semibold);
 }
 
-.resume__scan-facts {
+.resume__contact {
     list-style: none;
     padding: 0;
+    overflow-wrap: anywhere;
+}
+
+html:not(.js) .resume__print {
+    display: none;
+}
+
+.resume__section {
     display: grid;
-    gap: var(--space-2xs);
-    margin-block-start: var(--space-s);
-    color: var(--color-text-muted);
+    grid-template-columns: minmax(0, 1fr);
+    gap: var(--space-xs) var(--space-m);
+    padding-block: var(--space-m);
+    border-block-start: var(--rule);
 }
 
-.resume__scan-stack {
-    margin-block-start: var(--space-s);
-    font-family: var(--font-mono);
-    font-size: var(--step--1);
-    color: var(--color-text-subtle);
+.resume__section:last-child {
+    padding-block-end: 0;
 }
 
-.resume__scan .button-row {
-    margin-block-start: var(--space-m);
+.resume__section h2 {
+    font-size: var(--step-1);
+}
+
+.resume__section :is(p, ul) + :is(p, ul) {
+    margin-block-start: var(--space-2xs);
+}
+
+.resume__section ul {
+    padding-inline-start: 1.1em;
+}
+
+.resume__section li + li {
+    margin-block-start: var(--space-3xs);
 }
 
 .resume__role + .resume__role {
-    margin-block-start: var(--space-l);
+    margin-block-start: var(--space-m);
+}
+
+.resume__role-head {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: baseline;
+    gap: 0 var(--space-s);
+}
+
+.resume__dates,
+.resume__meta {
+    color: var(--color-text-subtle);
+}
+
+.resume__dates {
+    font-variant-numeric: tabular-nums;
+    white-space: nowrap;
 }
 
 .resume__meta {
-    display: flex;
-    flex-wrap: wrap;
-    gap: var(--space-3xs) var(--space-s);
-    font-family: var(--font-mono);
-    font-size: var(--step--1);
-    color: var(--color-text-subtle);
-    margin-block-end: var(--space-2xs);
+    margin-block-end: var(--space-3xs);
+}
+
+@media (min-width: 48em) {
+    main .resume {
+        padding: var(--space-xl);
+    }
+
+    .resume__head {
+        grid-template-columns: minmax(0, 1fr) auto;
+        align-items: start;
+    }
+
+    .resume__print {
+        grid-column: 1 / -1;
+    }
+
+    .resume__section {
+        grid-template-columns: 9rem minmax(0, 1fr);
+    }
 }
 
 /* ================================================================ footers */
@@ -901,11 +912,8 @@
 }
 
 .related__title {
-    font-family: var(--font-mono);
     font-size: var(--step--2);
     font-weight: var(--weight-semibold);
-    letter-spacing: var(--tracking-wide);
-    text-transform: uppercase;
     color: var(--color-text-subtle);
     margin-block-end: var(--space-2xs);
 }

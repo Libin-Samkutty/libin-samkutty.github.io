@@ -112,10 +112,8 @@ function card({ title, description, kind }) {
 
     return `<!doctype html>
 <html lang="en"><head><meta charset="utf-8"><style>
-@font-face { font-family: "IBM Plex Sans"; src: url("${fontDir}/ibm-plex-sans-var.woff2") format("woff2"); font-weight: 100 700; }
-@font-face { font-family: "IBM Plex Serif"; src: url("${fontDir}/ibm-plex-serif-600.woff2") format("woff2"); font-weight: 600; }
-@font-face { font-family: "IBM Plex Mono"; src: url("${fontDir}/ibm-plex-mono-400.woff2") format("woff2"); font-weight: 400; }
-@font-face { font-family: "IBM Plex Mono"; src: url("${fontDir}/ibm-plex-mono-600.woff2") format("woff2"); font-weight: 600; }
+@font-face { font-family: "Bricolage Grotesque"; src: url("${fontDir}/bricolage-grotesque-var.woff2") format("woff2"); font-weight: 200 800; }
+@font-face { font-family: "Instrument Sans"; src: url("${fontDir}/instrument-sans-var.woff2") format("woff2"); font-weight: 400 700; }
 
 * { margin: 0; box-sizing: border-box; }
 
@@ -123,32 +121,25 @@ body {
     width: ${WIDTH}px; height: ${HEIGHT}px;
     display: flex; flex-direction: column; justify-content: space-between;
     padding: 72px 80px;
-    background: #171310;
-    color: #EDE6D6;
-    font-family: "IBM Plex Sans", sans-serif;
-    /* Echoes the hero: a teal glow off the upper right, and the same 4% dot
-       grid that reads as graph paper behind the portrait. */
-    background-image:
-        radial-gradient(760px 420px at 88% -12%, rgba(28, 140, 134, 0.28), transparent 70%),
-        radial-gradient(circle at 1px 1px, rgba(237, 230, 214, 0.05) 1px, transparent 0);
-    background-size: auto, 32px 32px;
+    background: #14213A;
+    color: #FFFFFF;
+    font-family: "Instrument Sans", sans-serif;
 }
 
 .eyebrow {
-    font-family: "IBM Plex Mono", monospace;
-    font-size: 24px; font-weight: 500; letter-spacing: 0.1em; text-transform: uppercase;
-    color: #5FC2B8;
+    font-size: 26px; font-weight: 600;
+    color: #F9C56B;
 }
 
 h1 {
-    font-family: "IBM Plex Serif", serif;
-    font-size: ${size}px; font-weight: 600; line-height: 1.1; letter-spacing: -0.01em;
+    font-family: "Bricolage Grotesque", sans-serif;
+    font-size: ${size}px; font-weight: 800; line-height: 1.04; letter-spacing: -0.03em;
     max-width: 18ch;
     text-wrap: balance;
 }
 
 p {
-    font-size: 27px; line-height: 1.45; color: #B8AC90;
+    font-size: 27px; line-height: 1.45; color: #C8D2E2;
     max-width: 62ch;
     margin-top: 24px;
     /* Four lines is the point where the description stops supporting the
@@ -157,14 +148,13 @@ p {
 }
 
 footer {
-    font-family: "IBM Plex Mono", monospace;
     display: flex; align-items: center; gap: 16px;
-    font-size: 22px; color: #A89C80;
-    border-top: 1px solid #362F26; padding-top: 28px;
+    font-size: 22px; color: #C8D2E2;
+    border-top: 2px solid #3D4D70; padding-top: 28px;
 }
 
-footer strong { font-family: "IBM Plex Sans", sans-serif; color: #EDE6D6; font-weight: 600; }
-footer span { color: #6E6450; }
+footer strong { font-family: "Bricolage Grotesque", sans-serif; color: #FFFFFF; font-weight: 700; }
+footer span { color: #7C8CAB; }
 </style></head>
 <body>
     <p class="eyebrow">${escapeHtml(eyebrow)}</p>

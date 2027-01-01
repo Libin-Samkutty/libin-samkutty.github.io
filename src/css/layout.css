@@ -18,7 +18,7 @@
 }
 
 /* The reading column, sized to the measure token rather than to a raw
-   character count, so IBM Plex Serif's own average character width decides
+   character count, so the body face's own average character width decides
    where a paragraph stops being a line and starts being a wall. */
 .wrap--measure {
     inline-size: min(100% - 2 * var(--gutter), var(--measure));
@@ -192,8 +192,8 @@
 
 .section__title {
     margin-block-end: var(--space-l);
-    font-size: var(--step-3);
-    max-inline-size: var(--measure-tight);
+    font-size: var(--step-4);
+    max-inline-size: var(--measure-title);
 }
 
 /*
@@ -223,23 +223,21 @@
 */
 .section--emphasis {
     background-color: var(--color-surface-sunken);
-    border-block: var(--hairline);
     padding-block: var(--space-2xl);
 }
 
-.section--emphasis + .section,
 .section--cta + .section {
     padding-block-start: 0;
 }
 
 /* Same stack as .section--emphasis above, and dropped for the same reason. */
 .section--cta {
-    border-block-start: var(--hairline);
+    border-block-start: var(--rule);
     padding-block: var(--space-2xl);
 }
 
 .section--cta .section__title {
-    max-inline-size: var(--measure-tight);
+    max-inline-size: var(--measure-title);
 }
 
 /*

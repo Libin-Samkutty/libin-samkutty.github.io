@@ -15,7 +15,7 @@ import { expect, test } from "@playwright/test";
  *
  * So the honest constraint is not "remember to use the CI record". It is that a
  * record which did not come from a runner cannot reach the site, asserted. Same
- * idea as `WITHHELD_BECAUSE` in content-consistency.spec.js: write the property
+ * idea as the disclosure checks in content-consistency.spec.js: write the property
  * down as a test rather than trusting care.
  *
  * The assertions hold their fire while the history is empty, because the first

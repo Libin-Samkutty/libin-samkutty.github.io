@@ -1,8 +1,8 @@
 /*
   Print.
 
-  The target is Ctrl+P on /resume/ producing something a hiring manager can put
-  in a folder: one page if it fits, no navigation, no footer, no dark ground, and
+  The target is printing /resume/ to A4, which is the only way to take a copy
+  away: two pages, no navigation, no footer, no dark ground, and
   every external link expanded so the paper copy is still usable.
 
   This file is imported into the `overrides` layer, which is why the
@@ -31,15 +31,16 @@
 
     html,
     body {
-        background: var(--paper-000);
+        background: var(--white);
         font-size: 10.5pt;
         line-height: 1.38;
     }
 
-    /* Buttons are a screen affordance; the address they point to is already
-       printed as literal text in the Contact section below. */
-    .resume__scan .button-row {
-        display: none;
+    /* Screen affordances. */
+    .resume__print,
+    .resume__more,
+    .email-copy {
+        display: none !important;
     }
 
     /* Chrome the reader did not ask to print. */
@@ -95,12 +96,6 @@
         display: none;
     }
 
-    /* Sticky is meaningless on paper and browsers disagree on what it degrades
-       to, so it is pinned back to static rather than left to chance. */
-    .resume__scan {
-        position: static;
-    }
-
     a {
         color: inherit;
         text-decoration: underline;
@@ -121,14 +116,19 @@
       absolute URLs are expanded and `mailto:` is left alone — the address is
       already the link text.
     */
-    .resume a[href^="http"]::after,
+    main .resume a.resume__repo[href^="http"]::after,
     .page__body a[href^="http"]::after,
     .case-study__body a[href^="http"]::after,
     .post__body a[href^="http"]::after {
         content: " <" attr(href) ">";
         font-size: 0.85em;
         word-break: break-all;
-        font-family: var(--font-mono);
+        font-family: var(--font-body);
+    }
+
+    /* The header already spells its addresses out, and no arrow belongs on paper. */
+    .resume__contact a::after {
+        content: none;
     }
 
     /*
@@ -140,6 +140,7 @@
       before it. The unit that has to stay together is the individual role.
     */
     .resume__role,
+    .resume__section li,
     .callout,
     .context-strip,
     .timeline__item,
@@ -171,7 +172,7 @@
         background: none;
         box-shadow: none;
         border: 0;
-        border-inline-start: 1.5pt solid var(--ink-450);
+        border-inline-start: 1.5pt solid var(--slate-500);
         padding: 0 0 0 8pt;
     }
 
@@ -179,33 +180,54 @@
         margin: 14mm;
     }
 
-    /* The résumé is the page this exists for. Tighter leading and a smaller
-       heading scale so a full career fits the sheet. */
-    .resume {
-        font-size: 9.75pt;
-        display: block;
+    /* The résumé is the page this exists for. The sheet loses its frame, because
+       the paper is the sheet, and keeps the side column: A4 is narrower than the
+       48em breakpoint, so it is declared again here. */
+    main .resume {
+        inline-size: 100%;
+        margin: 0;
+        padding: 0;
+        border: 0;
+        background: none;
+        font-size: 9.5pt;
+        line-height: 1.38;
     }
 
-    .resume__scan {
-        border-inline-end: 0;
-        padding-inline-end: 0;
+    .resume__head {
+        grid-template-columns: minmax(0, 1fr) auto;
+        padding-block-end: 8pt;
     }
 
-    .resume h1 {
-        font-size: 18pt;
+    .resume__name {
+        font-size: 20pt;
     }
 
-    .resume h2 {
-        font-size: 12pt;
-    }
-
-    .resume h3 {
+    .resume__role-line {
         font-size: 10.5pt;
     }
 
     .resume__section {
-        padding-block-start: 8pt;
-        margin-block-start: 8pt;
+        /* A grid cannot be split cleanly across sheets in every engine. */
+        display: block;
+        position: relative;
+        padding-block: 7pt;
+        padding-inline-start: 31mm;
+    }
+
+    .resume__section h2 {
+        position: absolute;
+        inset-block-start: 7pt;
+        inset-inline-start: 0;
+        inline-size: 28mm;
+        font-size: 11pt;
+    }
+
+    .resume__section h3 {
+        font-size: 10pt;
+    }
+
+    .resume__role + .resume__role {
+        margin-block-start: 7pt;
     }
 
     .page__header,

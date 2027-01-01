@@ -70,7 +70,7 @@ const PURPOSE = {
     "a11y.spec.js":
         "axe-core over every page in both themes, on desktop and a Pixel 7, plus the keyboard and focus behaviour a scanner cannot see.",
     "content-consistency.spec.js":
-        "Reads the built HTML and the withheld résumé PDF against the disclosure denylist and the list of retired numbers.",
+        "Reads the built HTML against the disclosure denylist and the list of retired numbers.",
     "html-quality.spec.js":
         "Byte-level and structural checks: no BOM, unique titles and descriptions, one h1, no heading skips, every image dimensioned.",
     "links.spec.js":

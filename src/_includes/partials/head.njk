@@ -44,11 +44,10 @@
 
 {% if noindex %}<meta name="robots" content="noindex, follow">{% endif %}
 
-{# Only the two above-the-fold faces: Sans carries the hero heading and every
-   other page's <h1>, Serif carries the hero lede and all body prose. Mono's
-   eyebrow line is small enough to arrive on its own without a preload. #}
-<link rel="preload" href="{{ '/assets/fonts/ibm-plex-sans-var.woff2' | url }}" as="font" type="font/woff2" crossorigin>
-<link rel="preload" href="{{ '/assets/fonts/ibm-plex-serif-400.woff2' | url }}" as="font" type="font/woff2" crossorigin>
+{# The two upright faces are above the fold on every page: headings in
+   Bricolage, everything else in Instrument Sans. The italic arrives on demand. #}
+<link rel="preload" href="{{ '/assets/fonts/bricolage-grotesque-var.woff2' | url }}" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="{{ '/assets/fonts/instrument-sans-var.woff2' | url }}" as="font" type="font/woff2" crossorigin>
 
 <link rel="stylesheet" href="{{ '/css/main.css' | url }}">
 

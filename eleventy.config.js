@@ -648,14 +648,6 @@ export default function (eleventyConfig) {
     // and /work/ render the full list; only the résumé filters it.
     eleventyConfig.addFilter("resumeFeatured", (projects) => projects.filter((project) => project.resumeFeatured));
 
-    // Flattens skills.groups into one ordered list of Core skill names, for
-    // the résumé's scannable header — the "Core capabilities" section below
-    // it needs the group structure to attribute each skill, the scan block
-    // just needs the names.
-    eleventyConfig.addFilter("coreSkillNames", (groups) =>
-        groups.flatMap((group) => group.skills.filter((skill) => skill.level === "core").map((skill) => skill.name))
-    );
-
     /**
      * Resolves a page's `related` front matter against the built pages, so the
      * end-of-page list is the same curated set the body used to carry rather

@@ -164,6 +164,15 @@ const root = document.documentElement;
     });
 })();
 
+/* -------------------------------------------------------------- print */
+
+(function printPage() {
+    const button = document.querySelector("[data-print]");
+    if (!button) return;
+
+    button.addEventListener("click", () => window.print());
+})();
+
 /* -------------------------------------------------------------- skip link focus */
 
 (function skipLink() {
