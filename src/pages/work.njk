@@ -55,9 +55,9 @@ description: "Platform testing case studies: contract tests, a move from Robot F
         <div class="wrap">
             <h2 class="block-title" id="other-title">Other systems I built</h2>
             <p class="block__intro">
-                These did not warrant a case study. They are here because breadth is part of the
-                honest picture of being a platform's only QA, and because two of them are where I learned things
-                that show up everywhere else on this site.
+                These did not warrant a case study. They are here because breadth came with being a
+                platform's only QA, and because two of them are where I learned things that show up
+                everywhere else on this site.
             </p>
 
             <ul class="ledger">
@@ -75,7 +75,7 @@ description: "Platform testing case studies: contract tests, a move from Robot F
                     <div class="ledger__body">
                         <p>{{ project.body }}</p>
                         {% if project.metric %}<p class="ledger__note">{% metric project.metric %}</p>{% endif %}
-                        {% if project.relatedPost %}<p class="ledger__note"><a href="{{ project.relatedPost | url }}">The general version of this lesson</a></p>{% endif %}
+                        {% if project.relatedPost %}<p class="ledger__note"><a href="{{ project.relatedPost | url }}">{{ project.relatedLabel or "The general version of this lesson" }}</a></p>{% endif %}
                         {% if project.repo %}<p class="ledger__note"><a href="{{ project.repo }}" rel="noopener">Public demo of this pattern</a></p>{% endif %}
                     </div>
                 </li>

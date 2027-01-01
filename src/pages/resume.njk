@@ -10,7 +10,7 @@ bodyClass: resume
     <header class="resume__head">
         <div>
             <h1 class="resume__name">{{ site.name }}</h1>
-            <p class="resume__role-line">{{ site.title }} · {% metric "experience_years" %} experience · {{ site.location.city }}, {{ site.location.country }}</p>
+            <p class="resume__role-line">{{ site.title }} · {% metric "experience_years" %} of experience · {{ site.location.city }}, {{ site.location.country }}</p>
         </div>
 
         <ul class="resume__contact">
@@ -34,13 +34,13 @@ bodyClass: resume
                 {% metric "monthly_users" %} across {% metric "countries" %} countries, and was its only
                 QA from October 2025. I built its test infrastructure:
                 {% metric "playwright_scenarios" %} end-to-end scenarios,
-                {% metric "api_endpoints" %} API endpoints, and consumer-driven contracts between them.
+                {% metric "api_endpoints" %} API endpoints, and a consumer-driven contract between the classifier and the journey engine.
                 I also designed its golden datasets and LLM judges.
             </p>
             <ul>
                 <li>Full regression suite: {% metric "regression_suite_runtime" %}</li>
-                <li>{% metric "golden_dataset_india_mh" %} golden-dataset cases gating every India Maternal Health release</li>
-                <li>Nightly evaluation judge cost {% metric "nightly_eval_cost" %} per run, while coverage grew from a sample to the full dataset</li>
+                <li>{% metric "golden_dataset_india_mh" %} golden-dataset cases that gated every India Maternal Health release</li>
+                <li>Nightly evaluation judge cost per run: {% metric "nightly_eval_cost" %}, while coverage grew from a sample to the full dataset</li>
             </ul>
         </div>
     </section>

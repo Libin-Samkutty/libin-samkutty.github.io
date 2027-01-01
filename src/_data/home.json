@@ -19,14 +19,14 @@
         "link": { "url": "/work/contract-testing-pact/", "label": "How the contract works" }
       },
       {
-        "title": "Suites that run in parallel",
-        "body": "Pytest and Playwright suites that leave shared state exactly as they found it.",
+        "title": "Tests on shared infrastructure",
+        "body": "Integration tests that can't write to the database production shares, and assertions scoped so production rows stay invisible.",
         "link": { "url": "/writing/zero-net-writes/", "label": "Zero net writes" }
       },
       {
         "title": "Failures on demand",
         "body": "Mock services that time out and reject like the real ones, and a clock the tests control.",
-        "link": { "url": "/writing/zero-net-writes/", "label": "How the mocks fail" }
+        "link": { "url": "/work/#service-virtualization", "label": "How the mocks fail" }
       },
       {
         "title": "Signals from production",
@@ -35,7 +35,7 @@
       }
     ],
     "next": {
-      "title": "Where I'm heading: Kubernetes, at scale",
+      "title": "Where I'm heading: test suites for Kubernetes-based systems",
       "body": "I want to build the Ginkgo and Pytest suites that large AI and distributed systems depend on. Pytest I know well. Go, Ginkgo and Kubernetes in depth are what I'm adding next."
     }
   },
@@ -45,7 +45,7 @@
     "replay": "Run it again",
     "before": { "label": "Where it started", "metric": "regression_runtime_before" },
     "after": { "label": "Where I left it", "metric": "regression_runtime_after" },
-    "note": "Both bars run at the same speed and stop when the suite finishes. It took parallel runs, a move to Playwright, and shifting UI tests down to the API.",
+    "note": "Both bars grow at the same rate, so each stops where its suite finished. It took parallel runs, a move to Playwright, and shifting UI tests down to the API.",
     "link": { "url": "/work/from-robot-to-playwright/", "label": "How that happened" }
   },
 
@@ -61,7 +61,7 @@
         "detail": "When an improvement was someone else's, their credit sits on the same line as the number."
       },
       {
-        "term": "I teach to the gap.",
+        "term": "I teach what each person is missing.",
         "detail": "I've brought {engineers_upskilled} into test automation, one of them senior to me. Each got a plan built around what they were missing."
       }
     ]
@@ -72,7 +72,7 @@
     "items": [
       {
         "url": "/work/contract-testing-pact/",
-        "title": "The refactor that broke every journey with valid JSON",
+        "title": "The refactor that broke every journey with perfectly valid JSON",
         "summary": "Contracts written by the service that reads the data."
       },
       {
@@ -82,12 +82,12 @@
       },
       {
         "url": "/work/production-evaluation-pipeline/",
-        "title": "Judging live traffic",
+        "title": "Judging live traffic, and finding the gap four test layers had missed",
         "summary": "A streaming check on what users really send."
       },
       {
         "url": "/work/llm-judge-independence/",
-        "title": "Rebuilding an AI judge that graded its own homework",
+        "title": "Rebuilding an LLM judge that was grading its own homework",
         "summary": "What makes an evaluation independent enough to trust."
       }
     ]

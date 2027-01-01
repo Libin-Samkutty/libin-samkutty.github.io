@@ -4,7 +4,7 @@ title: An aggregate can be true and useless at the same time
 shortTitle: True and useless at the same time
 description: A speech-to-text provider looked fine averaged over a benchmark and collapsed on the clip lengths real users send. How to choose the dimension to band by.
 date: 2026-06-24
-dateModified: 2026-08-12
+dateModified: 2027-01-01
 metrics: [stt_latency, stt_duration_banded_collapse]
 tags: [benchmarking, metrics, evaluation, speech]
 technical: true
@@ -17,7 +17,7 @@ related:
     why: "evaluating what runs in production rather than what passes offline"
 ---
 
-Every aggregate is a claim that the thing you averaged over does not matter. Almost nobody checks that claim. It is usually the most load-bearing assumption in the whole measurement.
+Every aggregate is a claim that the thing you averaged over does not matter. Almost nobody checks that claim. It is usually the assumption the whole measurement rests on.
 
 ## The shape of the problem
 
@@ -27,13 +27,13 @@ Which means disaggregation is not something you do when a result looks suspiciou
 
 ## Worked example: choosing a speech-to-text provider
 
-Users on the maternal health program send voice notes rather than typing, particularly where typing means a second script on a phone keyboard. Nothing in the platform could process audio, so I ran a benchmark across two providers on the same set of Assamese and English recordings.
+Users on the maternal health program sent voice notes rather than typing, particularly where typing means a second script on a phone keyboard. Nothing in the platform could process audio, so I ran a benchmark across two providers on the same set of Assamese and English recordings.
 
 The aggregates came out close enough to argue about. Latency favoured one: {% metric "stt_latency" %}. Real, measurable, and not decisive on its own. Half a second on a pipeline with several seconds of downstream work is a preference, not a verdict.
 
 The decisive number did not exist until the analysis was banded by audio duration: {% metric "stt_duration_banded_collapse" %}.
 
-That is not an aggregate being wrong. Every aggregate over that test set was an honest average of a population containing both behaviours. It simply described nobody. Perfect on the short clips a benchmark set is naturally full of, broken on the lengths people actually record. The average sat somewhere in between, describing a clip length that did not exist.
+That is not an aggregate being wrong. Every aggregate over that test set was a correct average of a population containing both behaviours. It simply described nobody. Perfect on the short clips a benchmark set is naturally full of, broken on the lengths people actually record. The average sat somewhere in between, describing a clip length that did not exist.
 
 Manual review found the failure that ended the discussion. I listened to source audio against transcripts rather than trusting the automated rate, and found a word meaning "pharmacy" transcribed as a word meaning "toilet". On a system whose job includes telling someone where to seek care, that is a disqualifying class of error, not a tunable edge case. Aggregate accuracy cannot express the difference between a wrong word and a dangerous one, which is a second reason not to let it decide alone.
 
@@ -53,7 +53,7 @@ Two questions surface the right dimension before you have results:
 Banding is cheap to implement and the implementation carries one important detail:
 
 ```python
-BANDS = [(0, 5), (5, 15), (15, 25), (25, 30)]  # seconds
+BANDS = [(0, 5), (5, 15), (15, 25), (25, 30), (30, float("inf"))]  # seconds
 
 def clean_rate_by_duration(results):
     for low, high in BANDS:
@@ -64,14 +64,14 @@ def clean_rate_by_duration(results):
         yield (low, high), mean(r.is_clean for r in band), len(band)
 ```
 
-The `UNKNOWN` branch is the part that matters. A band too thin to trust must report as unknown rather than being folded back into the aggregate, because folding it back is how the original problem got created. Always carry the count next to the rate. A rate without its denominator is a number that cannot be argued with, which is not the same as a number that is right.
+The `UNKNOWN` branch is the part that matters. A band too thin to trust must report as unknown rather than being folded back into the aggregate, because folding it back is how the original problem got created. Always carry the count next to the rate. A rate without its denominator is a number that cannot be argued with, which is not the same as a number that is right. The last band mattered because one provider rejected audio over 30 seconds.
 
 ## The same failure, everywhere else
 
 Once you have the shape, you see it constantly:
 
 - **p95 latency across all endpoints.** Healthy overall, with one endpoint that everybody's slowest workflow depends on.
-- **Golden-dataset pass rate averaged across languages.** Thai has no word boundaries, which quietly breaks tokenisation assumptions that hold in every other language on the platform. Averaged in, that shows up as a rounding error.
+- **Golden-dataset pass rate averaged across languages.** Thai doesn't put spaces between words, which quietly breaks tokenisation assumptions that hold in every other language on the platform. Averaged in, that shows up as a rounding error.
 - **Model accuracy over a test set whose input-length distribution does not match production.** Exactly the failure above, in a different medium.
 - **Error rate per user, where a small fraction of users generate most of the sessions.** The average user is not the average session and never was.
 - **Test-suite pass rate across shards.** One shard failing intermittently and being retried is invisible in a suite-level number.

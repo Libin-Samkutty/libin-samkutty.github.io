@@ -25,13 +25,12 @@
       "end": "2026-10-30",
       "current": false,
       "location": "Vadodara, India",
-      "summary": "Sole QA on a multi-region digital health AI platform. I owned quality strategy, release governance, the evaluation frameworks and the data platform function across six-plus concurrent AI product lines.",
+      "summary": "Sole QA on a multi-region digital health AI platform. I owned quality strategy, release governance, the evaluation frameworks and the analytics data pipeline across six-plus concurrent AI product lines.",
       "highlights": [
-        "Owned the production evaluation pipeline that samples live traffic and judges it against clinical safety and quality criteria.",
-        "Owned the golden-dataset evaluation framework across four country programs on two generation architectures, designed to extend to a third without a new codebase.",
-        "Scrum Master from April 2025, concurrently with the QA and analytics ownership."
+        "Owned the production evaluation pipeline that sampled live traffic and judged it against clinical safety and quality criteria.",
+        "Owned the golden-dataset evaluation framework across four country programs on two generation architectures, designed to extend to a third without a new codebase."
       ],
-      "note": "A title promotion with continuous scope, not a new mandate. Most of the work that justified it was built during the preceding role and is credited there."
+      "note": "A promotion for work I was already doing. Most of the work that justified it was built during the preceding role and is credited there."
     },
     {
       "id": "qa-engineer",
@@ -42,13 +41,14 @@
       "end": "2026-05-31",
       "current": false,
       "location": "Vadodara, India",
-      "summary": "Led quality strategy and test automation for the platform. QA consolidated to a single engineer in October 2025; I was the only QA on the project from then.",
+      "summary": "Led quality strategy and test automation for the platform. I was the only QA on the project from October 2025.",
       "highlights": [
         "Built the platform's first LLM-as-a-judge, then diagnosed it as structurally unreliable and rebuilt it around an independent judge model, binary verdicts and a calibrated criteria set.",
         "Migrated UI automation off Robot Framework to Playwright after four of the framework's limits turned out to be structural rather than fixable.",
         "Introduced consumer-driven contract testing, which caught a safety-classification refactor that every schema check had passed.",
-        "Built the production monitoring and evaluation pipeline, which surfaced a clinical-safety gap four independent testing layers had missed.",
-        "Primary QA contact in regular engagements with the client's CTO and CEO."
+        "Built the production monitoring and evaluation pipeline, which located a clinical-safety gap that four separate layers of testing had missed.",
+        "Primary QA contact in regular engagements with the client's CTO and CEO.",
+        "Scrum Master from April 2025, alongside the QA and analytics work."
       ]
     },
     {
@@ -64,7 +64,7 @@
       "highlights": [
         "Co-built the team's first QA process: test case templates, coverage matrices, severity standards and defect governance.",
         "Built the first UI automation suite in Robot Framework and the first API suite in Pytest.",
-        "Took the full regression suite from a serial three-hour run to 39 minutes by consolidating login to one session per worker, which also fixed a race condition between parallel workers."
+        "Cut the serial full-regression run sharply by consolidating login to one session per worker, which also fixed a race condition between parallel workers."
       ]
     },
     {

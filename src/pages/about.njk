@@ -29,8 +29,8 @@ sections: true
 </p>
 
 <p class="panel">
-    Where I'm heading: the Ginkgo and Pytest suites that large AI and distributed systems depend
-    on. Pytest I know well. Go, Ginkgo and Kubernetes in depth are what I'm adding next.
+    Next up for me: Go, Ginkgo and Kubernetes in depth, for the test suites that large AI and
+    distributed systems depend on.
 </p>
 
 </div>
@@ -44,8 +44,8 @@ sections: true
 
 <p>
     Jeavio put me on Nivi in January 2022, as an intern, and kept me there until October 2026.
-    {{ timeline.roles | selectattr("client") | length }} titles, one platform, one client. The last of those changed nothing about the scope; the
-    title just caught up with it. Depth over breadth.
+    {{ timeline.roles | selectattr("client") | length }} titles on one platform for one client. The last promotion recognised work I was already
+    doing.
 </p>
 
 <p>
@@ -60,7 +60,7 @@ sections: true
     AI testing started in September 2023 with intent classification and conversational flows. The
     real shift was Q1 2025, when I built the platform's first LLM-as-a-judge. I then found that
     it was grading answers produced by the same model family that generated them. Everything I have
-    built since traces back to that, because the question it raised is the interesting one:
+    built since traces back to that question:
     <a href="{{ '/work/llm-judge-independence/' | url }}">what makes an evaluation independent
     enough to be worth anything?</a>
 </p>
@@ -68,8 +68,8 @@ sections: true
 <p>
     Two things nobody asked me to do. I once went looking through production traffic with no bug
     report and no complaint behind it, just curious whether a routing decision was actually as
-    efficient as it looked. {% metric "unnecessary_llm_invocations" %} were unnecessary, and nobody
-    had measured that before I did.
+    efficient as it looked. It turned out {% metric "unnecessary_llm_invocations" %} were
+    unnecessary, and nobody had measured that before I did.
     <a href="{{ '/writing/audit-your-own-traffic/' | url }}">The rest of it is here.</a> And the
     schema-driven test-data generator I maintain exists because I got tired of rewriting the same
     fixture code across suites, not because anyone asked for a public tool:
@@ -91,8 +91,8 @@ sections: true
     Framework base, and had never written a test in code before. She was senior to me. There was
     no training path for that, so I built one and assigned her progressively harder work,
     reviewing it rather than leaving her to work it out alone. I ran a separate four-month
-    programme for two campus recruits the same year. {% metric "engineers_upskilled" %} in total,
-    and what stuck with me is that mentoring well means designing a path for each person's
+    programme for two campus recruits the same year. That makes {% metric "engineers_upskilled" %}
+    in total. What stuck with me is that mentoring well means designing a path for each person's
     specific gap rather than running the same onboarding on everyone.
 </p>
 
@@ -108,8 +108,7 @@ sections: true
 </p>
 
 <p>
-    I write down what went wrong. Every case study on this site has a section on what I would do
-    differently, and at least one item in it is still open. This is not self-deprecation. It is
+    At least one item in every case study's "What I'd do differently" is still open. This is not self-deprecation. It is
     the only way I know to make the rest of the claims checkable. If someone tells you their
     systems have no limitations, they have not measured them.
 </p>
@@ -178,9 +177,9 @@ sections: true
         <p>
             A curated dataset can only test the phrasings someone thought to write, and real
             users are broader than any curator anticipates. A danger-sign gap sat invisible
-            through four independent layers of testing, mine included, for exactly this reason.
+            through four separate layers of testing, mine included, for exactly this reason.
             <a href="{{ '/work/production-evaluation-pipeline/' | url }}">Production monitoring
-            is what actually caught it.</a>
+            is what located it.</a>
         </p>
     </div>
 </div>

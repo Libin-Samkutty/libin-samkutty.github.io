@@ -7,7 +7,7 @@ ogType: article
     <header class="case-study__header band-desk">
         <div class="wrap">
             <p class="case-study__eyebrow">
-                <span class="case-study__number">Case study {{ number }}</span>
+                <span class="case-study__number">Case study {{ workOrder }}</span>
                 <span class="case-study__period">{{ period }}</span>
             </p>
             <h1 class="case-study__title">{{ title }}</h1>
@@ -94,7 +94,7 @@ ogType: article
         {% include "partials/related.njk" %}
 
         <div class="heading-next case-study__cta">
-            <p class="heading-next__title">If this is the kind of problem you need solved, let's talk.</p>
+            <p class="heading-next__title">Worked on something like this? I'd like to compare notes.</p>
             <p class="button-row">
                 <a class="button button--primary" href="mailto:{{ site.email }}">Email me</a>
                 <a class="button button--ghost" href="{{ '/resume/' | url }}">Résumé</a>

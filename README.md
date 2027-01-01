@@ -1,12 +1,12 @@
 # libin-samkutty.github.io
 
-Portfolio site for Libin Samkutty — Senior QA Automation Engineer, working on
-evaluation systems for AI products.
+Portfolio site for Libin Samkutty, Quality Engineer 3. I test the platforms that
+AI and distributed systems run on.
 
 Built with [Eleventy](https://www.11ty.dev/). The published output is plain
 static HTML with one stylesheet, one small script, self-hosted fonts and **no
-third-party requests at all** — a Lighthouse budget asserts that, so a CDN cannot
-creep back in without failing the build.
+third-party requests at all**. A Lighthouse budget in the pull request check
+asserts that.
 
 ## Quick start
 
@@ -45,7 +45,8 @@ because those facts were hand-copied into thirteen files.
 
 **Everything is a gate, not a guideline.** Accessibility, performance, HTML
 quality, internal links, URL preservation and the disclosure policy are all
-asserted in CI on every pull request and again on the deploy. Routes are
+asserted in CI on every pull request, and all except the Lighthouse budgets again
+on the deploy. Routes are
 discovered from the build output rather than listed, so a new page is covered by
 every suite without anyone remembering to add it.
 
@@ -62,7 +63,7 @@ run, and that with JavaScript disabled the whole page is still readable.
 
 ## Performance
 
-Budgets, not aspirations — the build fails on a regression:
+Budgets, not aspirations. The pull request check fails on a regression:
 
 | | Budget | Current |
 |---|---|---|

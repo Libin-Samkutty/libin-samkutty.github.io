@@ -9,7 +9,7 @@
   {
     "year": "2025–2026",
     "title": "Real-time production evaluation pipeline",
-    "context": "Co-designed a streaming pipeline that samples live chatbot traffic, runs it through an automated judge, and routes disagreements to the health content team, catching real failure modes the golden-dataset tests never saw.",
+    "context": "Co-designed a streaming pipeline that samples live chatbot traffic, runs it through an automated judge, and routes disagreements to the health content team, and locating a failure mode the golden-dataset tests never saw.",
     "stack": ["AWS MSK (Kafka)", "AWS Lambda", "LangSmith", "Prometheus", "Grafana"],
     "href": "/work/production-evaluation-pipeline/"
   },
@@ -147,7 +147,7 @@
   {
     "year": "2024–2025",
     "title": "Consumer-driven contract testing between chatbot services",
-    "context": "Introduced Pact between the intent-classification service and the journey engine so an incompatible API change fails the provider's own build instead of silently breaking routing in production.",
+    "context": "Introduced Pact between the intent-classification service and the journey engine so an incompatible API change fails the provider's own build instead of silently breaking routing in staging.",
     "stack": ["Python", "Pytest", "Pact", "Docker", "GitHub Actions"],
     "href": "/work/contract-testing-pact/"
   },
