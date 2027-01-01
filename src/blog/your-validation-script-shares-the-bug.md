@@ -31,7 +31,7 @@ The judge shared the generator's language preferences and the generator's failur
 
 The repair is [its own case study](/work/llm-judge-independence/): four constraints, a calibration protocol, and the agreement figures that came out of it. What matters here is the shape of the mistake rather than the fix, because the shape turns up in places with no model in them at all.
 
-The structural version of that fix now runs across the whole evaluation stack: the retrieval-metrics judge, the criteria judge, and the generator sit on three distinct model families. Not because any one of them is best, but because a regression one of them is blind to is unlikely to be invisible to all three.
+The structural version of that fix by October 2026 ran across the whole evaluation stack: the retrieval-metrics judge, the criteria judge, and the generator sit on three distinct model families. Not because any one of them is best, but because a regression one of them is blind to is unlikely to be invisible to all three.
 
 ## The same argument without an LLM anywhere in it
 

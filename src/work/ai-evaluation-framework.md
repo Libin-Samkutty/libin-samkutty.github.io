@@ -2,8 +2,8 @@
 layout: layouts/case-study.njk
 title: One evaluation framework, extended by data instead of forked by code
 shortTitle: One framework, extended by data
-description: How I built one evaluation framework so a new generation architecture is a new field value and a dataset, not a new codebase — and what it actually gates today.
-outcome: One reusable evaluation framework, driven by a single field on each test case, gates four AI product lines across two generation architectures today; a third architecture needs a new field value and a dataset, not a new framework.
+description: How I built an evaluation framework so a new generation architecture is a new field value and a dataset, not a new codebase — and what it gated by October 2026.
+outcome: One reusable evaluation framework, driven by a single field on each test case, gates four AI product lines across two generation architectures; a third architecture needs a new field value and a dataset, not a new framework.
 flagship: true
 demos:
   - name: ai-eval-tooling-stack
@@ -12,7 +12,7 @@ demos:
     url: https://github.com/Libin-Samkutty/rag-chatbot-eval
 number: 2
 order: 2
-period: Q1 2025 – present
+period: Q1 2025 – October 2026
 roleAtTime: QA Engineer, then Senior QA Automation Engineer from June 2026
 scope: Golden datasets, judge configuration, nightly CI gating, and reuse across four AI product lines on two generation architectures.
 stack: ["Python", "RAGAS", "DeepEval", "GitHub Actions", "BigQuery", "Looker Studio", "OpenAI API", "Claude API"]
@@ -36,7 +36,7 @@ related:
 
 ## TL;DR
 
-- Four AI product lines today, one of which is RAG. The framework is built so the next one arrives as a new field value and a dataset, not a new codebase — the routing is a field on every test case, enforced in the runner rather than by convention.
+- Four AI product lines by October 2026, one of which is RAG. The framework is built so the next one arrives as a new field value and a dataset, not a new codebase — the routing is a field on every test case, enforced in the runner rather than by convention.
 - One real regression caught before manual QA started. An embedding-model swap reached staging tested only for latency, and the nightly job caught a {% metric "ragas_embedding_swap_catch" %} drop on danger-sign recognition.
 - Cost work took the nightly job from a sample to the full dataset: {% metric "nightly_eval_cost" %}. The saving was not the point. Coverage was.
 
@@ -113,9 +113,9 @@ The adversarial and safety cases run through neither. They use a dedicated binar
 - **Build the adversarial and safety set first, not second.** It started as an add-on and turned out to be the part that catches failures with real consequences. Building it first would also have forced the "Faithfulness cannot express escalation" conversation months earlier.
 - **Set the first thresholds from evidence, not by eyeballing a baseline.** The float thresholds ran until Faithfulness and Answer Relevancy moved to binary PASS/FAIL criteria and Context Precision and Context Recall moved to trend-only monitoring. The defensible version is to run the dataset against a deliberately degraded pipeline and put each threshold where it separates good from bad.
 - **Still open: PR-level filtering has a blind spot.** A change with cross-domain effects (a shared retrieval utility, a prompt template used by two paths) is under-tested at PR time and only fully covered nightly. The trade-off is deliberate, but main catches a class of thing the branch does not.
-- **Still open: the datasets have no decay policy.** Cases are added; nothing is retired. Some now test behaviour that changed deliberately, and a case that passes for the wrong reason is worse than no case. The fix is periodic review of cases that have never failed: such a case is either fundamental or dead, and I have not scheduled the review.
+- **Still open: the datasets have no decay policy.** Cases are added; nothing is retired. Some now test behaviour that changed deliberately, and a case that passes for the wrong reason is worse than no case. The fix is periodic review of cases that have never failed: such a case is either fundamental or dead, and I had not scheduled the review when I left.
 
 ## Credit
 
-The RAG pipeline this framework evaluates is the engineering team's work. I evaluate it; I did not build the retrieval architecture. The golden datasets are a joint artefact: the schema, stratification and tooling are mine, and every clinical fact, ideal context chunk and escalation rule inside them was authored and signed off by the health content team.
+The RAG pipeline this framework evaluates is the engineering team's work. I evaluated it; I did not build the retrieval architecture. The golden datasets are a joint artefact: the schema, stratification and tooling are mine, and every clinical fact, ideal context chunk and escalation rule inside them was authored and signed off by the health content team.
 

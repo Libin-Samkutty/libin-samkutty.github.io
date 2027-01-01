@@ -173,7 +173,7 @@ footer span { color: #6E6450; }
         <p>${escapeHtml(description)}</p>
     </div>
     <footer>
-        <strong>Libin Samkutty</strong><span>·</span>Senior QA Automation Engineer<span>·</span>libin-samkutty.github.io
+        <strong>Libin Samkutty</strong><span>·</span>Quality Engineer 3<span>·</span>libin-samkutty.github.io
     </footer>
 </body></html>`;
 }

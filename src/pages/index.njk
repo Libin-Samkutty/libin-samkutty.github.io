@@ -1,9 +1,9 @@
 ---
 layout: layouts/base.njk
 permalink: /
-title: I own every gate between a change and a real person
+title: I test the platforms that AI and distributed systems run on
 shortTitle: Libin Samkutty
-description: Senior QA Automation Engineer. I own the test infrastructure, release gates, data platform and AI evaluation systems for a digital health platform.
+description: Quality Engineer 3 at Arctic Wolf. I test the platforms that AI and distributed systems run on, from service contracts to performance trends.
 bodyClass: home
 ---
 <section class="hero">
@@ -14,10 +14,10 @@ bodyClass: home
             <h1 class="hero__title">{{ site.plainClaim }}</h1>
 
             <p class="hero__lede">
-                Sole QA on a digital health platform in {% metric "countries" %} countries. I own the
-                test infrastructure, the release gates and the data pipeline behind the dashboards.
-                The hardest of those is deciding, on evidence, whether a generated medical answer is
-                safe to send to someone who will act on it.
+                I work on the quality of platform services and developer products. Before
+                Arctic Wolf I worked from 2022 to 2026 on a digital health platform in
+                {% metric "countries" %} countries, where I built the contract checks, test
+                infrastructure and evaluation behind its releases.
             </p>
 
             <p class="hero__actions">
@@ -41,7 +41,7 @@ bodyClass: home
    `.evidence` is unchanged and still rendered on /styleguide/. #}
 <section class="section" aria-labelledby="own-title">
     <div class="wrap">
-        <h2 class="section__title" id="own-title">What I own</h2>
+        <h2 class="section__title" id="own-title">What I owned on that platform</h2>
 
         <div class="definition-list definition-list--columns">
             {% for item in projects.whatIOwn %}
@@ -156,11 +156,10 @@ bodyClass: home
 
 <section class="section section--cta" aria-labelledby="cta-title">
     <div class="wrap wrap--measure">
-        <h2 class="section__title" id="cta-title">Currently open to senior and lead quality roles</h2>
+        <h2 class="section__title" id="cta-title">Got a release you can't call?</h2>
         <p>
-            {{ site.targetRoles | join(", ") }}. I own quality end to end, and the sharpest version
-            of that problem right now is AI evaluation. If a wrong answer has a cost in your
-            product, that is the work I want.
+            If a wrong answer or a silent failure has a cost in your system, I'd like to hear
+            about it.
         </p>
         <p class="button-row">
             <a class="button button--primary" href="mailto:{{ site.email }}">Email me</a>

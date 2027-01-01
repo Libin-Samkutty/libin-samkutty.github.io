@@ -3,7 +3,7 @@ layout: layouts/page.njk
 permalink: /resume/
 title: Résumé
 shortTitle: Résumé
-description: Résumé for Libin Samkutty, Senior QA Automation Engineer, building AI evaluation systems and test infrastructure for a production digital health platform.
+description: Résumé for Libin Samkutty, Quality Engineer 3 at Arctic Wolf, testing platform services, distributed systems and the AI that runs on them.
 bodyClass: resume
 ---
 <div class="resume">
@@ -17,8 +17,8 @@ bodyClass: resume
         <h2 class="visually-hidden" id="scan-title">At a glance</h2>
         <p class="resume__scan-title">{{ site.title }} · {% metric "experience_years" %} experience</p>
         <ul class="resume__scan-facts">
-            <li>Sole QA on a platform serving {% metric "monthly_users" %} across {% metric "countries" %} countries</li>
-            <li>{% metric "platform_scale" %}</li>
+            <li>Before Arctic Wolf, sole QA from October 2025 on a platform serving {% metric "monthly_users" %} across {% metric "countries" %} countries</li>
+            <li>Full regression suite: {% metric "regression_suite_runtime" %}</li>
             <li>{% metric "golden_dataset_india_mh" %} golden-dataset cases gating every India Maternal Health release</li>
             <li>Nightly evaluation judge cost {% metric "nightly_eval_cost" %} per run, while coverage grew from a sample to the full dataset</li>
         </ul>
@@ -33,13 +33,13 @@ bodyClass: resume
         <section class="resume__section" aria-labelledby="summary-title">
             <h2 id="summary-title">Summary</h2>
             <p>
-                Senior QA Automation Engineer with {% metric "experience_years" %} building quality
-                systems for production AI. Sole QA on a digital health platform serving
-                {% metric "monthly_users" %} across {% metric "countries" %} countries and three
-                distinct generation architectures. I design golden datasets and LLM judges, run
-                production evaluation on live traffic, and own the test infrastructure underneath:
+                Quality Engineer 3 with {% metric "experience_years" %} in test engineering. I work on the quality of platform services and developer products.
+                From 2022 to 2026 I worked on a digital health platform serving
+                {% metric "monthly_users" %} across {% metric "countries" %} countries, and was its only
+                QA from October 2025. I built its test infrastructure:
                 {% metric "playwright_scenarios" %} end-to-end scenarios,
                 {% metric "api_endpoints" %} API endpoints, and consumer-driven contracts between them.
+                I also designed its golden datasets and LLM judges.
             </p>
         </section>
 
@@ -50,7 +50,7 @@ bodyClass: resume
             <article class="resume__role">
                 <h3>{{ role.title }}</h3>
                 <p class="resume__meta">
-                    {{ role.employer }} · client {{ site.client.name }} · {{ role.location }} ·
+                    {{ role.employer }}{% if role.client %} · client {{ role.client }}{% endif %} · {{ role.location }} ·
                     <time datetime="{{ role.start | isoDate }}">{{ role.start | monthYear }}</time>
                     –
                     {% if role.end %}<time datetime="{{ role.end | isoDate }}">{{ role.end | monthYear }}</time>{% else %}present{% endif %}

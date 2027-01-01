@@ -106,6 +106,6 @@ That is the whole argument for running both layers, and why I do not call the sc
 
 - **Start with the two safety categories, not all nine.** I built the full set because completeness felt right. The catch came from the categories with downstream compliance consumers, and I could have had that protection weeks earlier by asking which interactions have a blast radius outside the conversation.
 - **Write the provider-state setup endpoint with the provider team, not for them.** It works, and it is the piece they are least invested in maintaining. A verification harness whose upkeep depends on someone else's goodwill is a gate with a slow leak.
-- **Still open: the contract covers one consumer pair.** Other services read the classifier's output through paths not under contract, and I know that by asking rather than from a dependency map. The fix is not more Pact: it is establishing what actually consumes those event rows, a data-lineage question I have started and not finished.
+- **Still open: the contract covers one consumer pair.** Other services read the classifier's output through paths not under contract, and I know that by asking rather than from a dependency map. The fix is not more Pact: it is establishing what actually consumes those event rows, a data-lineage question I had started and not finished.
 - **I chose a self-hosted broker over a managed one, and would again.** It keeps contract history inside the client's infrastructure alongside the code it describes: the right trade for a health platform, and a real cost rather than a free one.
 

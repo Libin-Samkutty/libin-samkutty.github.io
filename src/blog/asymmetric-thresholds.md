@@ -43,7 +43,7 @@ Read those two numbers against their two thresholds and they say something speci
 
 The gate earned itself back the first time a classification-schema change went through. Precision dropped under the floor on a staging run, the harness exited non-zero, and the deploy stopped. After the fix, a re-run passed: {% metric "cache_regression_catch" %}.
 
-Two honest notes. It runs manually via a Makefile target rather than in CI, because the staging cache sits inside a VPC our hosted runners cannot reach. A validation tool does not need CI integration to prove real value. It just needs to run before the moment that matters. And the recall shortfall is still open: closing it means loosening the similarity threshold, which moves precision in the wrong direction at the same time, so it is a real trade rather than a free win.
+Two honest notes. It ran manually via a Makefile target rather than in CI, because the staging cache sits inside a VPC our hosted runners could not reach. A validation tool does not need CI integration to prove real value. It just needs to run before the moment that matters. And the recall shortfall is still open: closing it means loosening the similarity threshold, which moves precision in the wrong direction at the same time, so it is a real trade rather than a free win.
 
 ## Writing the thresholds down
 

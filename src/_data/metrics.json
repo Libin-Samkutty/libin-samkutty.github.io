@@ -20,12 +20,12 @@
 
   "items": {
     "experience_years": {
-      "value": "4.5+",
-      "display": "4.5+ years",
+      "value": "5+",
+      "display": "5+ years",
       "unit": "years",
       "confidence": "exact",
-      "basis": "Continuous QA employment since May 2022.",
-      "asOf": "2026-08-01",
+      "basis": "Continuous QA work since January 2022, including a four-month internship.",
+      "asOf": "2027-01-01",
       "attribution": "self",
       "source": "vault://career.md",
       "publish": true,
@@ -121,7 +121,7 @@
     "platform_scale": {
       "value": { "countries": 6, "productLines": 6, "qaEngineers": 1 },
       "display": "6 countries · 6+ AI product lines · 1 QA engineer",
-      "label": "What the evaluation systems cover",
+      "label": "What the evaluation systems covered",
       "confidence": "exact",
       "basis": "India, Indonesia, Thailand, Kenya, Nigeria, Uganda. QA consolidated to a single engineer in October 2025.",
       "asOf": "2026-08-01",
@@ -1332,8 +1332,13 @@
     },
     {
       "literal": "4+ years",
-      "correction": "4.5+ years. See experience_years.",
+      "correction": "5+ years. See experience_years.",
       "appearedIn": "legacy about.html, resume.html"
+    },
+    {
+      "literal": "4.5+ years",
+      "correction": "5+ years. See experience_years.",
+      "appearedIn": "site until January 2027"
     },
     {
       "literal": "47 findings",

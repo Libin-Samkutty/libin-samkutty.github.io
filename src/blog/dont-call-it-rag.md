@@ -19,7 +19,7 @@ related:
     why: "why the cache is gated at two different thresholds"
 ---
 
-"So you test a RAG chatbot." It is the sentence I hear most often about my work, and it is wrong about most of the systems I test. The mistake is not pedantry. The evaluation you owe a system is decided by its architecture, and "chatbot" does not name one.
+"So you test a RAG chatbot." It is the sentence I heard most often about my work on that platform, and it is wrong about most of the systems I test. The mistake is not pedantry. The evaluation you owe a system is decided by its architecture, and "chatbot" does not name one.
 
 {% architectureNote "long" %}
 
@@ -55,7 +55,7 @@ This is where the word does real damage. You cannot measure context precision on
 
 **You build one evaluation framework assuming one architecture, then bolt the others on.** This is the expensive one. Each new program makes the framework worse rather than better, because every architecture-specific concept has to be special-cased inside a structure that assumed it away.
 
-The third is the one I had to design around. The scope is {% metric "platform_scale" %}: the constraint, not the boast. A single engineer cannot maintain three evaluation frameworks, and cannot afford one framework that gets worse with each program added.
+The third is the one I had to design around. The scope was {% metric "platform_scale" %}: the constraint, not the boast. A single engineer could not maintain three evaluation frameworks, and could not afford one framework that gets worse with each program added.
 
 What made it survivable was drawing the line in the right place: share the machinery, never share the definition of correct. One runner, one judge design, one calibration process, one nightly job, one results table: a different metric set per architecture, selected by the program's own configuration. The golden datasets follow the same split. {% metric "golden_dataset_india_mh" %} gate the retrieval program; {% metric "golden_dataset_hpv" %} cover the three snippet programs. They are curated separately because they test different failures, not because nobody got round to merging them.
 

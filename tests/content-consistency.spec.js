@@ -87,6 +87,11 @@ const WITHHELD_BECAUSE = [
     }
 ];
 
+WITHHELD_BECAUSE.push({
+    pattern: /\b4\.5\+\s*years\b/i,
+    why: "carries an experience figure that is out of date"
+});
+
 const withheldPatterns = new Set(WITHHELD_BECAUSE.map(({ pattern }) => String(pattern)));
 const withheldMetricIds = new Set(WITHHELD_BECAUSE.map(({ metricId }) => metricId).filter(Boolean));
 
@@ -164,7 +169,8 @@ test.describe("the résumé PDF agrees with the site", () => {
 
     test("it carries the held job title, not the stale one", () => {
         test.skip(resumePdf === null, "no PDF to read");
-        expect(resumePdf).toContain("Senior QA Automation Engineer");
+        test.skip(resumeIsWithheld, "withheld; its title predates the current role");
+        expect(resumePdf).toContain("Quality Engineer 3");
     });
 
     for (const [id, metric] of Object.entries(metrics.items)) {
