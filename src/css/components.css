@@ -705,272 +705,380 @@ html:not(.js) .theme-toggle {
     color: var(--color-signal-text);
 }
 
-/* ================================================================ cards */
+/* ================================================================ blocks */
 
-.card-list {
-    list-style: none;
-    padding: 0;
-    display: grid;
-    gap: var(--space-m);
+/* A page is a run of blocks, each opened by a display heading. */
+.block {
+    padding-block-start: var(--space-3xl);
 }
 
-@media (min-width: 48em) {
-    .card-list {
-        grid-template-columns: repeat(2, minmax(0, 1fr));
-        gap: var(--space-l);
-    }
+.page__header + .block {
+    padding-block-start: var(--space-xl);
+}
 
-    /* Exactly 3 items, always (the homepage's featured case studies and its
-       latest-posts list): the 2-column stage above can never balance an odd
-       count, so this skips it, same reasoning as .grid--three. */
-    .card-list--three {
-        grid-template-columns: repeat(1, minmax(0, 1fr));
-    }
+.block-title {
+    font-size: var(--step-4);
+}
+
+.block__intro {
+    max-inline-size: var(--measure);
+    margin-block-start: var(--space-s);
+}
+
+/* A dark band that stays dark in both themes. */
+.band-desk {
+    background-color: var(--color-desk);
+    color: var(--color-on-desk);
+}
+
+.band-desk :focus-visible {
+    outline-color: var(--color-signal);
+}
+
+.panel {
+    padding: var(--space-m);
+    border-radius: var(--radius-l);
+    background-color: var(--color-surface);
+}
+
+/* ================================================================ two columns */
+
+.with {
+    display: grid;
+    gap: var(--space-l) var(--space-xl);
+    align-items: start;
+}
+
+.with > h2,
+.page__body .with > h2 {
+    margin-block-start: 0;
+}
+
+.with > div > * + * {
+    margin-block-start: var(--space-s);
+}
+
+.with > .rows {
+    margin-block-start: 0;
 }
 
 @media (min-width: 60em) {
-    .card-list--three {
-        grid-template-columns: repeat(3, minmax(0, 1fr));
+    .with {
+        grid-template-columns: minmax(0, 1fr) minmax(0, 1.5fr);
     }
 }
 
-@media (min-width: 64em) {
-    .card-list--posts {
-        grid-template-columns: repeat(3, minmax(0, 1fr));
+/* ================================================================ brings and next */
+
+.brings {
+    display: grid;
+    gap: var(--space-l) var(--space-xl);
+    margin-block-start: var(--space-l);
+}
+
+.brings__title {
+    font-size: var(--step-2);
+}
+
+.brings p {
+    margin-block-start: var(--space-2xs);
+    max-inline-size: var(--measure);
+}
+
+.heading-next {
+    display: grid;
+    gap: var(--space-xs) var(--space-xl);
+    align-items: center;
+    margin-block-start: var(--space-xl);
+    padding: var(--space-m);
+    border-radius: var(--radius-l);
+    background-color: var(--color-surface);
+}
+
+.heading-next__title {
+    font-family: var(--font-display);
+    font-size: var(--step-3);
+    font-weight: var(--weight-bold);
+    line-height: var(--leading-tight);
+}
+
+@media (min-width: 60em) {
+    .brings {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .heading-next {
+        grid-template-columns: minmax(0, 1fr) minmax(0, 1.5fr);
+        padding: var(--space-l);
     }
 }
 
-.card {
-    display: flex;
-    flex-direction: column;
-    gap: var(--space-2xs);
+/* ================================================================ rows */
+
+.rows {
+    margin-block-start: var(--space-m);
+    padding: 0;
+    border-block-end: var(--rule);
+    list-style: none;
 }
 
-.card__eyebrow {
+/* `max-inline-size` undoes the prose measure where rows sit in a page body. */
+.rows li {
+    max-inline-size: none;
+    border-block-start: var(--rule);
+}
+
+.rows__link {
+    position: relative;
+    isolation: isolate;
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) 1.75rem;
+    align-items: center;
+    gap: var(--space-3xs) var(--space-l);
+    padding-block: var(--space-m);
+    color: var(--color-text);
+    text-decoration: none;
+}
+
+.rows__link::before {
+    content: "";
+    position: absolute;
+    z-index: -1;
+    inset: 0;
+    border-radius: var(--radius-m);
+    background-color: var(--color-surface-inverse);
+    transform: scaleY(0);
+}
+
+.rows__title {
+    grid-column: 1;
+    margin-block: 0;
+    font-family: var(--font-display);
+    font-size: var(--step-2);
+    font-weight: var(--weight-bold);
+    line-height: var(--leading-tight);
+}
+
+.rows__head,
+.rows__summary {
+    grid-column: 1;
+}
+
+.rows__meta {
     display: flex;
     flex-wrap: wrap;
-    gap: var(--space-2xs) var(--space-s);
-    font-size: var(--step--2);
-    font-weight: var(--weight-semibold);
+    gap: var(--space-3xs) var(--space-s);
+    margin-block-end: var(--space-2xs);
     color: var(--color-text-subtle);
+    font-size: var(--step--1);
+    font-weight: var(--weight-semibold);
 }
 
-.card__title {
-    font-size: var(--step-1);
-}
-
-.card__title a {
-    color: inherit;
-    text-decoration-color: color-mix(in oklab, var(--color-accent) 70%, transparent);
-    text-decoration-thickness: 2px;
-    text-underline-offset: 0.18em;
-}
-
-.card__title a:hover {
+.rows__flag {
     color: var(--color-accent-text);
 }
 
-/*
-  The scan-first reader's answer, sitting between the hook title and the
-  fuller body copy so both a skim and a read are served without flattening
-  the title itself into generic problem/solution phrasing.
-*/
-.card__outcome {
-    color: var(--color-text-muted);
+.rows__summary > * + * {
+    margin-block-start: var(--space-2xs);
+}
+
+.rows__summary p {
+    max-inline-size: var(--measure);
+}
+
+.rows__lead {
+    font-weight: var(--weight-semibold);
+}
+
+.rows svg {
+    grid-column: 2;
+    grid-row: 1 / span 2;
+    inline-size: 1.75rem;
+    block-size: 1.75rem;
+    fill: none;
+    stroke: currentcolor;
+    stroke-width: 2.5;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+}
+
+.rows--writing .rows__link {
+    padding-block: var(--space-s);
+}
+
+.rows--writing .rows__title {
+    font-family: var(--font-body);
+    font-size: var(--step-1);
     font-weight: var(--weight-medium);
-    max-inline-size: var(--measure);
 }
 
-.card__body {
-    color: var(--color-text-muted);
-    max-inline-size: var(--measure);
-}
-
-.card__meta {
-    margin-block-start: auto;
-    padding-block-start: var(--space-2xs);
-    font-size: var(--step--1);
-    color: var(--color-text-subtle);
-}
-
-/* A bordered card for things that are a destination. Padding and a hairline —
-   the depth is the space, not a shadow. */
-.card--case-study,
-.card--post {
-    position: relative;
-    border: 2px solid transparent;
-    border-radius: var(--radius-l);
-    background-color: var(--color-surface);
-    padding: var(--space-m);
-    transition:
-        border-color var(--duration-base) var(--ease-standard),
-        translate var(--duration-base) var(--ease-spring);
-}
-
-.card--case-study:hover,
-.card--post:hover {
-    border-color: var(--color-accent);
-    translate: 0 calc(-1 * var(--lift-shift));
+.rows--writing svg {
+    grid-row: 1;
 }
 
 /*
-  There is exactly one link in each of these cards (the title), so extending
-  its hit area to the card's own bounds is unambiguous: a screen reader still
-  sees one link named for the title, and a pointer user can click anywhere in
-  the card. `position: relative` above on `.card--case-study`/`.card--post` is
-  what this positions against, not the `<h3>` in between, which sets no
-  position of its own.
+  Rows that hold more than one thing to say. The title is the only link that
+  names the row, stretched over it with ::before, because ::after belongs to the
+  external-link arrow in utilities.css. Padding is constant, so the text does
+  not re-wrap under the pointer.
 */
-.card--case-study .card__title a::after,
-.card--post .card__title a::after {
+.rows--rich .rows__link {
+    align-items: start;
+    column-gap: var(--space-s);
+    margin-inline: calc(-1 * var(--space-s));
+    padding-inline: var(--space-s);
+}
+
+/* On a phone only the title shares the line with the arrow. */
+.rows--rich:not(.rows--writing) .rows__summary {
+    grid-column: 1 / -1;
+}
+
+.rows--rich:not(.rows--writing) svg {
+    grid-row: 1;
+}
+
+.rows--rich.rows--writing .rows__title {
+    font-size: var(--step-0);
+}
+
+.rows--rich.rows--writing .rows__summary {
+    font-size: var(--step--1);
+}
+
+@media (min-width: 24em) {
+    .rows--rich.rows--writing .rows__title {
+        font-size: var(--step-1);
+    }
+}
+
+.rows--rich .rows__title a {
+    color: inherit;
+    text-decoration: none;
+}
+
+.rows__title a::before {
     content: "";
     position: absolute;
     inset: 0;
 }
 
-/*
-  The one entry a hiring manager evaluating AI-evaluation work should read
-  first. A colour change on a border most readers never consciously notice,
-  paired with a labelled eyebrow flag that says the actual reason: content,
-  not decoration.
-*/
-.card--flagship {
-    border-color: var(--color-accent);
+/* Anything else that can be clicked sits above the stretched title. */
+.rows__meta a,
+.rows .email-copy {
+    position: relative;
+    z-index: 1;
 }
 
-.card--flagship:hover {
-    border-color: var(--color-accent-text);
+.rows .email-copy {
+    font-family: var(--font-body);
+    font-weight: var(--weight-medium);
 }
 
-.card__flag {
-    color: var(--color-accent-text);
-}
-
-/* An unbordered card for things that are a statement. A single accent rule at
-   the top instead of a box. */
-.card--plain {
-    border-block-start: 4px solid var(--color-accent);
-    padding-block-start: var(--space-s);
-    background: none;
-}
-
-/* ================================================================ numbered list */
-
-/*
-  Selected work and the archive both read as a numbered list rather than a card
-  grid — content that is genuinely a ranked or dated sequence, which is the one
-  case the frontend-design brief calls out numbered markers as earning their
-  keep rather than decorating.
-*/
-
-.numbered-list {
-    list-style: none;
-    padding: 0;
-    counter-reset: numbered-list;
-}
-
-.numbered-list__item {
-    counter-increment: numbered-list;
-    display: grid;
-    grid-template-columns: var(--rail-width) minmax(0, 1fr);
-    gap: var(--space-3xs) var(--space-m);
-    padding-block: var(--space-l);
-    border-block-start: var(--rule);
-}
-
-.numbered-list__item:first-child {
-    border-block-start: none;
-    padding-block-start: 0;
-}
-
-.numbered-list__item::before {
-    content: counter(numbered-list, decimal-leading-zero);
-    font-size: var(--step--1);
-    color: var(--color-text-subtle);
-}
-
-.numbered-list__eyebrow {
-    font-size: var(--step--2);
-    color: var(--color-text-subtle);
-}
-
-.numbered-list__title {
-    font-size: var(--step-1);
-    margin-block-start: var(--space-3xs);
-}
-
-.numbered-list__title a {
-    color: inherit;
-}
-
-.numbered-list__body {
-    margin-block-start: var(--space-2xs);
-    color: var(--color-text-muted);
-    max-inline-size: var(--measure);
-}
-
-@media (max-width: 47.99em) {
-    .numbered-list__item {
-        grid-template-columns: minmax(0, 1fr);
+@media (hover: hover) {
+    .rows__link:hover {
+        padding-inline: var(--space-m);
+        color: var(--color-text-inverse);
     }
 
-    .numbered-list__item::before {
+    .rows--rich .rows__link:hover {
+        padding-inline: var(--space-s);
+    }
+
+    .rows__link:hover * {
+        color: inherit;
+    }
+
+    .rows__link:hover :focus-visible {
+        outline-color: currentcolor;
+    }
+
+    .rows__link:hover::before {
+        transform: none;
+    }
+
+    .rows__link:hover svg {
+        translate: 6px 0;
+    }
+}
+
+@media (min-width: 60em) {
+    .rows--split .rows__link {
+        column-gap: var(--space-l);
+        grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr) 1.75rem;
+    }
+
+    .rows--split .rows__summary,
+    .rows--rich.rows--split .rows__summary {
+        grid-column: 2;
+        grid-row: 1;
+    }
+
+    .rows--split svg {
+        grid-column: 3;
         grid-row: 1;
     }
 }
 
-/* ================================================================ definition list */
+@media (prefers-reduced-motion: no-preference) {
+    .rows__link {
+        transition:
+            padding 400ms var(--ease-out),
+            color 250ms;
+    }
 
-/*
-  "What I own" as a hairline-ruled definition list rather than a card grid —
-  short statements read faster as a list than as boxes the eye has to scan
-  independently.
-*/
+    .rows__link::before {
+        transition: transform 350ms var(--ease-out);
+    }
 
-.definition-list {
-    display: grid;
-    gap: 0;
+    .rows svg {
+        transition: translate 400ms var(--ease-spring);
+    }
 }
 
-/*
-  Six items in a single column is most of a screen on its own. Two columns at
-  60em halves that without turning the list back into cards. Both items in the
-  first row lose their rule the way a single column's first item does, so the
-  top edge of the list stays clean.
-*/
-.definition-list--columns {
-    column-gap: var(--space-xl);
+/* ================================================================ ledger */
+
+/* Ruled like rows, for records that are read rather than clicked through. */
+.ledger {
+    margin-block-start: var(--space-m);
+    padding: 0;
+    border-block-end: var(--rule);
+    list-style: none;
+}
+
+.ledger > li {
+    display: grid;
+    max-inline-size: none;
+    gap: var(--space-s) var(--space-xl);
+    align-items: start;
+    padding-block: var(--space-l);
+    border-block-start: var(--rule);
+    scroll-margin-block-start: var(--header-height);
+}
+
+.ledger__title {
+    margin-block-start: 0;
+    margin-block-end: var(--space-2xs);
+    font-size: var(--step-2);
+}
+
+.ledger__body > * + * {
+    margin-block-start: var(--space-s);
+}
+
+.ledger__body p {
+    max-inline-size: var(--measure);
+}
+
+.ledger__note {
+    color: var(--color-text-subtle);
+    font-size: var(--step--1);
 }
 
 @media (min-width: 60em) {
-    .definition-list--columns {
-        grid-template-columns: repeat(2, 1fr);
+    .ledger > li {
+        grid-template-columns: minmax(0, 1fr) minmax(0, 1.5fr);
     }
-
-    .definition-list--columns .definition-list__item:nth-child(-n + 2) {
-        border-block-start: none;
-        padding-block-start: 0;
-    }
-}
-
-.definition-list__item {
-    padding-block: var(--space-m);
-    border-block-start: var(--rule);
-}
-
-.definition-list__item:first-child {
-    border-block-start: none;
-    padding-block-start: 0;
-}
-
-.definition-list__term {
-    font-size: var(--step-1);
-}
-
-.definition-list__description {
-    margin-block-start: var(--space-2xs);
-    color: var(--color-text-muted);
-    max-inline-size: var(--measure);
 }
 
 /* ================================================================ timeline */
@@ -1070,34 +1178,6 @@ html:not(.js) .theme-toggle {
     }
 }
 
-/* ================================================================ other systems */
-
-.other-systems {
-    list-style: none;
-    padding: 0;
-    display: grid;
-    gap: var(--space-l);
-}
-
-/*
-  2 columns, not 3: these items carry more per-item content (eyebrow, chips,
-  body, up to three meta lines) than a case-study or post card, so 6 items
-  read better as 3 rows of 2 than 2 rows of 3.
-*/
-@media (min-width: 60em) {
-    .other-systems {
-        grid-template-columns: repeat(2, minmax(0, 1fr));
-    }
-}
-
-.other-systems__item {
-    border-block-start: var(--rule);
-    padding-block-start: var(--space-m);
-    display: flex;
-    flex-direction: column;
-    gap: var(--space-2xs);
-}
-
 /* ================================================================ stub pages */
 
 /*
@@ -1117,20 +1197,21 @@ html:not(.js) .theme-toggle {
     padding-block: var(--space-3xl);
 }
 
-.redirect-page h1,
-.error-page h1 {
+.redirect-page h1 {
     font-size: var(--step-4);
     margin-block-end: var(--space-m);
 }
 
-.redirect-page p + p,
-.error-page p + p,
-.error-page ul {
+.redirect-page p + p {
     margin-block-start: var(--space-s);
 }
 
-.error-page li + li {
-    margin-block-start: var(--space-2xs);
+.error-page h1 {
+    margin-block-end: var(--space-m);
+}
+
+.error-page .with p {
+    max-inline-size: var(--measure);
 }
 
 /* ================================================================ touch */
@@ -1147,8 +1228,6 @@ html:not(.js) .theme-toggle {
     .site-nav__link,
     .site-footer__list a,
     .site-footer__profiles a,
-    .related__list a,
-    .contact-list a,
     .capability__evidence,
     .email-copy {
         min-block-size: 44px;

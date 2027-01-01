@@ -65,7 +65,7 @@ outline: true
         {% for suite in testRuns.latest.suites %}
         <tr>
             <th scope="row"><code>{{ suite.file }}</code></th>
-            <td>
+            <td class="run-purpose">
                 {{ suite.purpose }}
                 {% if suite.projects.length > 1 %}<span class="run-projects">Runs twice: {{ suite.projects | join(" and ") }}.</span>{% endif %}
             </td>
@@ -234,38 +234,40 @@ outline: true
 
 <h2 id="not-here">What is not here</h2>
 
-<p>
-    <strong>A flake rate.</strong> <code>playwright.config.js</code> sets retries
-    to zero, so a test either passes or fails and there is no retry data to
-    derive a flake rate from. I could publish one by turning retries on and
-    counting second attempts, and until I do, this page does not get to imply a
-    number it cannot produce. Zero retries is also the honest setting for a suite
-    this size: a retry that turns red green is a bug that ships.
-</p>
+<div class="brings">
+    <p>
+        <strong>A flake rate.</strong> <code>playwright.config.js</code> sets retries
+        to zero, so a test either passes or fails and there is no retry data to
+        derive a flake rate from. I could publish one by turning retries on and
+        counting second attempts, and until I do, this page does not get to imply a
+        number it cannot produce. Zero retries is also the honest setting for a suite
+        this size: a retry that turns red green is a bug that ships.
+    </p>
 
-<p>
-    <strong>A coverage percentage.</strong> These are end-to-end assertions over
-    built HTML, not unit tests over branches. A line-coverage figure for a static
-    site would measure the wrong thing precisely.
-</p>
+    <p>
+        <strong>A coverage percentage.</strong> These are end-to-end assertions over
+        built HTML, not unit tests over branches. A line-coverage figure for a static
+        site would measure the wrong thing precisely.
+    </p>
 
-<p>
-    <strong>Per-test history.</strong> The trend is run-level: totals, failures
-    and duration. Tracking every test's result over time would need a store that
-    outlives a commit, and the honest version of that is a database rather than a
-    file in a repository. Until there is a reason to run one, the trend says what
-    a file can say.
-</p>
+    <p>
+        <strong>Per-test history.</strong> The trend is run-level: totals, failures
+        and duration. Tracking every test's result over time would need a store that
+        outlives a commit, and the honest version of that is a database rather than a
+        file in a repository. Until there is a reason to run one, the trend says what
+        a file can say.
+    </p>
 
-<p>
-    <strong>A live result.</strong> The counts above are the previous run, not one
-    that started when you opened this page. This site is static files on GitHub
-    Pages: there is no server here to run a suite on request. The page could fetch
-    the current status from an API instead, and that would cost this site the one
-    claim it is most careful about — every request on a published page resolving
-    to its own origin. A link to the run is worth more than a badge, and costs
-    nothing.
-</p>
+    <p>
+        <strong>A live result.</strong> The counts above are the previous run, not one
+        that started when you opened this page. This site is static files on GitHub
+        Pages: there is no server here to run a suite on request. The page could fetch
+        the current status from an API instead, and that would cost this site the one
+        claim it is most careful about — every request on a published page resolving
+        to its own origin. A link to the run is worth more than a badge, and costs
+        nothing.
+    </p>
+</div>
 
 <h2 id="pipeline">How the record gets here</h2>
 

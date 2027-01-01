@@ -68,12 +68,16 @@
 
 /* ================================================================ page header */
 
+/* Stacked and unruled, like the homepage's opening. */
 .page__header,
-.case-study__header,
 .post__header {
-    padding-block: var(--space-xl) var(--space-l);
+    padding-block: var(--space-xl) 0;
     margin-block-end: var(--space-l);
-    border-block-end: var(--rule);
+}
+
+.case-study__header {
+    padding-block: var(--space-xl);
+    margin-block-end: var(--space-xl);
 }
 
 .page__eyebrow,
@@ -89,9 +93,12 @@
     margin-block-end: var(--space-s);
 }
 
+.case-study__eyebrow {
+    color: var(--color-on-desk-muted);
+}
+
 .case-study__number {
-    color: var(--color-accent-text);
-    font-weight: var(--weight-semibold);
+    color: var(--color-on-desk-signal);
 }
 
 .post__reading-time::before {
@@ -103,9 +110,18 @@
 .page__title,
 .case-study__title,
 .post__title {
-    font-size: var(--step-4);
     max-inline-size: 22ch;
     overflow-wrap: break-word;
+}
+
+/* A case study or post title is a sentence, so it takes a step down. */
+.case-study__title,
+.post__title {
+    font-size: var(--step-4);
+}
+
+.case-study__title {
+    color: var(--color-on-desk);
 }
 
 /*
@@ -113,25 +129,20 @@
   answer underneath it for a reader who is scanning rather than reading, so
   neither reader has to work for what they came for.
 */
-.case-study__outcome {
-    font-size: var(--step-1);
-    color: var(--color-text-muted);
-    max-inline-size: var(--measure);
-    margin-block-start: var(--space-s);
-}
-
+.case-study__outcome,
 .page__lede {
     margin-block-start: var(--space-m);
     font-size: var(--step-1);
     line-height: var(--leading-normal);
-    color: var(--color-text-muted);
     max-inline-size: var(--measure);
 }
 
+.case-study__outcome {
+    color: var(--color-on-desk-muted);
+}
+
 /* At narrow widths the lede's own font step drops the line below the 45ch
-   readability floor before the column has a chance to grow. Sized down to
-   the body step here specifically, rather than in the shared token, since
-   `.case-study__outcome` shares --step-1 and hits the same floor. */
+   readability floor before the column has a chance to grow. */
 @media (max-width: 48em) {
     .page__lede,
     .case-study__outcome {
@@ -139,49 +150,18 @@
     }
 }
 
-/*
-  The header, side by side.
+/* In a long read, tables, code and callouts stop at one shared edge. */
+:is(.case-study__body, .post__body) > :is(.table-scroll, pre, .callout, .callout-grid, .gate) {
+    max-inline-size: 52rem;
+}
 
-  The title caps at 24ch and the lede at 51ch, so stacked they occupied a 600px
-  column and left the rest of a 1344px band empty — 410px of vertical space on
-  /work/ for five lines of text. Beside each other they cost one block instead
-  of two and the band is actually used.
+/* The about page's positions, inside a column the grid would squeeze. */
+.page__body .brings {
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 17rem), 1fr));
+}
 
-  No markup change and no `:has()`. The eyebrow spans both tracks and the two
-  remaining children auto-place into them, so a header with no lede simply
-  leaves the second track empty and the title keeps its cap either way.
-
-  Baseline-aligned rather than top-aligned: the title's cap height and the
-  lede's first line are what the eye pairs, and top alignment leaves the
-  smaller text visibly floating.
-*/
-@media (min-width: 64em) {
-    /*
-      `:not(.wrap--measure)` is load-bearing. /work/ composes its header as
-      `.wrap.wrap--measure`, so without the guard this split a 520px box into
-      two ~250px columns and the lede went from four lines to eight — the page
-      got 122px taller from a rule meant to shorten it. A two-column header only
-      makes sense on a container that has two columns' worth of room.
-    */
-    .case-study__header > .wrap,
-    .page__header > .wrap:not(.wrap--measure) {
-        display: grid;
-        grid-template-columns: minmax(0, 1.1fr) minmax(0, 0.9fr);
-        column-gap: var(--space-xl);
-        align-items: baseline;
-    }
-
-    .case-study__eyebrow,
-    .page__eyebrow {
-        grid-column: 1 / -1;
-    }
-
-    /* The stacking margins are what separated them vertically; side by side
-       they only push the lede's first line off the title's baseline. */
-    .case-study__outcome,
-    .page__lede {
-        margin-block-start: 0;
-    }
+.page__body .brings__title {
+    font-size: var(--step-1);
 }
 
 /* ================================================================ scroll progress */
@@ -437,6 +417,107 @@
     display: table;
     min-inline-size: 100%;
     inline-size: auto;
+}
+
+/* ================================================================ archive */
+
+/*
+  Thirty-odd rows of four columns. Below 48em each row stacks (year, system,
+  context, stack) instead of scrolling sideways. Paper gets the table.
+*/
+.archive .table-scroll {
+    border: 0;
+    border-radius: 0;
+    padding: 0;
+    background: none;
+}
+
+.archive :is(table, tbody, tr, td) {
+    display: block;
+}
+
+.archive .table-scroll table {
+    display: block;
+}
+
+.archive thead {
+    position: absolute;
+    inline-size: 1px;
+    block-size: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+}
+
+.archive tbody tr {
+    padding-block: var(--space-m);
+    border-block-start: var(--rule);
+}
+
+.archive td {
+    padding: 0;
+    border: 0;
+}
+
+.archive td + td {
+    margin-block-start: var(--space-2xs);
+}
+
+.archive td:first-child,
+.archive td:last-child {
+    color: var(--color-text-subtle);
+}
+
+.archive td:nth-child(2) {
+    font-family: var(--font-display);
+    font-size: var(--step-1);
+    font-weight: var(--weight-bold);
+    line-height: var(--leading-tight);
+}
+
+.archive td:nth-child(2) br + a {
+    font-family: var(--font-body);
+    font-size: var(--step--1);
+    font-weight: var(--weight-medium);
+}
+
+@media print, (min-width: 48em) {
+    .archive .table-scroll table {
+        display: table;
+    }
+
+    .archive thead {
+        position: static;
+        display: table-header-group;
+        inline-size: auto;
+        block-size: auto;
+        clip-path: none;
+    }
+
+    .archive tbody {
+        display: table-row-group;
+    }
+
+    .archive tr {
+        display: table-row;
+    }
+
+    .archive td {
+        display: table-cell;
+        padding: var(--space-s) var(--space-s) var(--space-s) 0;
+        border-block-end: var(--rule);
+    }
+
+    .archive td:first-child {
+        inline-size: 6rem;
+    }
+
+    .archive td:nth-child(2) {
+        inline-size: 28%;
+    }
+
+    .archive th {
+        border-block-end-width: 2px;
+    }
 }
 
 /* ================================================================ chips */
@@ -709,11 +790,9 @@
   its written definition are the honest version of the same claim.
 */
 .capability__level-title {
-    font-size: var(--step--2);
+    font-size: var(--step--1);
     font-weight: var(--weight-semibold);
     color: var(--color-accent-text);
-    padding-block-end: var(--space-2xs);
-    border-block-end: var(--hairline-strong);
 }
 
 .capability__list {
@@ -727,12 +806,15 @@
     display: grid;
     gap: var(--space-3xs);
     align-content: start;
+    max-inline-size: none;
+    padding-block-start: var(--space-s);
+    border-block-start: var(--rule);
 }
 
 .capability__name {
     font-family: var(--font-display);
-    font-weight: var(--weight-semibold);
-    font-size: var(--step-0);
+    font-weight: var(--weight-bold);
+    font-size: var(--step-1);
 }
 
 .capability__note {
@@ -760,16 +842,6 @@
     .capability__item:last-child:nth-child(odd) {
         grid-column: 1 / -1;
     }
-}
-
-/* ================================================================ contact */
-
-.contact-list {
-    list-style: none;
-    padding: 0;
-    display: grid;
-    gap: var(--space-2xs);
-    font-size: var(--step-1);
 }
 
 /* ================================================================ résumé */
@@ -912,55 +984,16 @@ html:not(.js) .resume__print {
 }
 
 .related__title {
-    font-size: var(--step--2);
-    font-weight: var(--weight-semibold);
-    color: var(--color-text-subtle);
-    margin-block-end: var(--space-2xs);
+    font-size: var(--step-3);
 }
 
-.related__list {
-    list-style: none;
-    padding: 0;
-    display: grid;
-    gap: var(--space-xs);
-}
-
-/*
-  The reason to click, carried over from the curated list that used to sit in
-  the body. It wraps under the title on a narrow screen and sits beside it once
-  there is room, so a four-item list stays four lines on desktop.
-*/
-.related__why {
-    display: block;
-    color: var(--color-text-muted);
-    font-size: var(--step--1);
-    max-inline-size: var(--measure);
-}
-
-@media (min-width: 48em) {
-    .related__why::before {
-        content: "· ";
-    }
-
-    .related__why {
-        display: inline;
-    }
-}
-
-/*
-  The highest-conviction moment on the page — a reader who finished the case
-  study — otherwise fell straight through "Related work" into the site
-  footer with no prompt. Same button pair as the hero, so the payoff of
-  reading gets the same visual weight as the invitation to start.
-*/
-.case-study__cta {
-    margin-block-start: var(--space-l);
-    padding-block-start: var(--space-l);
-    border-block-start: var(--hairline);
-}
-
-.case-study__cta .button-row {
+.related .rows {
     margin-block-start: var(--space-s);
+    max-inline-size: 52rem;
+}
+
+.case-study__cta {
+    margin-block-start: var(--space-xl);
 }
 
 .post__footer .chips {
@@ -974,12 +1007,9 @@ html:not(.js) .resume__print {
   rule is left alone for everything else.
 */
 .capability__list > li + li,
-.contact-list > li + li,
-.related__list > li + li,
 .chips > li + li,
-.card-list > li + li,
-.other-systems > li + li,
-.timeline > li + li,
-.numbered-list > li + li {
+.rows > li + li,
+.ledger > li + li,
+.timeline > li + li {
     margin-block-start: 0;
 }

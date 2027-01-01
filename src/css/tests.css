@@ -33,8 +33,8 @@
 
 .run-status__verdict {
     font-family: var(--font-display);
-    font-size: var(--step-1);
-    font-weight: var(--weight-semibold);
+    font-size: var(--step-3);
+    font-weight: var(--weight-heavy);
     line-height: var(--leading-tight);
 }
 
@@ -59,7 +59,7 @@
     gap: var(--space-m);
     margin-block: var(--space-l);
     padding-block: var(--space-m);
-    border-block: var(--hairline);
+    border-block: var(--rule);
 }
 
 .run-summary dt {
@@ -76,7 +76,7 @@
 .run-summary__figure {
     font-family: var(--font-display);
     font-size: var(--step-3);
-    font-weight: var(--weight-semibold);
+    font-weight: var(--weight-heavy);
     letter-spacing: var(--tracking-tight);
     line-height: var(--leading-tight);
     font-variant-numeric: tabular-nums;
@@ -85,6 +85,11 @@
 .run-summary__meta {
     font-size: var(--step--2);
     color: var(--color-text-subtle);
+}
+
+/* Scrolls the table before it squeezes the sentences into a ribbon. */
+.run-purpose {
+    min-inline-size: 16rem;
 }
 
 /* The second line in a table cell, for the pair of viewports a suite runs at. */

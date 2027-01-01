@@ -43,21 +43,5 @@ outline: true
 </section>
 {% endfor %}
 
-{#
-  Twelve repositories were twelve bare paragraphs, each capped at the reading
-  measure by base.css, stacked down a 1100px column. A repository is a record —
-  name, what it does, language, licence — not a paragraph, so it gets the card
-  grid the rest of the site uses for records.
-#}
 <h2>Open source</h2>
-<ul class="card-list card-list--three">
-    {% for project in skills.openSource %}
-    <li class="card card--plain">
-        <h3 class="card__title"><a href="{{ project.url }}" rel="noopener">{{ project.name }}</a></h3>
-        <p class="card__body">{{ project.description }}</p>
-        <p class="card__meta">
-            {{ project.language }}{% if project.license %} · {{ project.license }}{% endif %}{% if project.metric %} · {% metric project.metric %}{% endif %}
-        </p>
-    </li>
-    {% endfor %}
-</ul>
+{% include "partials/open-source.njk" %}

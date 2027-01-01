@@ -4,7 +4,7 @@ articleType: TechArticle
 ogType: article
 ---
 <article class="case-study">
-    <header class="case-study__header">
+    <header class="case-study__header band-desk">
         <div class="wrap">
             <p class="case-study__eyebrow">
                 <span class="case-study__number">Case study {{ number }}</span>
@@ -91,23 +91,10 @@ ogType: article
             where a figure is approximate or projected, it says so.
         </p>
 
-        {% set relatedPages = related | resolveRelated(collections.all) %}
-        {% if relatedPages.length %}
-        <nav class="related" aria-label="Related reading">
-            <h2 class="related__title">Related</h2>
-            <ul class="related__list">
-                {% for item in relatedPages %}
-                <li>
-                    <a href="{{ item.url | url }}">{{ item.title }}</a>
-                    <span class="related__why">{{ item.why }}</span>
-                </li>
-                {% endfor %}
-            </ul>
-        </nav>
-        {% endif %}
+        {% include "partials/related.njk" %}
 
-        <div class="case-study__cta">
-            <p>If this is the kind of problem you need solved, let's talk.</p>
+        <div class="heading-next case-study__cta">
+            <p class="heading-next__title">If this is the kind of problem you need solved, let's talk.</p>
             <p class="button-row">
                 <a class="button button--primary" href="mailto:{{ site.email }}">Email me</a>
                 <a class="button button--ghost" href="{{ '/resume/' | url }}">Résumé</a>

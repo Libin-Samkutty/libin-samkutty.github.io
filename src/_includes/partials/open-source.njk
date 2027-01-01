@@ -1,0 +1,23 @@
+{#
+  The open-source projects as rows, shared by /work/ and /skills/. Set
+  `showCode` to add the repository link where it differs from the project's own.
+#}
+<ul class="rows rows--rich">
+    {% for project in skills.openSource %}
+    <li>
+        <div class="rows__link">
+            <div class="rows__head">
+                <h3 class="rows__title"><a href="{{ project.url }}" rel="noopener">{{ project.name }}</a></h3>
+            </div>
+            <div class="rows__summary">
+                <p>{{ project.description }}</p>
+                <p class="rows__meta">
+                    <span>{{ project.language }}{% if project.license %} · {{ project.license }}{% endif %}{% if project.metric %} · {% metric project.metric %}{% endif %}</span>
+                    {% if showCode and project.repo and project.repo != project.url %}<a href="{{ project.repo }}" rel="noopener">Code</a>{% endif %}
+                </p>
+            </div>
+            {% include "partials/arrow.njk" %}
+        </div>
+    </li>
+    {% endfor %}
+</ul>

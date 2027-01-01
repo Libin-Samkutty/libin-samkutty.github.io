@@ -1,19 +1,12 @@
 /*
-  The homepage.
+  The homepage. The pieces other pages share with it (section headings, rows,
+  the platform grid and panel, the two-column block) are in components.css.
 
   Every resting state here is the finished one: answers shown, bars full, line
   drawn. `is-enhanced` (added by site.js, not the `.js` class in <head>, so a
   script that fails to load hides nothing) is what folds things away, and all
   movement sits behind `prefers-reduced-motion: no-preference`.
 */
-
-.home-block {
-    padding-block-start: var(--space-3xl);
-}
-
-.home-title {
-    font-size: var(--step-4);
-}
 
 /* ================================================================ intro */
 
@@ -92,12 +85,6 @@
 
 .desk {
     padding-block: var(--space-2xl);
-    background-color: var(--color-desk);
-    color: var(--color-on-desk);
-}
-
-.desk :focus-visible {
-    outline-color: var(--color-signal);
 }
 
 .desk__head {
@@ -603,46 +590,6 @@
 
 /* ================================================================ platform */
 
-.brings {
-    display: grid;
-    gap: var(--space-l) var(--space-xl);
-    margin-block-start: var(--space-l);
-}
-
-.brings__title {
-    font-size: var(--step-2);
-}
-
-.brings p {
-    margin-block-start: var(--space-2xs);
-    max-inline-size: var(--measure);
-}
-
-.heading-next {
-    display: grid;
-    gap: var(--space-xs) var(--space-xl);
-    align-items: center;
-    margin-block-start: var(--space-xl);
-    padding: var(--space-m);
-    border-radius: var(--radius-l);
-    background-color: var(--color-surface);
-}
-
-.heading-next__title {
-    font-size: var(--step-3);
-}
-
-@media (min-width: 60em) {
-    .brings {
-        grid-template-columns: repeat(2, minmax(0, 1fr));
-    }
-
-    .heading-next {
-        grid-template-columns: minmax(0, 1fr) minmax(0, 1.5fr);
-        padding: var(--space-l);
-    }
-}
-
 /* ================================================================ race */
 
 .race {
@@ -738,12 +685,6 @@
 
 /* ================================================================ work with */
 
-.with {
-    display: grid;
-    gap: var(--space-l) var(--space-xl);
-    align-items: start;
-}
-
 .with__list {
     display: grid;
     gap: var(--space-m);
@@ -759,116 +700,6 @@
 .with__list dd {
     max-inline-size: var(--measure);
     margin-block-start: var(--space-3xs);
-}
-
-@media (min-width: 60em) {
-    .with {
-        grid-template-columns: minmax(0, 1fr) minmax(0, 1.5fr);
-    }
-}
-
-/* ================================================================ rows */
-
-.rows {
-    margin-block-start: var(--space-m);
-    padding: 0;
-    border-block-end: var(--rule);
-    list-style: none;
-}
-
-.rows li {
-    border-block-start: var(--rule);
-}
-
-.rows__link {
-    position: relative;
-    isolation: isolate;
-    display: grid;
-    grid-template-columns: minmax(0, 1fr) 1.75rem;
-    align-items: center;
-    gap: var(--space-3xs) var(--space-l);
-    padding-block: var(--space-m);
-    color: var(--color-text);
-    text-decoration: none;
-}
-
-.rows__link::before {
-    content: "";
-    position: absolute;
-    z-index: -1;
-    inset: 0;
-    border-radius: var(--radius-m);
-    background-color: var(--color-surface-inverse);
-    transform: scaleY(0);
-}
-
-.rows__title {
-    grid-column: 1;
-    font-family: var(--font-display);
-    font-size: var(--step-2);
-    font-weight: var(--weight-bold);
-    line-height: var(--leading-tight);
-}
-
-.rows__summary {
-    grid-column: 1;
-}
-
-.rows svg {
-    grid-column: 2;
-    grid-row: 1 / span 2;
-    inline-size: 1.75rem;
-    block-size: 1.75rem;
-    fill: none;
-    stroke: currentcolor;
-    stroke-width: 2.5;
-    stroke-linecap: round;
-    stroke-linejoin: round;
-}
-
-.rows--writing .rows__link {
-    padding-block: var(--space-s);
-}
-
-.rows--writing .rows__title {
-    font-family: var(--font-body);
-    font-size: var(--step-1);
-    font-weight: var(--weight-medium);
-}
-
-.rows--writing svg {
-    grid-row: 1;
-}
-
-@media (hover: hover) {
-    .rows__link:hover {
-        padding-inline: var(--space-m);
-        color: var(--color-text-inverse);
-    }
-
-    .rows__link:hover::before {
-        transform: none;
-    }
-
-    .rows__link:hover svg {
-        translate: 6px 0;
-    }
-}
-
-@media (min-width: 60em) {
-    .rows:not(.rows--writing) .rows__link {
-        grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr) 1.75rem;
-    }
-
-    .rows:not(.rows--writing) .rows__summary {
-        grid-column: 2;
-        grid-row: 1;
-    }
-
-    .rows:not(.rows--writing) svg {
-        grid-column: 3;
-        grid-row: 1;
-    }
 }
 
 /* ================================================================ motion */
@@ -974,20 +805,6 @@
 
     .case__choice:hover {
         translate: 0 calc(-1 * var(--lift-shift));
-    }
-
-    .rows__link {
-        transition:
-            padding 400ms var(--ease-out),
-            color 250ms;
-    }
-
-    .rows__link::before {
-        transition: transform 350ms var(--ease-out);
-    }
-
-    .rows svg {
-        transition: translate 400ms var(--ease-spring);
     }
 
     /* The short bar takes its share of the long one's time: same speed. */

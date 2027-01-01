@@ -1,6 +1,6 @@
-<section class="home-block" aria-labelledby="path-title">
+<section class="block" aria-labelledby="path-title">
     <div class="wrap">
-        <h2 class="home-title" id="path-title">{{ home.path.title }}</h2>
+        <h2 class="block-title" id="path-title">{{ home.path.title }}</h2>
         <ol class="path">
             {% for marker in timeline.markers %}
             <li class="path__step{% if loop.last %} path__step--current{% endif %}">

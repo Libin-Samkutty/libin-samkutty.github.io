@@ -46,19 +46,6 @@ eleventyComputed:
         </ul>
         {% endif %}
 
-        {% set relatedPages = related | resolveRelated(collections.all) %}
-        {% if relatedPages.length %}
-        <nav class="related" aria-label="Related reading">
-            <h2 class="related__title">Related</h2>
-            <ul class="related__list">
-                {% for item in relatedPages %}
-                <li>
-                    <a href="{{ item.url | url }}">{{ item.title }}</a>
-                    <span class="related__why">{{ item.why }}</span>
-                </li>
-                {% endfor %}
-            </ul>
-        </nav>
-        {% endif %}
+        {% include "partials/related.njk" %}
     </footer>
 </article>

@@ -12,9 +12,9 @@ bodyClass: home
 {% include "partials/home/platform.njk" %}
 {% include "partials/home/race.njk" %}
 
-<section class="home-block" aria-labelledby="with-title">
+<section class="block" aria-labelledby="with-title">
     <div class="wrap with">
-        <h2 class="home-title" id="with-title">{{ home.workWith.title }}</h2>
+        <h2 class="block-title" id="with-title">{{ home.workWith.title }}</h2>
         <dl class="with__list">
             {% for item in home.workWith.items %}
             <div>
@@ -26,16 +26,16 @@ bodyClass: home
     </div>
 </section>
 
-<section class="home-block" aria-labelledby="work-title">
+<section class="block" aria-labelledby="work-title">
     <div class="wrap">
-        <h2 class="home-title" id="work-title">{{ home.work.title }}</h2>
-        <ul class="rows">
+        <h2 class="block-title" id="work-title">{{ home.work.title }}</h2>
+        <ul class="rows rows--split">
             {% for item in home.work.items %}
             <li>
                 <a class="rows__link" href="{{ item.url | url }}">
                     <span class="rows__title">{{ item.title }}</span>
                     <span class="rows__summary">{{ item.summary }}</span>
-                    <svg viewBox="0 0 28 28" aria-hidden="true" focusable="false"><path d="M4 14h19M15 6l8 8-8 8"/></svg>
+                    {% include "partials/arrow.njk" %}
                 </a>
             </li>
             {% endfor %}
@@ -43,9 +43,9 @@ bodyClass: home
     </div>
 </section>
 
-<section class="home-block" aria-labelledby="writing-title">
+<section class="block" aria-labelledby="writing-title">
     <div class="wrap">
-        <h2 class="home-title" id="writing-title">{{ home.writing.title }}</h2>
+        <h2 class="block-title" id="writing-title">{{ home.writing.title }}</h2>
         <ul class="rows rows--writing">
             {% for url in home.writing.posts %}
                 {% for post in collections.posts %}
@@ -53,7 +53,7 @@ bodyClass: home
             <li>
                 <a class="rows__link" href="{{ post.url | url }}">
                     <span class="rows__title">{{ post.data.title }}</span>
-                    <svg viewBox="0 0 28 28" aria-hidden="true" focusable="false"><path d="M4 14h19M15 6l8 8-8 8"/></svg>
+                    {% include "partials/arrow.njk" %}
                 </a>
             </li>
                     {% endif %}

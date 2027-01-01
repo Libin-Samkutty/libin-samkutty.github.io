@@ -23,7 +23,7 @@ asidePartial: about-aside.njk
     and the CI they ran in.
 </p>
 
-<p>
+<p class="panel">
     Where I'm heading: the Ginkgo and Pytest suites that large AI and distributed systems depend
     on. Pytest I know well. Go, Ginkgo and Kubernetes in depth are what I'm adding next.
 </p>
@@ -135,10 +135,10 @@ asidePartial: about-aside.njk
 
 <p>Where I land on the arguments still open.</p>
 
-<div class="definition-list">
-    <div class="definition-list__item">
-        <h4 class="definition-list__term">A model cannot be the only judge of a model in its own family</h4>
-        <p class="definition-list__description">
+<div class="brings">
+    <div class="brings__item">
+        <h4 class="brings__title">A model cannot be the only judge of a model in its own family</h4>
+        <p>
             The judge inherits the generator's own preferences and its blind spots, so it
             reliably finds the generator's output reasonable. Obvious failures still surface;
             the subtle ones, which are the ones worth catching, do not. I built one of these
@@ -148,9 +148,9 @@ asidePartial: about-aside.njk
         </p>
     </div>
 
-    <div class="definition-list__item">
-        <h4 class="definition-list__term">Do not mistake a green golden-dataset run for working in production</h4>
-        <p class="definition-list__description">
+    <div class="brings__item">
+        <h4 class="brings__title">Do not mistake a green golden-dataset run for working in production</h4>
+        <p>
             A curated dataset can only test the phrasings someone thought to write, and real
             users are broader than any curator anticipates. A danger-sign gap sat invisible
             through four independent layers of testing, mine included, for exactly this reason.
@@ -164,10 +164,10 @@ asidePartial: about-aside.njk
 
 <p>What I think holds regardless of which model generated the answer.</p>
 
-<div class="definition-list">
-    <div class="definition-list__item">
-        <h4 class="definition-list__term">Precision and recall are not worth the same</h4>
-        <p class="definition-list__description">
+<div class="brings">
+    <div class="brings__item">
+        <h4 class="brings__title">Precision and recall are not worth the same</h4>
+        <p>
             A cache miss falls through safely to live generation. A false hit gets served to
             someone as an answer. I set the two failure modes to different bars, precision high
             and recall loose, because folding them into one accuracy number pretends they cost
@@ -176,9 +176,9 @@ asidePartial: about-aside.njk
         </p>
     </div>
 
-    <div class="definition-list__item">
-        <h4 class="definition-list__term">Exhaust the tuning before you call a limit structural</h4>
-        <p class="definition-list__description">
+    <div class="brings__item">
+        <h4 class="brings__title">Exhaust the tuning before you call a limit structural</h4>
+        <p>
             I used to treat a framework's limits as a design flaw to work around. Then I hit a
             parallelisation ceiling a fifth worker couldn't move, alongside three other walls
             that had nothing to do with tuning, and only then did retiring the suite I had built

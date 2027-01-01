@@ -114,6 +114,10 @@
   the article. Reading linearly you get "where this goes", "whose work this
   was", then the work.
 */
+.doc__main > :first-child {
+    margin-block-start: 0;
+}
+
 @media (min-width: 64em) {
     .doc__rail {
         grid-column: 1;
@@ -169,74 +173,6 @@
     .doc__rail li {
         flex: none;
     }
-}
-
-/* ---------------------------------------------------------------- sections */
-
-/*
-  --space-xl, not --space-2xl: 64px between sections instead of 96.
-
-  96px is right for a band that changes colour, where the padding is doing the
-  separating on its own. Between two plain sections that already have a heading
-  to mark the boundary it was doing the job twice, and the homepage stacks eight
-  of them — around 220px of the page spent restating a break the h2 had already
-  made. The tinted and ruled bands below keep the larger value.
-*/
-.section {
-    padding-block: var(--space-xl);
-}
-
-.section + .section {
-    padding-block-start: 0;
-}
-
-.section__title {
-    margin-block-end: var(--space-l);
-    font-size: var(--step-4);
-    max-inline-size: var(--measure-title);
-}
-
-/*
-  For a prose intro paragraph sitting directly in a plain `.wrap` (a grid
-  section, not one of the `*__body` wrappers that self-cap their own prose).
-*/
-.section__intro {
-    max-inline-size: var(--measure);
-}
-
-.section__more {
-    margin-block-start: var(--space-l);
-    font-size: var(--step--1);
-}
-
-/*
-  An emphasis band. A tint and two hairlines — no shadow, no card, no gradient.
-  It reads as a different kind of passage rather than a different kind of
-  component.
-*/
-/*
-  No margin. The tint and the hairline already announce the passage, so a
-  margin on top of the band's own padding marks the same break twice. With it,
-  the gap above the band was the previous section's --space-xl padding plus
-  --space-2xl of margin plus --space-2xl of padding, none of which collapse:
-  176-256px of nothing between the last card and the heading below it.
-*/
-.section--emphasis {
-    background-color: var(--color-surface-sunken);
-    padding-block: var(--space-2xl);
-}
-
-/*
-  `.section + .section` (above) zeroes the top padding of any plain section
-  that follows another plain section, so two stacked sections don't double
-  their gap. It also matches these band sections whenever a plain .section
-  precedes them, stripping the top half of their padding and leaving their
-  content pressed against the band's own top edge while the bottom keeps
-  its full padding. A tinted or bordered band is a distinct visual passage
-  and needs its own symmetric padding regardless of what precedes it.
-*/
-.section--emphasis.section {
-    padding-block-start: var(--space-2xl);
 }
 
 /* ---------------------------------------------------------------- grid */

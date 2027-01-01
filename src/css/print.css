@@ -27,6 +27,12 @@
         --space-xl: 12pt;
         --space-2xl: 14pt;
         --space-3xl: 16pt;
+
+        /* Backgrounds do not print, so the dark band has to turn to ink on white. */
+        --color-desk: var(--white);
+        --color-on-desk: var(--navy-700);
+        --color-on-desk-muted: var(--slate-700);
+        --color-on-desk-signal: var(--amber-700);
     }
 
     html,
@@ -92,6 +98,10 @@
 
     .doc__rail {
         display: none;
+    }
+
+    .doc__main {
+        margin-block-start: var(--space-l);
     }
 
     a {
@@ -165,8 +175,8 @@
     .context-strip,
     .architecture-note,
     .level-key,
-    .card--case-study,
-    .card--post {
+    .panel,
+    .heading-next {
         background: none;
         box-shadow: none;
         border: 0;
