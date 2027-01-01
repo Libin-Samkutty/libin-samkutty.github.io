@@ -10,7 +10,7 @@
    the very first frame, not after CSS resolves. #}
 <meta name="color-scheme" content="light dark">
 
-<title>{{ (shortTitle or title) }}{{ site.titleSuffix }}</title>
+<title>{% if page.url == "/" %}{{ site.title }}{{ site.titleSuffix }}{% else %}{{ (shortTitle or title) }}{{ site.titleSuffix }}{% endif %}</title>
 
 {% if description %}
 <meta name="description" content="{{ description }}">

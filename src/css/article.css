@@ -151,7 +151,7 @@
 }
 
 /* In a long read, tables, code and callouts stop at one shared edge. */
-:is(.case-study__body, .post__body) > :is(.table-scroll, pre, .callout, .callout-grid, .gate) {
+:is(.case-study__body, .post__body) > :is(.table-scroll, pre, .callout, .gate) {
     max-inline-size: 52rem;
 }
 
@@ -705,27 +705,6 @@
     color: var(--color-signal-text);
 }
 
-/*
-  Four independent items, not a narrative that reads top to bottom, so a
-  2-column grid at desktop reads fine out of order. `gap` replaces `.callout`'s
-  own `margin-block` here — the two would otherwise stack, since margins don't
-  collapse between grid items the way they do between block siblings.
-*/
-.callout-grid {
-    display: grid;
-    gap: var(--space-l);
-}
-
-.callout-grid .callout {
-    margin-block: 0;
-}
-
-@media (min-width: 60em) {
-    .callout-grid {
-        grid-template-columns: repeat(2, minmax(0, 1fr));
-    }
-}
-
 /* ================================================================ capability matrix */
 
 /*
@@ -925,9 +904,7 @@ html:not(.js) .resume__print {
 
 .resume__role-head {
     display: flex;
-    flex-wrap: wrap;
-    justify-content: space-between;
-    align-items: baseline;
+    flex-direction: column;
     gap: 0 var(--space-s);
 }
 
@@ -961,6 +938,13 @@ html:not(.js) .resume__print {
 
     .resume__section {
         grid-template-columns: 9rem minmax(0, 1fr);
+    }
+
+    .resume__role-head {
+        flex-direction: row;
+        flex-wrap: wrap;
+        justify-content: space-between;
+        align-items: baseline;
     }
 }
 

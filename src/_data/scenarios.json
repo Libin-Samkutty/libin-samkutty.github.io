@@ -32,7 +32,7 @@
       "title": "A service redeploys and connects to its cache.",
       "checks": ["Deploy succeeded", "Cache address resolves", "Cache returns answers"],
       "verdict": "It was another country's cache.",
-      "explanation": "The address was real, just the wrong one, so people got fluent answers in the wrong language. I moved the addresses into config that CI checks before merge.",
+      "explanation": "The address was real, just the wrong one, so messages were matched against another language's cache. A reply from it proved only that something was there. I moved the addresses into config that CI checks before merge.",
       "link": { "url": "/work/#cache-endpoint-config", "label": "Read about the cache" }
     }
   ]

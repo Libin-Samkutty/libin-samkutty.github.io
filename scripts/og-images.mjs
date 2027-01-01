@@ -2,7 +2,7 @@ import { chromium } from "@playwright/test";
 import sharp from "sharp";
 import { mkdirSync, readdirSync, readFileSync, statSync, writeFileSync } from "node:fs";
 import { join, relative, sep } from "node:path";
-import { fileURLToPath, pathToFileURL } from "node:url";
+import { fileURLToPath } from "node:url";
 
 /**
  * Renders one Open Graph card per content page, after the site is built.
@@ -91,7 +91,12 @@ if (pages.length === 0) {
     process.exit(1);
 }
 
-const fontDir = pathToFileURL(join(SITE, "assets", "fonts")).href;
+// Inlined as data URLs: setContent renders at about:blank, which may not read
+// file: URLs, so a linked font silently falls back to a system one.
+const fontData = (name) =>
+    `data:font/woff2;base64,${readFileSync(join(SITE, "assets", "fonts", name)).toString("base64")}`;
+const DISPLAY_FONT = fontData("bricolage-grotesque-var.woff2");
+const TEXT_FONT = fontData("instrument-sans-var.woff2");
 
 /**
  * The eyebrow is the one piece of text on the card that is not taken from the
@@ -104,7 +109,8 @@ const EYEBROWS = {
 };
 
 function card({ title, description, kind }) {
-    const eyebrow = EYEBROWS[kind] ?? "Libin Samkutty";
+    // The footer already carries the name, so other pages get no eyebrow.
+    const eyebrow = EYEBROWS[kind] ?? "";
 
     // Long titles get a step down rather than a clamp. Truncating a headline
     // with an ellipsis in a preview card is worse than setting it smaller.
@@ -112,8 +118,8 @@ function card({ title, description, kind }) {
 
     return `<!doctype html>
 <html lang="en"><head><meta charset="utf-8"><style>
-@font-face { font-family: "Bricolage Grotesque"; src: url("${fontDir}/bricolage-grotesque-var.woff2") format("woff2"); font-weight: 200 800; }
-@font-face { font-family: "Instrument Sans"; src: url("${fontDir}/instrument-sans-var.woff2") format("woff2"); font-weight: 400 700; }
+@font-face { font-family: "Bricolage Grotesque"; src: url("${DISPLAY_FONT}") format("woff2"); font-weight: 200 800; }
+@font-face { font-family: "Instrument Sans"; src: url("${TEXT_FONT}") format("woff2"); font-weight: 400 700; }
 
 * { margin: 0; box-sizing: border-box; }
 
@@ -163,7 +169,7 @@ footer span { color: #7C8CAB; }
         <p>${escapeHtml(description)}</p>
     </div>
     <footer>
-        <strong>Libin Samkutty</strong><span>·</span>Quality Engineer 3<span>·</span>libin-samkutty.github.io
+        ${title === "Libin Samkutty" ? "" : "<strong>Libin Samkutty</strong><span>·</span>"}Quality Engineer 3<span>·</span>libin-samkutty.github.io
     </footer>
 </body></html>`;
 }

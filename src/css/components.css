@@ -428,27 +428,6 @@ html:not(.js) .theme-toggle {
     font-size: var(--step--2);
 }
 
-@media (min-width: 64em) {
-    .site-footer__inner {
-        grid-template-columns: minmax(0, 1fr) auto;
-        align-items: center;
-    }
-
-    .site-footer__profiles {
-        grid-column: 2;
-        grid-row: 1;
-    }
-
-    .site-footer__nav {
-        grid-column: 1;
-        grid-row: 1;
-    }
-
-    .site-footer__meta {
-        grid-column: 1 / -1;
-    }
-}
-
 /* ================================================================ buttons */
 
 /* Shared by every high-intent moment that pairs a primary and a ghost

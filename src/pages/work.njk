@@ -3,7 +3,7 @@ layout: layouts/base.njk
 permalink: /work/
 title: Work
 shortTitle: Work
-description: Six case studies on AI evaluation systems, production monitoring and test infrastructure, each with an explicit section on what I would do differently.
+description: "Platform testing case studies: contract tests, a move from Robot Framework to Playwright, and a production pipeline, then AI evaluation work."
 ---
 <article class="page">
     <header class="page__header">
@@ -27,20 +27,18 @@ description: Six case studies on AI evaluation systems, production monitoring an
             <h2 class="block-title" id="case-studies-title">Case studies</h2>
 
             <ul class="rows rows--rich rows--split">
-                {% for item in collections.caseStudies %}
+                {# Platform work leads on this page.  #}
+                {% for item in collections.caseStudies | sort(false, false, "data.workOrder") %}
                 <li data-reveal>
                     <div class="rows__link">
                         <div class="rows__head">
                             <p class="rows__meta">
-                                <span>Case study {{ item.data.number }}</span>
                                 <span>{{ item.data.period }}</span>
-                                {% if item.data.flagship %}<span class="rows__flag">Start here</span>{% endif %}
                             </p>
-                            <h3 class="rows__title"><a href="{{ item.url }}">{{ item.data.title }}</a></h3>
+                            <h3 class="rows__title"><a href="{{ item.url | url }}">{{ item.data.title }}</a></h3>
                         </div>
                         <div class="rows__summary">
-                            {% if item.data.outcome %}<p class="rows__lead">{{ item.data.outcome }}</p>{% endif %}
-                            <p>{{ item.data.description }}</p>
+                            {% if item.data.outcome %}<p class="rows__lead">{{ item.data.outcome }}</p>{% else %}<p>{{ item.data.description }}</p>{% endif %}
                             <ul class="chips">
                                 {% for tech in item.data.stack | limit(4) %}<li class="chip">{{ tech }}</li>{% endfor %}
                             </ul>

@@ -8,7 +8,7 @@
     { "label": "Contact", "url": "/contact/" }
   ],
   "secondary": [
-    { "label": "Stack", "url": "/skills/" },
+    { "label": "Capabilities", "url": "/skills/" },
     { "label": "Tests", "url": "/tests/" },
     { "label": "Archive", "url": "/archive/" }
   ]

@@ -377,13 +377,11 @@ th {
 }
 
 /*
-  The portrait is the one element worth naming individually: it appears on both
-  the homepage and the About page, and `object-fit: cover` on the captured
+  The portrait is the one element worth naming individually, and `object-fit: cover` on the captured
   frames stops the browser's default `fill` behaviour from stretching it during
   the cross-fade.
 */
-.hero__portrait img,
-.about__portrait img {
+.hero__portrait img {
     view-transition-name: portrait;
 }
 

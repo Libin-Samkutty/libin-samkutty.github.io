@@ -230,6 +230,14 @@
         font-size: 11pt;
     }
 
+    /* A sheet is narrower than the screen breakpoint, but has room for one line. */
+    .resume__role-head {
+        flex-direction: row;
+        flex-wrap: wrap;
+        justify-content: space-between;
+        align-items: baseline;
+    }
+
     .resume__section h3 {
         font-size: 10pt;
     }

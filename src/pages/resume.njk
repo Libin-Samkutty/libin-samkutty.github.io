@@ -3,7 +3,7 @@ layout: layouts/base.njk
 permalink: /resume/
 title: Résumé
 shortTitle: Résumé
-description: Résumé for Libin Samkutty, Quality Engineer 3 at Arctic Wolf, testing platform services, distributed systems and the AI that runs on them.
+description: Résumé of Libin Samkutty, Quality Engineer 3 at Arctic Wolf. I work on the quality of platform services and developer products.
 bodyClass: resume
 ---
 <div class="wrap resume">
@@ -90,7 +90,7 @@ bodyClass: resume
         <h2 id="selected-title">Selected work</h2>
         <ul>
             {% for item in collections.caseStudies %}
-            <li><a href="{{ item.url }}">{{ item.data.title }}</a> · {{ item.data.scope }}</li>
+            <li><a href="{{ item.url | url }}">{{ item.data.title }}</a> · {{ item.data.scope }}</li>
             {% endfor %}
         </ul>
     </section>

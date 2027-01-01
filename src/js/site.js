@@ -245,7 +245,8 @@ const root = document.documentElement;
 
     links.forEach((link) => {
         const address = link.getAttribute("href").replace(/^mailto:/, "").split("?")[0];
-        if (!address) return;
+        // A link worded as an action, like the 404 report, is not an address to copy.
+        if (!address || link.textContent.trim() !== address) return;
 
         const button = document.createElement("button");
         button.type = "button";

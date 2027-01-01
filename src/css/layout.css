@@ -182,18 +182,6 @@
     gap: var(--space-m);
 }
 
-/*
-  Exactly 3 items, always. A 2-column intermediate step before this can never
-  balance an odd count — it orphans the third card in a half-empty row — so
-  this goes straight from 1 column to 3 at a single breakpoint instead.
-*/
-@media (min-width: 60em) {
-    .grid--three {
-        grid-template-columns: repeat(3, minmax(0, 1fr));
-        gap: var(--space-l);
-    }
-}
-
 /* ---------------------------------------------------------------- record */
 
 /*
