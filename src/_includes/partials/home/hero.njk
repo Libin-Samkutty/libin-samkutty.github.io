@@ -1,0 +1,15 @@
+<section class="intro">
+    <div class="wrap intro__inner">
+        <div class="intro__text">
+            <h1 class="intro__title">{{ site.plainClaim }}</h1>
+            <p>{{ home.hero.intro }}</p>
+            <p>{{ home.hero.story | figures | safe }}</p>
+        </div>
+
+        <div class="intro__photo hero__portrait">
+            {# Alt is the person's name. Eager and high priority because this is
+               the LCP element. #}
+            {% image "headshot.png", site.name, "(min-width: 60em) 470px, 330px", { eager: true, class: "intro__image" } %}
+        </div>
+    </div>
+</section>

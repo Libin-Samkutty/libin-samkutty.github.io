@@ -226,20 +226,6 @@
     padding-block: var(--space-2xl);
 }
 
-.section--cta + .section {
-    padding-block-start: 0;
-}
-
-/* Same stack as .section--emphasis above, and dropped for the same reason. */
-.section--cta {
-    border-block-start: var(--rule);
-    padding-block: var(--space-2xl);
-}
-
-.section--cta .section__title {
-    max-inline-size: var(--measure-title);
-}
-
 /*
   `.section + .section` (above) zeroes the top padding of any plain section
   that follows another plain section, so two stacked sections don't double
@@ -249,15 +235,8 @@
   its full padding. A tinted or bordered band is a distinct visual passage
   and needs its own symmetric padding regardless of what precedes it.
 */
-.section--emphasis.section,
-.section--cta.section {
+.section--emphasis.section {
     padding-block-start: var(--space-2xl);
-}
-
-/* Two plain paragraphs with nothing between them (the closing line and the
-   button) have no margin of their own after the reset. */
-.section--cta p + p {
-    margin-block-start: var(--space-l);
 }
 
 /* ---------------------------------------------------------------- grid */

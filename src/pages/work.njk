@@ -61,7 +61,7 @@ description: Six case studies on AI evaluation systems, production monitoring an
 
             <ul class="other-systems">
                 {% for project in projects.other %}
-                <li class="other-systems__item" data-reveal>
+                <li class="other-systems__item" id="{{ project.id }}" data-reveal>
                     <h3 class="card__title">
                         {% if project.url %}<a href="{{ project.url }}" rel="noopener">{{ project.title }}</a>{% else %}{{ project.title }}{% endif %}
                     </h3>

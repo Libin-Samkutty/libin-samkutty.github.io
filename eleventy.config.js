@@ -156,6 +156,13 @@ export default function (eleventyConfig) {
 
     eleventyConfig.addShortcode("metric", (id, options) => renderMetric(id, options ?? {}));
 
+    // For copy held in _data, which cannot call a shortcode. `{metric_id}` in a
+    // string renders exactly as {% metric "metric_id" %} would, with the same
+    // build-time failures.
+    eleventyConfig.addFilter("figures", (text) =>
+        escapeHtml(text).replace(/\{([a-z0-9_]+)\}/g, (_, id) => renderMetric(id))
+    );
+
     // The value alone, no wrapper and no hedge. For attributes, JSON-LD and titles.
     eleventyConfig.addShortcode("metricValue", (id) => {
         const metric = metrics.items[id];

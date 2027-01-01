@@ -1,6 +1,6 @@
 {
   "_meta": {
-    "purpose": "The single source for employment history. The résumé, the About page and the homepage timeline strip all render from here, so a promotion is recorded once.",
+    "purpose": "The single source for employment history. The résumé, the About page and the homepage path all render from here, so a promotion is recorded once.",
     "source": "vault://career.md",
     "rule": "`title` is the title actually held during the period. Never a target title, never an aspirational one."
   },
@@ -95,32 +95,33 @@
     }
   ],
 
-  "_markersRule": "The homepage strip. It shows the progression, so the labels are the titles actually held plus the one scope change that happened without one. The sole-QA change is folded into the senior marker. Five is the hard cap: at 64em the strip is repeat(auto-fit, minmax(11rem, 1fr)) with a --space-l gap, so six tracks need about 1256px against a 1200px band and the sixth wraps to a second row, where there is no spine to sit on. Scrum Master is deliberately not here; leadership is covered on /about/ and /resume/.",
+  "_markersRule": "The homepage path. It shows the progression, so the labels are the titles actually held plus the one scope change that happened without one. Five is the hard cap: .path is a five-column grid from 60em. Scrum Master is deliberately not here; leadership is covered on /about/ and /resume/.",
 
   "markers": [
     {
       "date": "2022-01-01",
       "label": "Project Intern",
-      "detail": "Manual functional and API testing on the early NLP chatbot."
+      "detail": "I tested a health chatbot by hand."
     },
     {
       "date": "2022-05-02",
       "label": "Associate QA Engineer",
-      "detail": "Built the QA function from zero: process, UI automation, API suite, CI."
+      "detail": "There was no QA process yet, so I helped build one, then wrote the first automation."
     },
     {
       "date": "2023-06-01",
       "label": "QA Engineer",
-      "detail": "Led quality strategy and test automation for the platform."
+      "detail": "I put contract checks between services, moved the suites to Playwright, and built the first AI evaluation."
     },
     {
       "date": "2026-06-01",
       "label": "Senior QA Automation Engineer",
-      "detail": "Sole QA on the platform from October 2025. The title caught up with the scope."
+      "detail": "The work stayed the same. The title caught up."
     },
     {
       "date": "2026-11-02",
-      "label": "Quality Engineer 3"
+      "label": "Quality Engineer 3",
+      "detail": "I work on the quality of platform services and developer products at Arctic Wolf."
     }
   ]
 }

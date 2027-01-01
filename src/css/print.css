@@ -51,8 +51,6 @@
     .theme-toggle,
     .site-nav,
     .related,
-    .section--cta,
-    .hero__actions,
     [data-nav] {
         display: none !important;
     }

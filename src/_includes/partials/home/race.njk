@@ -1,0 +1,23 @@
+{# The short bar's length is the ratio of the two metrics, so the picture cannot
+   disagree with the figures beside it. SVG because an inline style would be
+   needed to size an HTML bar. #}
+{% set longest = metrics.items[home.race.before.metric].value %}
+<section class="home-block" aria-labelledby="race-title">
+    <div class="wrap">
+        <div class="race" data-race>
+            <div class="race__head">
+                <h2 class="race__title" id="race-title">{{ home.race.title }}</h2>
+                <button class="race__replay" type="button" data-race-replay>{{ home.race.replay }}</button>
+            </div>
+
+            {% for lane in [home.race.before, home.race.after] %}
+            <div class="lane{% if loop.last %} lane--after{% endif %}">
+                <p class="lane__label"><span>{{ lane.label }}</span> <strong>{% metric lane.metric %}</strong></p>
+                <svg class="lane__bar" aria-hidden="true" focusable="false"><rect class="lane__fill" height="100%" rx="8" width="{{ (metrics.items[lane.metric].value / longest * 100) | round(1) }}%"/></svg>
+            </div>
+            {% endfor %}
+
+            <p class="race__note">{{ home.race.note }} <a href="{{ home.race.link.url | url }}">{{ home.race.link.label }}</a></p>
+        </div>
+    </div>
+</section>

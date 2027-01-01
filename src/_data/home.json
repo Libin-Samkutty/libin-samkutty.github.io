@@ -1,0 +1,106 @@
+{
+  "_meta": {
+    "purpose": "Homepage copy. Figures are written as {metric_id} and rendered by the `figures` filter."
+  },
+
+  "hero": {
+    "intro": "I'm Libin, a Quality Engineer 3 at Arctic Wolf in Bengaluru.",
+    "story": "I started in 2022 as an intern writing test cases. Until late 2026 I built the contract checks, test infrastructure and performance trends behind a health platform used in {countries} countries."
+  },
+
+  "path": { "title": "How I got here" },
+
+  "platform": {
+    "title": "What I bring to platform work",
+    "items": [
+      {
+        "title": "Contracts between services",
+        "body": "When a service breaks what another one reads, its own build fails.",
+        "link": { "url": "/work/contract-testing-pact/", "label": "How the contract works" }
+      },
+      {
+        "title": "Suites that run in parallel",
+        "body": "Pytest and Playwright suites that leave shared state exactly as they found it.",
+        "link": { "url": "/writing/zero-net-writes/", "label": "Zero net writes" }
+      },
+      {
+        "title": "Failures on demand",
+        "body": "Mock services that time out and reject like the real ones, and a clock the tests control.",
+        "link": { "url": "/writing/zero-net-writes/", "label": "How the mocks fail" }
+      },
+      {
+        "title": "Signals from production",
+        "body": "Trend charts beside limits, and a Kafka and Lambda pipeline I co-designed to check live traffic.",
+        "link": { "url": "/work/production-evaluation-pipeline/", "label": "What it found" }
+      }
+    ],
+    "next": {
+      "title": "Where I'm heading: Kubernetes, at scale",
+      "body": "I want to build the Ginkgo and Pytest suites that large AI and distributed systems depend on. Pytest I know well. Go, Ginkgo and Kubernetes in depth are what I'm adding next."
+    }
+  },
+
+  "race": {
+    "title": "The same regression suite, before and after",
+    "replay": "Run it again",
+    "before": { "label": "Where it started", "metric": "regression_runtime_before" },
+    "after": { "label": "Where I left it", "metric": "regression_runtime_after" },
+    "note": "Both bars run at the same speed and stop when the suite finishes. It took parallel runs, a move to Playwright, and shifting UI tests down to the API.",
+    "link": { "url": "/work/from-robot-to-playwright/", "label": "How that happened" }
+  },
+
+  "workWith": {
+    "title": "What I'm like to work with",
+    "items": [
+      {
+        "term": "I write down what went wrong.",
+        "detail": "Every case study here has a section on what I'd do differently."
+      },
+      {
+        "term": "I say who did the work.",
+        "detail": "When an improvement was someone else's, their credit sits on the same line as the number."
+      },
+      {
+        "term": "I teach to the gap.",
+        "detail": "I've brought {engineers_upskilled} into test automation, one of them senior to me. Each got a plan built around what they were missing."
+      }
+    ]
+  },
+
+  "work": {
+    "title": "Work",
+    "items": [
+      {
+        "url": "/work/contract-testing-pact/",
+        "title": "The refactor that broke every journey with valid JSON",
+        "summary": "Contracts written by the service that reads the data."
+      },
+      {
+        "url": "/work/from-robot-to-playwright/",
+        "title": "Two years optimising a framework, then retiring it",
+        "summary": "Telling limits you can tune from limits you can't."
+      },
+      {
+        "url": "/work/production-evaluation-pipeline/",
+        "title": "Judging live traffic",
+        "summary": "A streaming check on what users really send."
+      },
+      {
+        "url": "/work/llm-judge-independence/",
+        "title": "Rebuilding an AI judge that graded its own homework",
+        "summary": "What makes an evaluation independent enough to trust."
+      }
+    ]
+  },
+
+  "writing": {
+    "title": "Writing",
+    "posts": [
+      "/writing/zero-net-writes/",
+      "/writing/threshold-gates-vs-trend-views/",
+      "/writing/your-validation-script-shares-the-bug/"
+    ]
+  },
+
+  "footer": { "statement": "Got a release you can't call? I'd like to hear about it." }
+}

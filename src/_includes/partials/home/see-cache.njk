@@ -1,0 +1,18 @@
+<svg class="net" viewBox="0 0 480 300" role="img" aria-label="Country A's service is connected to country B's cache, while country A's own cache sits unused">
+    <path class="net__wire" d="M170 150 C230 150 230 222 290 222"/>
+    <rect class="net__box" x="20" y="112" width="150" height="76" rx="12"/>
+    <text x="95" y="156" text-anchor="middle" class="early">Service</text>
+    <g class="late">
+        <text x="95" y="143" text-anchor="middle">Service</text>
+        <text x="95" y="171" text-anchor="middle">Country A</text>
+    </g>
+    <rect class="net__cache" x="290" y="184" width="170" height="76" rx="12"/>
+    <text x="375" y="228" text-anchor="middle" class="early net__on-cache">Cache</text>
+    <g class="late">
+        <text x="375" y="215" text-anchor="middle" class="net__on-cache">Cache</text>
+        <text x="375" y="243" text-anchor="middle" class="net__on-cache">Country B</text>
+        <rect class="net__unused" x="290" y="64" width="170" height="76" rx="12"/>
+        <text x="375" y="95" text-anchor="middle">Cache</text>
+        <text x="375" y="123" text-anchor="middle">A, unused</text>
+    </g>
+</svg>

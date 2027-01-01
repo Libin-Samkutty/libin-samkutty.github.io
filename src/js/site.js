@@ -127,6 +127,113 @@ const root = document.documentElement;
     });
 })();
 
+/* -------------------------------------------------------------- homepage cases */
+
+(function cases() {
+    const desk = document.querySelector("[data-cases]");
+    if (!desk) return;
+
+    const panels = [...desk.querySelectorAll("[data-case]")];
+    const tabs = [...desk.querySelectorAll("[data-case-tab]")];
+    const tally = desk.querySelector("[data-tally]");
+    const calls = [];
+
+    // `swap` is a reader's click. Scrolling into view only plays the ticks,
+    // because text is never animated in on its own.
+    const show = (index, swap) => {
+        panels.forEach((panel, i) => {
+            panel.hidden = i !== index;
+            panel.classList.toggle("is-swapping", swap && i === index);
+            panel.classList.toggle("is-ticking", swap && i === index);
+        });
+        tabs.forEach((tab, i) => tab.setAttribute("aria-pressed", String(i === index)));
+    };
+
+    const reset = () => {
+        calls.length = 0;
+        tally.textContent = "";
+        panels.forEach((panel) => panel.classList.remove("is-told"));
+        tabs.forEach((tab) => (tab.querySelector("[data-case-called]").textContent = ""));
+    };
+
+    tabs.forEach((tab, i) => tab.addEventListener("click", () => show(i, true)));
+
+    panels.forEach((panel, i) => {
+        panel.querySelectorAll("[data-call]").forEach((button) =>
+            button.addEventListener("click", () => {
+                calls[i] = button.dataset.call;
+                panel.classList.add("is-told");
+                tabs[i].querySelector("[data-case-called]").textContent =
+                    calls[i] === "hold" ? "held" : "shipped";
+                panel.querySelector("[data-case-answer]").focus({ preventScroll: true });
+
+                const made = calls.filter(Boolean);
+                if (made.length !== panels.length) return;
+                const held = made.filter((call) => call === "hold").length;
+                tally.textContent =
+                    held === panels.length
+                        ? "You held all three. We'd get on."
+                        : `You held ${held} of ${panels.length}. The checks held none of them.`;
+            })
+        );
+
+        panel.querySelector("[data-case-next]").addEventListener("click", () => {
+            if (i === panels.length - 1) reset();
+            const next = (i + 1) % panels.length;
+            show(next, true);
+
+            const target = panels[next];
+            target
+                .querySelector(target.classList.contains("is-told") ? "[data-case-next]" : "[data-call]")
+                .focus({ preventScroll: true });
+            // On a phone the button just pressed sits below the top of the next case.
+            const clearance = parseFloat(getComputedStyle(target).scrollMarginTop) || 0;
+            if (target.getBoundingClientRect().top < clearance) target.scrollIntoView({ block: "start" });
+        });
+    });
+
+    desk.classList.add("is-enhanced");
+    show(0, false);
+
+    const observer = new IntersectionObserver(
+        ([entry]) => {
+            if (!entry.isIntersecting) return;
+            panels[0].classList.add("is-ticking");
+            observer.disconnect();
+        },
+        { threshold: 0.35 }
+    );
+    observer.observe(panels[0]);
+})();
+
+/* -------------------------------------------------------------- homepage race */
+
+(function race() {
+    const track = document.querySelector("[data-race]");
+    if (!track) return;
+
+    const run = () => track.classList.add("is-running");
+
+    const observer = new IntersectionObserver(
+        ([entry]) => {
+            if (!entry.isIntersecting) return;
+            run();
+            observer.disconnect();
+        },
+        { threshold: 0.5 }
+    );
+
+    track.classList.add("is-enhanced");
+    observer.observe(track);
+
+    track.querySelector("[data-race-replay]")?.addEventListener("click", () => {
+        track.classList.remove("is-running");
+        // Forces a reflow, so re-adding the class restarts the animation.
+        void track.offsetWidth;
+        run();
+    });
+})();
+
 /* -------------------------------------------------------------- copy email */
 
 (function copyEmail() {

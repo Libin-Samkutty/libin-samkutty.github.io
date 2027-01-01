@@ -47,9 +47,11 @@
     --white: #FFFFFF;
 
     --blue-900: #1A2A52;
+    --blue-800: #0F3A9C;
     --blue-700: #1B4FC4;
     --blue-500: #3E6FE0;
     --blue-300: #8FB0FF;
+    --blue-200: #A9C1F7;
     --blue-100: #DCE6FB;
 
     --amber-900: #33270F;
@@ -90,6 +92,30 @@
     --color-signal-text: light-dark(var(--amber-700), var(--amber-300));
 
     --color-pass: light-dark(var(--green-700), var(--green-300));
+
+    /* ---------------------------------------------------------------- panels */
+    /*
+      The homepage's two dark bands. They stay dark in both themes, so they
+      cannot use the inverse pair, which flips to light in the dark theme.
+    */
+
+    --color-desk: light-dark(var(--navy-700), var(--navy-950));
+    --color-desk-control: light-dark(var(--navy-600), var(--navy-800));
+    --color-desk-control-hover: var(--navy-500);
+    --color-desk-selected: light-dark(var(--white), var(--slate-025));
+    /* The picture half of a case: in dark it has to lift off the desk, which the
+       sunken surface does not. */
+    --color-evidence: light-dark(var(--slate-050), var(--navy-900));
+    --color-on-desk: light-dark(var(--white), var(--slate-025));
+    --color-on-desk-muted: light-dark(var(--slate-100), var(--slate-200));
+    --color-on-desk-signal: var(--amber-300);
+    --color-on-selected-signal: var(--amber-700);
+    --color-on-signal: var(--navy-700);
+
+    --color-race: light-dark(var(--blue-700), var(--blue-900));
+    --color-race-track: light-dark(var(--blue-800), var(--navy-950));
+    --color-race-fill: light-dark(var(--blue-200), var(--blue-300));
+    --color-on-race: var(--white);
 
     /* ---------------------------------------------------------------- lines */
 
