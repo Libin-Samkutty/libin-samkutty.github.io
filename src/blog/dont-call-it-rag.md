@@ -4,7 +4,7 @@ title: Don't call it RAG until you know what it retrieves
 shortTitle: Don't call it RAG
 description: An AI chatbot names an interface, not an architecture, and the evaluation a system owes you is decided entirely by which architecture is underneath it.
 date: 2026-08-01
-dateModified: 2026-08-12
+dateModified: 2027-01-01
 metrics: [platform_scale, golden_dataset_india_mh, golden_dataset_hpv, ragas_embedding_swap_catch]
 tags: [rag, architecture, evaluation, ai-testing]
 technical: true
@@ -19,13 +19,13 @@ related:
     why: "why the cache is gated at two different thresholds"
 ---
 
-"So you test a RAG chatbot." It is the sentence I heard most often about my work on that platform, and it is wrong about most of the systems I test. The mistake is not pedantry. The evaluation you owe a system is decided by its architecture, and "chatbot" does not name one.
+"So you test a RAG chatbot." It is the sentence I heard most often about my work on that platform, and it was wrong about most of the systems I tested there. The mistake is not pedantry. The evaluation you owe a system is decided by its architecture, and "chatbot" does not name one.
 
 {% architectureNote "long" %}
 
 ## Three architectures behind one interface
 
-Every one of these programs presents identically. A person sends a message on WhatsApp and gets an answer back. Underneath, they are three different machines.
+Every one of these programs presented identically. A person sent a message on WhatsApp and got an answer back. Underneath, they were three different machines.
 
 **Retrieval-augmented generation.** Dense and sparse retrieval run over a corpus, their results are fused, and generation is grounded in the passages that came back. The answer's content originates in a document.
 
@@ -45,7 +45,7 @@ Same interface. Three unrelated sets of things that can go wrong.
 
 Two of those three rows contain no retrieval step whatsoever.
 
-This is where the word does real damage. You cannot measure context precision on a system that never retrieves anything. Point a retrieval-evaluation library at one and it will not error. It will produce numbers, computed over a `contexts` field that is empty, or synthesised to keep the library happy. The numbers look like the numbers everyone else reports. They mean nothing. A team can run that suite nightly for a year and believe it has retrieval quality under control on a system with no retriever in it.
+This is where the word does real damage. You cannot measure context precision on a system that never retrieves anything. Point a retrieval-evaluation library at one and it will not error. Give it an empty `contexts` field and context precision scores zero, which looks like a broken retriever rather than a missing one. Fill the field with something to keep the library happy and you get numbers that look like everyone else's. They mean nothing. A team can run that suite nightly for a year and believe it has retrieval quality under control on a system with no retriever in it.
 
 ## Three ways this costs you
 
@@ -57,17 +57,17 @@ This is where the word does real damage. You cannot measure context precision on
 
 The third is the one I had to design around. The scope was {% metric "platform_scale" %}: the constraint, not the boast. A single engineer could not maintain three evaluation frameworks, and could not afford one framework that gets worse with each program added.
 
-What made it survivable was drawing the line in the right place: share the machinery, never share the definition of correct. One runner, one judge design, one calibration process, one nightly job, one results table: a different metric set per architecture, selected by the program's own configuration. The golden datasets follow the same split. {% metric "golden_dataset_india_mh" %} gate the retrieval program; {% metric "golden_dataset_hpv" %} cover the three snippet programs. They are curated separately because they test different failures, not because nobody got round to merging them.
+What made it survivable was drawing the line in the right place: share the machinery, never share the definition of correct. One runner, one judge design, one calibration process, one nightly job, one results table: a different metric set per architecture, selected by the program's own configuration. The golden datasets follow the same split. {% metric "golden_dataset_india_mh" %} cases gated the retrieval program, and the three snippet programs had their own sets of {% metric "golden_dataset_hpv" %} cases. They were curated separately because they tested different failures, not because nobody got round to merging them.
 
-The same discipline applies one level down. Two of the programs run in the same country, in overlapping languages, on different architectures. They are two programs. Collapsing them into "the India chatbot" is the most common error made about this platform, and it appears in my own earlier writing about it.
+The same discipline applies one level down. Two of the programs ran in the same country, in overlapping languages, on different architectures. They were two programs. Collapsing them into "the India chatbot" was the most common error made about that platform, and it appears in my own earlier writing about it.
 
 ## Where retrieval metrics earn their place
 
-None of this means RAG evaluation is theatre. On the one program that retrieves, it earns its place directly.
+None of this means RAG evaluation is theatre. On the one program that retrieved, it earned its place directly.
 
 An embedding-model swap reached staging having been tested for latency and memory, which is how a dependency change gets tested when nobody has framed it as a behaviour change. The nightly job caught it: {% metric "ragas_embedding_swap_catch" %}. No prompt changed. No generation code changed. The retrieval underneath the generation changed, and the only instrument that could see it was a retrieval metric.
 
-That catch is the argument for architecture-specific evaluation. The metric that saved that release is undefined on five of the six programs. Running it everywhere would not have made anything safer; it would have produced five more numbers nobody could interpret and one that mattered.
+That catch is the argument for architecture-specific evaluation. The metric that saved that release was undefined on five of the six programs. Running it everywhere would not have made anything safer; it would have produced five more numbers nobody could interpret and one that mattered.
 
 ## Better questions than "is it RAG?"
 

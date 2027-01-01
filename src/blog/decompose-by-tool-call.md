@@ -4,7 +4,7 @@ title: Decompose an AI feature by tool call, not by user story
 shortTitle: Decompose by tool call
 description: An AI feature request arrives with no testable units in it. Trace each tool call to the data it reads, and the sequencing plan and test plan fall out.
 date: 2026-05-20
-dateModified: 2026-08-12
+dateModified: 2027-01-01
 metrics: [prd_decomposition, qa_dev_estimate_ratio]
 tags: [requirements, planning, ai-testing, acceptance-criteria]
 technical: true
@@ -54,9 +54,9 @@ The general form: **for any AI-assisted feature, trace every tool call back to t
 
 I write acceptance criteria as "when [trigger], the system [response]" rather than Given/When/Then.
 
-Given/When/Then works well for unit-testable behaviour. On a conversational system the "Given" is the problem: you cannot state a precondition without encoding assumptions about session state, and session state is the thing most likely to change mid-sprint. The precondition then goes stale faster than the behaviour it was written to protect, and stale preconditions are worse than absent ones because people trust them.
+Given/When/Then is fine where a precondition is stable. On a conversational system the "Given" is the problem: you cannot state a precondition without encoding assumptions about session state, and session state is the thing most likely to change mid-sprint. The precondition then goes stale faster than the behaviour it was written to protect, and stale preconditions are worse than absent ones because people trust them.
 
-Condition–behaviour pairs for the journey-resolution call look like this:
+Condition–behaviour pairs for the journey-resolution call look something like this:
 
 - When the description names no country, the system asks for one before attempting to resolve a journey.
 - When two candidate journeys score within the ambiguity margin, the system presents both and does not choose.
@@ -66,7 +66,7 @@ Condition–behaviour pairs for the journey-resolution call look like this:
 
 Each names a trigger you can construct and a response you can assert. Each is one test. None of them require you to describe the state of a conversation.
 
-Notice where those criteria came from: three of the five are direct restatements of step three, "what happens when the data is missing or ambiguous". The test plan is not a separate creative act. It is the second column of the decomposition table.
+Notice that three of the five are direct restatements of step three, "what happens when the data is missing or ambiguous". The test plan is not a separate creative act. It is the second column of the decomposition table.
 
 ## Estimation falls out of the same table
 
@@ -74,7 +74,7 @@ Because the QA work was decomposed into tasks against those criteria rather than
 
 That number then did real work: it set the user-acceptance window directly, in a conversation with the programme owners, before development started. A QA estimate derived as "twenty percent of dev" cannot do that, because it is not attached to anything you can point at when someone asks why.
 
-One structural detail that matters more than it should: the QA work was its own first-class story, not a task hanging under a functional one. Where testing sits in the hierarchy decides whether it can be quietly dropped when the sprint tightens, or whether dropping it requires a conversation. It is the same work either way. Only the visibility differs.
+Where the QA work sits matters too: it was its own story, not a task under a functional one. Where testing sits in the hierarchy decides whether it can be quietly dropped when the sprint tightens, or whether dropping it requires a conversation. It is the same work either way. Only the visibility differs.
 
 ## The rule
 

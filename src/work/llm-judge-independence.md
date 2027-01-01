@@ -41,11 +41,9 @@ Smart Snippets was the first feature on the platform to produce genuinely genera
 
 Two problems surfaced within weeks, and both were design failures rather than tuning issues.
 
-The scores were uninterpretable. A 6 out of 10 had no calibrated reference. I picked 6.0 because it was the middle, and after several sprints I still could not tell a developer whether 6.4 versus 5.8 was signal or noise. A number nobody can act on is not a measurement.
+The scores were uninterpretable. A 6 out of 10 had no calibrated reference. I picked 6.0 because it was the middle, and after several sprints I still could not tell a developer whether 6.4 versus 5.8 was signal or noise.
 
 The second problem was worse. Judging generated text with the same model family that generated it produces systematic circularity bias: the judge shares the generator's language preferences and its failure modes, so it reliably finds the generator's own output reasonable. Obvious degradations still surfaced. The subtle drops (the ones the judge existed to catch) stayed invisible, because the judge would have made the same mistake for the same reason.
-
-It isn't an independent check. It shares the generator's blind spots instead of catching them.
 
 ## Constraints
 
@@ -73,35 +71,35 @@ I redesigned the judge around four constraints rather than patching it.
 
 **Binary verdicts.** Each dimension became PASS or FAIL against explicit written criteria. A verdict forces the criteria onto paper; a score lets them stay in the judge's head, which is exactly where they cannot be argued with. A binary judge that is wrong can be shown to be wrong on a specific example. A 6.4 cannot.
 
-**A calibration set.** {% metric "judge_calibration_set" %}. An evaluator without a reference is not measuring, it is asserting.
+**A calibration set.** {% metric "judge_calibration_set" %}.
 
-**Temperature 0.** Found during calibration, when the same input produced different verdicts across runs. A non-deterministic test is a coin flip with extra steps.
+**Temperature 0.** Found during calibration, when the same input produced different verdicts across runs. It reduces that variation but does not remove it.
 
 ## Implementation
 
 The core of the redesign is the calibration loop, because that is what makes the criteria falsifiable.
 
-The health content team annotated {% metric "judge_calibration_set" %}: deliberately drawn from the clear ends of the distribution rather than the ambiguous middle. The first calibration pass is not there to resolve hard cases. It is there to confirm the judge and the humans agree about easy ones. If they disagree on an obviously good answer, the criterion is broken, and no amount of hard-case tuning fixes that.
+Calibration used {% metric "judge_calibration_set" %}. The examples were deliberately drawn from the clear ends of the distribution rather than the ambiguous middle. The first calibration pass is not there to resolve hard cases. It is there to confirm the judge and the humans agree about easy ones. If they disagree on an obviously good answer, the criterion is broken, and no amount of hard-case tuning fixes that.
 
 The loop runs the judge over the annotated set, compares verdict by verdict, and applies one rule: {% metric "judge_rewrite_rule" %}. The direction of that rule matters more than the number. Disagreement above the line is treated as evidence that the criterion is underspecified: not that the annotators were careless, and not that the model needs better prompting. Every rewrite is a rewrite of the written criterion, and the criterion is what ships.
 
-That rule earned itself a year later. Adding DeepEval G-Eval in Q4 2025 brought three custom criteria (Clinical Safety, Tone Appropriateness, Completeness) calibrated against {% metric "geval_calibration_set" %}, so the second half measured criteria that had not been tuned against it. Clinical Safety and Completeness cleared the bar. Tone Appropriateness did not.
+That rule paid off a year later. Adding DeepEval G-Eval in Q4 2025 brought three custom criteria (Clinical Safety, Tone Appropriateness, Completeness). The independently annotated examples tested criteria that had not been tuned against them: {% metric "geval_calibration_set" %}. Clinical Safety and Completeness cleared the bar. Tone Appropriateness did not.
 
 Reading the per-annotator disagreements showed why. The criterion was one sentence: *uses an appropriate and empathetic tone*. Three annotators (a doctor, a nurse-midwife, and a non-clinical content writer acting as a low-literacy proxy reader) were each scoring a different thing under one label. One scored emotional warmth, one scored language simplicity, one scored whether the answer lectured. They were not disagreeing about the answers. They were answering different questions.
 
-The fix was to split the criterion into the three things it had been collapsing: conversational register for a low-literacy reader, jargon avoidance without a plain-language gloss, and warmth that does not tip into dismissiveness. Same judge, same model, same examples, same temperature. Agreement moved {% metric "judge_agreement_geval" %}.
+The fix was to split the criterion into the three things it had been collapsing: conversational register for a low-literacy reader, jargon avoidance without a plain-language gloss, and warmth that does not tip into dismissiveness. Same judge, same model, same examples, same temperature. The result: {% metric "judge_agreement_geval" %}.
 
 That generalises. When judge and human disagree, the first hypothesis should be that the criterion is ambiguous, not that the judge is weak. An underspecified criterion produces inter-annotator disagreement too, and measuring only judge-versus-human hides it. Which is why the annotation protocol resolves disagreement explicitly (majority vote on binary items, discussion to consensus on rubric items) rather than averaging it away.
 
-By October 2026 two mechanics held across the newer judges. **Model-family separation as a standing rule:** three distinct families sat in the evaluation path (the generator, the RAGAS judge, the G-Eval judge), so a failure mode one judge shares a blind spot with is likely visible to another. **Verdict comparability:** the production monitoring judge and the golden-dataset judge stay pinned to identical model versions, because otherwise a shift in the production FAIL rate is ambiguous between "quality changed" and "the judge changed".
+By October 2026 two mechanics held across the newer judges. **Model-family separation as a standing rule:** three distinct families sat in the evaluation path (the generator, the RAGAS judge, the G-Eval judge), so a failure mode one judge shares a blind spot with is likely visible to another. **Verdict comparability:** the production monitoring judge and the golden-dataset judge stayed pinned to identical model versions, because otherwise a shift in the production FAIL rate is ambiguous between "quality changed" and "the judge changed".
 
-The judge configuration itself is small: a model, a temperature, a criteria file, and a runner that routes each case by its declared domain type. The engineering is not the interesting part. The interesting part is that every choice inside it is written somewhere a clinician can disagree with it.
+The judge configuration itself is small: a model, a temperature, a criteria file, and a runner that routes each case by its declared domain type. Every choice inside it is written down where a clinician can disagree with it.
 
 ## Results
 
-- Agreement on Tone Appropriateness moved {% metric "judge_agreement_geval" %} after the criterion was decomposed: the same judge, re-specified.
-- The redesigned Smart Snippets judge cleared the calibration rule against {% metric "judge_calibration_set" %} before it gated anything.
-- Judge independence, binary verdicts, a calibration set and deterministic temperature became the standard the RAGAS configuration, the DeepEval criteria and the production monitoring judge were each being moved to.
+- Tone Appropriateness, after the criterion was split, with the same judge: {% metric "judge_agreement_geval" %}.
+- Before it gated anything, the redesigned Smart Snippets judge cleared the calibration rule against {% metric "judge_calibration_set" %}.
+- Judge independence, binary verdicts, a calibration set and temperature 0 became the standard the RAGAS configuration, the DeepEval criteria and the production monitoring judge were each being moved to.
 
 I have no measurement of the original judge's error rate, and I will not invent one. The finding was that its scores were uninterpretable by design, not inaccurate by some quantity I could report.
 
@@ -109,8 +107,8 @@ I have no measurement of the original judge's error rate, and I will not invent 
 
 - **Measure inter-annotator agreement before judge-annotator agreement.** The Tone Appropriateness problem was visible in the human annotations a cycle before I read it there, and starting with agreement between people would have saved a round of judge tuning that could not have worked.
 - **Never ship a numeric score to CI before writing down what a passing answer looks like.** The 1–10 scale let me defer that question. Binary verdicts forced it, which is the real reason they work. The model change is secondary.
-- **Still open: no re-calibration trigger for a forced judge-model upgrade.** Pinning the model and fixing temperature removes run-to-run non-determinism, not drift from a version I did not control being deprecated underneath me. The fix is to gate any judge-model bump on re-running the calibration set. The set exists and the runner exists; the missing piece was the trigger.
-- **Still open: the binary migration is half done on the RAG metrics.** Context Precision and Context Recall are still float-scored trend signals, because the June 2026 release changed the retrieval architecture and moved their baseline. Setting thresholds then would have repeated the 6.0 mistake with better vocabulary.
+- **Still open: no re-calibration trigger for a forced judge-model upgrade.** Pinning the model and setting temperature to 0 reduces run-to-run variation. It does nothing about a version I did not control being deprecated underneath me. The fix is to gate any judge-model bump on re-running the calibration set. The set exists and the runner exists; the missing piece was the trigger.
+- **Still open: the binary migration is half done on the RAG metrics.** Context Precision and Context Recall were still float-scored trend signals, because the June 2026 release changed the retrieval architecture and moved their baseline. Setting thresholds then would have repeated the 6.0 mistake with better vocabulary.
 
 ## Credit
 

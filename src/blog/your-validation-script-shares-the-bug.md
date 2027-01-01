@@ -4,7 +4,7 @@ title: Your validation script probably shares the bug
 shortTitle: Your checker shares the bug
 description: When a checker imports the same module, model or config resolution as the code it checks, an entire class of defect becomes invisible to it by construction.
 date: 2026-02-11
-dateModified: 2026-08-12
+dateModified: 2027-01-01
 metrics: []
 tags: [testing, evaluation, independence, mocking]
 technical: true
@@ -23,15 +23,11 @@ A check is worth only the independence between it and the thing it checks. Share
 
 ## The clearest case: a model judging its own family
 
-The first LLM-as-a-judge I built used the same model family as the generator it was grading. It looked reasonable. Its verdicts were fluent and its reasoning read well.
-
-It isn't an independent check. It's closer to a mirror.
-
-The judge shared the generator's language preferences and the generator's failure modes, so it consistently found the generator's output reasonable. Obvious failures still surfaced, because a truncated answer is a truncated answer to anybody. The subtle quality drops, the ones the judge existed to catch, stayed invisible, because the judge would have made the same mistake for the same reason.
+The first LLM judge I built used the same model family as the generator it graded, so it shared the generator's blind spots.
 
 The repair is [its own case study](/work/llm-judge-independence/): four constraints, a calibration protocol, and the agreement figures that came out of it. What matters here is the shape of the mistake rather than the fix, because the shape turns up in places with no model in them at all.
 
-The structural version of that fix by October 2026 ran across the whole evaluation stack: the retrieval-metrics judge, the criteria judge, and the generator sit on three distinct model families. Not because any one of them is best, but because a regression one of them is blind to is unlikely to be invisible to all three.
+After the generator changed in mid-2026, the structural version of that fix ran across the whole evaluation stack. The retrieval-metrics judge, the criteria judge and the generator sat on three distinct model families, so no single blind spot covered the whole path. Before that, the retrieval-metrics judge and the generator were the same model, which is exactly the shape this post is about.
 
 ## The same argument without an LLM anywhere in it
 
@@ -47,17 +43,17 @@ Config resolution deserves its own mention because it is the sneakiest of the fo
 
 ## A worked example: a dependency bump moved the boundary
 
-The semantic cache regression suite holds a set of known-equivalent phrase pairs, chosen by hand, asserted to hit the cache. They had been asserted for months and had never been interesting.
+The semantic cache regression suite held a set of known-equivalent phrase pairs, chosen by hand, asserted to hit the cache. They had been asserted for months and had never been interesting.
 
 Then an embedding library was upgraded: a minor version, a routine container rebuild, no application code touched. The newer model tokenised a medical abbreviation into different subwords. That shifted the embeddings enough to push several of those known-equivalent pairs from just above the similarity threshold to just below. The suite went red on a dependency bump.
 
 The fix was straightforward once seen: regenerate the vector index with the new model before deploying, rather than after. Without the suite, the rollout would have silently cut the cache hit rate and raised model call volume and latency for one market, and the first person to notice would have been reading a cost report weeks later.
 
-What made that catch possible is worth being precise about. The independence there is not a model or a module. **It is that the expected value was written down by a human at a point in time and never recomputed from the system under test.** Had the suite computed expected similarity with the same embedding model at run time (the natural, tidy, don't-repeat-yourself thing to do), every pair would still have "matched" after the upgrade, because both sides of the comparison would have moved together. The suite would have been green and the cache would have been degraded.
+The independence there is not a model or a module. **It is that the expected value was written down by a human at a point in time and never recomputed from the system under test.** Had the suite computed expected similarity with the same embedding model at run time (the natural, tidy, don't-repeat-yourself thing to do), every pair would still have "matched" after the upgrade, because both sides of the comparison would have moved together. The suite would have been green and the cache would have been degraded.
 
 ## Where I chose duplication on purpose
 
-The cache validation harness reimplements production's input normalisation rather than importing it. That is duplication, and duplication has a real cost: the two can drift, and when they drift the harness reports a failure that is its own fault.
+The cache validation harness reimplemented production's input normalisation rather than importing it. That is duplication, and duplication has a real cost: the two can drift, and when they drift the harness reports a failure that is its own fault.
 
 I took that trade knowingly, because a false failure is loud and a shared bug is silent, and I would rather spend an hour a quarter on a false alarm than ship a normalisation bug that my checker agreed with. **In a checker specifically, loud duplication is safer than silent reuse.** That rule does not generalise to application code, which is exactly why it needs stating out loud: otherwise a reviewer applies the usual instinct and refactors the independence away in the name of tidiness.
 
@@ -72,13 +68,13 @@ Go through your own suite and ask, per check:
 
 Then ask the sharp version of all four: **what would this check do if the shared dependency were wrong?**
 
-Answer honestly for each one. Some answers will be "pass, silently". Those are the checks to redesign. Or to keep knowingly, paired with a second check somewhere that shares nothing with the first.
+Answer for each one. Some answers will be "pass, silently". Those are the checks to redesign. Or to keep knowingly, paired with a second check somewhere that shares nothing with the first.
 
 ## What independence costs
 
 It is not free and I am not pretending otherwise. An independent judge is a second model to pay for, calibrate and keep calibrated. Hand-recorded expectations go stale and need someone to own them. Duplicated logic drifts and produces false alarms. Contract tests are more work than recorded fixtures.
 
-The goal is not to make every check independent. It is to know which of your checks are mirrors, and to stop counting them twice when you reason about coverage. A suite of two hundred tests where sixty share the defect surface of the code they test has the coverage of a hundred and forty. That is a survivable number. Believing it is two hundred is not.
+The goal is not to make every check independent. It is to know which of your checks are mirrors, and to stop counting them twice when you reason about coverage. A suite of two hundred tests where sixty share the defect surface of the code they test has, against the defects those sixty share, the coverage of a hundred and forty. That is a survivable number. Believing it is two hundred is not.
 
 ## The rule
 

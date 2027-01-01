@@ -3,8 +3,8 @@ layout: layouts/page.njk
 permalink: /skills/
 title: Capabilities
 shortTitle: Capabilities
-description: A capability matrix with three honest levels rather than percentage bars, where every Core claim links to the case study that proves it.
-lede: Three levels, defined. Every Core claim links to the work that proves it. No percentages, because a "90% Playwright" bar encodes nothing you can check.
+description: A capability matrix with three defined levels rather than percentage bars, with links to evidence where a public page exists.
+lede: Three levels, defined. Entries link to evidence where a public page exists. No percentages, because a "90% Playwright" bar encodes nothing you can check.
 outline: true
 sections: true
 ---
@@ -36,7 +36,7 @@ sections: true
                 {% for skill in matching %}
                 <li class="capability__item">
                     <span class="capability__name">{{ skill.name }}</span>
-                    {% if skill.note %}<span class="capability__note">{{ skill.note }}</span>{% endif %}
+                    {% if skill.note %}<span class="capability__note">{{ skill.note | figures | safe }}</span>{% endif %}
                     {% if skill.evidence %}<a class="capability__evidence" href="{{ skill.evidence | url }}">Evidence</a>{% endif %}
                 </li>
                 {% endfor %}

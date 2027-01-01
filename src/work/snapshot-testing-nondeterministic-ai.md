@@ -34,17 +34,17 @@ related:
 
 ## TL;DR
 
-- Every classification prompt version bump meant running a canonical utterance set by hand and reading the labels: {% metric "prompt_review_time" %}, per version, with reviewer fatigue concentrated on exactly the edge cases that mattered.
-- A snapshot suite needs a deterministic target, and the model was not deterministic. {% metric "snapshot_majority_vote" %} produced one.
+- Every classification prompt version bump meant running a canonical utterance set by hand and reading the labels, with reviewer fatigue concentrated on exactly the edge cases that mattered. What the suite changed, per version: {% metric "prompt_review_time" %}.
+- A snapshot suite needs a deterministic target, and the model was not deterministic. A quorum produced one: {% metric "snapshot_majority_vote" %}.
 - The same infrastructure then covered journey configuration graphs and outbound message templates, because the hard part was never the classification. It was the diff.
 
 ## The problem
 
 The chatbots route utterances to intents using versioned classification prompts. Through 2024 one went through a full rebuild of its type scheme and several increments after that, each adding labels.
 
-Every version bump required running a canonical utterance set across three languages and reading the output labels by hand. {% metric "prompt_review_time" %}, and the review degraded exactly where it needed to be sharpest. A reviewer who has read a hundred correct labels does not read the hundred-and-first carefully. Two silent label regressions reached production before anyone caught them: an acknowledgement label bleeding into a side-effect label for Indonesian utterances, and a Hindi emergency intent falling through to a generic label after a restructure.
+Every version bump required running a canonical utterance set across three languages and reading the output labels by hand. It took hours, and the review degraded exactly where it needed to be sharpest. A reviewer who has read a hundred correct labels does not read the hundred-and-first carefully. Two silent label regressions reached production before anyone caught them: an acknowledgement label bleeding into a side-effect label for Indonesian utterances, and a Hindi emergency intent falling through to a generic label after a restructure.
 
-The failure mode is the interesting part. Neither regression broke anything. The classifier returned a valid label from the valid label set with reasonable confidence. It was just the wrong one, for a class of utterance nobody re-checked, in a language the reviewer did not read first.
+Neither regression broke anything. The classifier returned a valid label from the valid label set with reasonable confidence. It was just the wrong one, for a class of utterance nobody re-checked, in a language the reviewer did not read first.
 
 ## Constraints
 
@@ -75,7 +75,7 @@ What made the tool survive contact with reviewers was a second decision: **a dif
 
 **The canonical set.** {% metric "snapshot_canonical_set" %}, stratified across intent labels, languages and edge cases, covering the three HPV classification prompts. Stratified rather than sampled: the point is not to mirror traffic distribution but to guarantee every label and every known-awkward case runs every time. The rare labels are the ones that regress silently, because they are also rare in real traffic.
 
-**Making the target deterministic.** {% metric "snapshot_majority_vote" %}. Temperature 0 gets most of the way and does not finish the job: the same input still flips occasionally, particularly near a label boundary. The quorum absorbs that, and has a second, unplanned use: an utterance that fails to reach quorum is itself a finding, because the prompt has no stable opinion about that input. The cost is worth naming: every run is three model calls per utterance. That is the price of a baseline you can trust, and it is paid by a machine rather than a reviewer.
+**Making the target deterministic.** The rule is a quorum: {% metric "snapshot_majority_vote" %}. Temperature 0 gets most of the way and does not finish the job: the same input still flips occasionally, particularly near a label boundary. The quorum absorbs that, and has a second, unplanned use: an utterance that fails to reach quorum is itself a finding, because the prompt has no stable opinion about that input. The cost: every run is three model calls per utterance. That is the price of a baseline you can trust, and it is paid by a machine rather than a reviewer.
 
 **Bit-field-aware diffing.** The classifier's output carries a pipe-separated field alongside the label: six positions, each a distinct signal. A standard JSON diff treats that string as atomic, so when a restructure shifts positions, every field reads as changed even where the net classification is unchanged.
 
@@ -89,23 +89,23 @@ The taxonomy is what stops the tool from being switched off. A prompt version th
 
 **Extension one: journey configuration graphs.** The journeys are JSON graphs edited by designers and engineers simultaneously; the largest is 32 nodes across nine phases with two entry paths, and reviewing one by hand took the better part of an hour. Two mis-wiring bugs had already reached user-acceptance testing rather than review.
 
-Same machinery, pointed at structure instead of model output. The snapshot captures node count per phase, edge adjacency per node, the phase label set, entry-path definitions, button payload mappings and re-engagement hook points. It deliberately excludes message copy, which changes constantly and legitimately. Severity mirrors the prompt suite: a removed node, broken edge or changed entry path blocks merge; a renamed phase or altered payload reports. {% metric "journey_config_review_time" %}.
+Same machinery, pointed at structure instead of model output. The snapshot captures node count per phase, edge adjacency per node, the phase label set, entry-path definitions, button payload mappings and re-engagement hook points. It deliberately excludes message copy, which changes constantly and legitimately. Severity mirrors the prompt suite: a removed node, broken edge or changed entry path blocks merge; a renamed phase or altered payload reports. Review of one graph: {% metric "journey_config_review_time" %}.
 
-One detail earned its keep above the rest: button payload strings are cross-referenced against the committed classification label baselines from the prompt suite, so a label renamed in a prompt that orphans a routing edge in a journey config is caught at diff time: across two artefacts no single reviewer would have opened together.
+One detail mattered more than the rest: button payload strings are cross-referenced against the committed classification label baselines from the prompt suite, so a label renamed in a prompt that orphans a routing edge in a journey config is caught at diff time, across two artefacts no single reviewer would have opened together.
 
 **Extension two: outbound message templates.** The programs send approved templates for reminders and follow-ups, with positional placeholders substituted in application code. Two encoding bugs had already reached production (a Devanagari character double-encoded on some clients, and a placeholder shifted by a copy-edit so a raw placeholder string reached users), each requiring an emergency re-submission with an approval turnaround measured in days.
 
-The suite renders every active template against canonical substitution fixtures per language and snapshots the output, checking that placeholder count matches substitution arity, that no raw placeholder survives, that encoding round-trips through Unicode NFC, that the rendered string stays inside the body length limit, and that button payloads match the classification label set. Thai needed a segmentation step first, since it has no word-boundary spaces. Baselines come from the approved-template API response rather than the design-side draft, because the approval process normalises whitespace and a draft-sourced baseline produces a false diff on every submission. Coverage went {% metric "template_validation_coverage" %}.
+The suite renders every active template against canonical substitution fixtures per language and snapshots the output, checking that placeholder count matches substitution arity, that no raw placeholder survives, that encoding round-trips through Unicode NFC, that the rendered string stays inside the body length limit, and that button payloads match the classification label set. Thai needed a segmentation step first, since it has no word-boundary spaces. Baselines come from the approved-template API response rather than the design-side draft, because the approval process normalises whitespace and a draft-sourced baseline produces a false diff on every submission. Coverage: {% metric "template_validation_coverage" %}.
 
 ## Results
 
-- {% metric "prompt_review_time" %} per prompt version, with human attention redirected to flagged diffs.
-- {% metric "snapshot_regressions_caught" %} in the suite's first three months.
-- {% metric "prompt_hotfixes" %}.
-- {% metric "journey_config_review_time" %}, and journey-breaking config bugs stopped reaching user-acceptance testing.
+- Review per prompt version: {% metric "prompt_review_time" %}. Human attention moved to the flagged diffs.
+- In the suite's first three months: {% metric "snapshot_regressions_caught" %}.
+- In production: {% metric "prompt_hotfixes" %}.
+- Journey-breaking config bugs stopped reaching user-acceptance testing. Review of one graph: {% metric "journey_config_review_time" %}.
 - {% metric "template_validation_coverage" %}, with three latent bugs found the moment the baselines were first committed: a missing null-value fallback, an over-length rendered string, and a mismatched button payload.
 
-That last line repeats across all three extensions: writing down what the current behaviour *is* found bugs before the tool ran a single comparison. Establishing a baseline is itself a test.
+The same happened in all three suites: writing down what the current behaviour *is* found bugs before the tool ran a single comparison. Establishing a baseline is itself a test.
 
 ## What I'd do differently
 

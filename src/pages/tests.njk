@@ -3,8 +3,8 @@ layout: layouts/page.njk
 permalink: /tests/
 title: The suite that gates this site
 shortTitle: Tests
-description: The last recorded run of this site's own Playwright suite, its trend across recent runs, and the budgets every commit is gated against.
-lede: This site is gated by its own tests. Here is the run that let the version you are reading ship, what each suite checks, and what the whole thing costs.
+description: The last recorded run of this site's own Playwright suite, its trend across recent runs, and the budgets every pull request is held to.
+lede: This site is gated by its own tests. Here is the last accepted run, what each suite checks, and what the whole thing costs.
 eyebrow: Evidence
 outline: true
 sections: true
@@ -144,7 +144,7 @@ sections: true
 
 <p>
     Where the time actually goes. Screenshot comparison and axe both drive a real
-    browser over a whole page, so they dominate — which is the argument for
+    browser over a whole page, so they dominate. That is the argument for
     keeping the visual suite pointed at one styleguide page and a handful of
     sample routes instead of every route on the site.
 </p>
@@ -181,8 +181,8 @@ sections: true
 <p>
     Routes are discovered from the build output rather than listed in a spec, so
     a page added next month is covered by every suite without anyone remembering
-    to add it. These counts come from that discovery, not from a tally kept by
-    hand.
+    to add it. These counts come from that discovery in the recorded run, not
+    from a tally kept by hand.
 </p>
 
 <dl class="run-summary">
@@ -222,7 +222,7 @@ sections: true
 
 <p>
     This page renders a record written by the test suite on a CI runner. None has
-    been accepted yet, so there is nothing to show — and showing a number anyway,
+    been accepted yet, so there is nothing to show. Showing a number anyway,
     from a run on a laptop, is the specific failure this page is built to avoid.
 </p>
 
@@ -246,7 +246,7 @@ sections: true
 
 <p>
     A quality-focused Lighthouse CI run holds every pull request to fixed
-    budgets, not targets. Exceed one and the build fails. That is the same
+    budgets, not targets. Exceed one and the pull request check fails. That is the same
     discipline described in the case studies, applied to this site's own
     delivery.
 </p>
@@ -258,17 +258,18 @@ sections: true
 </ul>
 
 <p>
-    Per the Web Almanac's 2025 crawl, most of the web fails the contrast and
-    focus-visibility checks this site's accessibility budget requires on every
+    The <a href="https://almanac.httparchive.org/en/2025/accessibility" rel="noopener">Web Almanac's 2025 accessibility chapter</a>
+    reports that most sites fail minimum contrast and that many remove the default
+    focus outline. This site's suite checks contrast and visible focus on every
     route, in both themes, at both a desktop and a mobile viewport.
 </p>
 
 <p>
-    The budgets and the suite block at different points, on purpose. HTML
+    The budgets and the suite run at different points, on purpose. HTML
     validation and the Playwright suite run on both the pull request and the
     deploy, because two changes that each pass alone can produce a duplicate
     title or a dead link once merged, and nothing re-checks that unless the
-    deploy does. Lighthouse blocks pull requests only. A performance regression
+    deploy does. Lighthouse runs on pull requests only. A performance regression
     is worth arguing about before it merges, but on the deploy path it would let
     a shared runner having a slow minute stop a one-line copy fix from reaching
     production.
@@ -287,7 +288,7 @@ sections: true
         to zero, so a test either passes or fails and there is no retry data to
         derive a flake rate from. I could publish one by turning retries on and
         counting second attempts, and until I do, this page does not get to imply a
-        number it cannot produce. Zero retries is also the honest setting for a suite
+        number it cannot produce. Zero retries is also the right setting for a suite
         this size: a retry that turns red green is a bug that ships.
     </p>
 
@@ -300,17 +301,17 @@ sections: true
     <p>
         <strong>Per-test history.</strong> The trend is run-level: totals, failures
         and duration. Tracking every test's result over time would need a store that
-        outlives a commit, and the honest version of that is a database rather than a
+        outlives a commit, and doing that properly means a database rather than a
         file in a repository. Until there is a reason to run one, the trend says what
         a file can say.
     </p>
 
     <p>
-        <strong>A live result.</strong> The counts above are the previous run, not one
-        that started when you opened this page. This site is static files on GitHub
+        <strong>A live result.</strong> The counts above are from the last accepted run,
+        not one that started when you opened this page. This site is static files on GitHub
         Pages: there is no server here to run a suite on request. The page could fetch
         the current status from an API instead, and that would cost this site the one
-        claim it is most careful about — every request on a published page resolving
+        claim it is most careful about: every request on a published page resolves
         to its own origin. A link to the run is worth more than a badge, and costs
         nothing.
     </p>

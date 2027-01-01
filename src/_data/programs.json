@@ -62,7 +62,7 @@
       "area": "HPV vaccination",
       "architecture": "snippets",
       "languages": ["English", "Thai"],
-      "note": "Thai has no word boundaries, which breaks tokenisation assumptions that hold silently in every other language on the platform."
+      "note": "Thai doesn't put spaces between words, which breaks tokenisation assumptions that hold silently in every other language on the platform."
     },
     {
       "id": "kenya-fp",

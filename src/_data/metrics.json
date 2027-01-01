@@ -36,7 +36,7 @@
       "value": 351,
       "display": "351",
       "unit": "curated golden-dataset cases",
-      "label": "Golden-dataset cases gating every India Maternal Health release",
+      "label": "Golden-dataset cases that gated every India Maternal Health release",
       "confidence": "exact",
       "basis": "303 clinical (130 English + 98 Hindi + 75 Assamese) + 48 adversarial/safety. Counted from the versioned golden-dataset JSON in git.",
       "asOf": "2026-08-01",
@@ -77,11 +77,11 @@
 
     "prompt_review_time": {
       "value": { "from": 12600, "to": 90 },
-      "display": "3–4 hours → under 90 seconds",
-      "unit": "reviewer time per prompt version bump",
+      "display": "3–4 hours of manual review → under 90 seconds of automated run",
+      "unit": "per prompt version bump; flagged diffs still reviewed by hand",
       "label": "Prompt-regression review per version",
-      "confidence": "exact",
-      "basis": "PR review timestamps before and after the snapshot suite landed.",
+      "confidence": "approximate",
+      "basis": "Manual review time from PR review timestamps before the suite. The after figure is the automated canonical run's duration; reviewer time on flagged diffs was not measured.",
       "asOf": "2025-03-01",
       "attribution": "self",
       "provenSlug": "snapshot-testing-nondeterministic-ai",
@@ -123,7 +123,7 @@
       "display": "6 countries · 6+ AI product lines · 1 QA engineer",
       "label": "What the evaluation systems covered",
       "confidence": "exact",
-      "basis": "India, Indonesia, Thailand, Kenya, Nigeria, Uganda. QA consolidated to a single engineer in October 2025.",
+      "basis": "India, Indonesia, Thailand, Kenya, Nigeria, Uganda. I was the only QA engineer on the platform from October 2025.",
       "asOf": "2026-08-01",
       "attribution": "self",
       "source": "vault://projects.md, vault://career.md",
@@ -158,7 +158,7 @@
 
     "monthly_users": {
       "value": 50000,
-      "display": "50,000+ monthly users",
+      "display": "50,000 monthly users",
       "confidence": "approximate",
       "basis": "Platform-reported monthly active users.",
       "asOf": "2026-01-01",
@@ -269,7 +269,7 @@
 
     "associate_defects_caught": {
       "value": 20,
-      "display": "20+ critical and high-severity defects caught pre-release",
+      "display": "20 critical and high-severity defects caught pre-release",
       "confidence": "approximate",
       "basis": "JIRA defect records, May 2022 to May 2023.",
       "asOf": "2023-05-31",
@@ -281,7 +281,7 @@
 
     "etl_anomalies_surfaced": {
       "value": 15,
-      "display": "15+ data anomalies surfaced pre-production",
+      "display": "15 data anomalies surfaced pre-production",
       "confidence": "approximate",
       "basis": "SQL validation test reports and defect records, May 2022 to May 2023, across six-plus data pipelines.",
       "asOf": "2023-05-31",
@@ -292,7 +292,7 @@
 
     "live_misconfiguration_users": {
       "value": 130,
-      "display": "130+ users",
+      "display": "130 users",
       "unit": "users in a health journey who received incorrect health recommendations",
       "confidence": "approximate",
       "basis": "Author's own recollection of the incident and its resolution; no formal defect-tracking record was cited in the source material.",
@@ -308,7 +308,7 @@
       "value": { "from": 28.3, "to": 3.2 },
       "display": "28.3s → 3.2s median end-to-end latency",
       "confidence": "exact",
-      "basis": "Release timing comparison across the 15 June 2026 release.",
+      "basis": "Release timing comparison across the 15 June 2026 release. The 28.3s baseline is a staging measurement (MET-055).",
       "asOf": "2026-06-15",
       "attribution": "team",
       "credit": "the pipeline engineering team",
@@ -343,7 +343,7 @@
       "asOf": "2026-03-01",
       "attribution": "team",
       "credit": "an engineer on the pipeline team",
-      "role": "I benchmarked and validated the improvement; I did not implement it",
+      "role": "benchmarking and validating the improvement, not implementing it",
       "source": "vault://metrics.md#MET-047",
       "publish": true,
       "scopeNote": "Mandatory context wherever RAG latency improvement is mentioned. Collapsing 20 sequential cross-encoder inference calls into one batched tensor pass accounts for the overwhelming majority of it. Omitting this credit would make the latency work read as mine."
@@ -527,8 +527,7 @@
       "confidence": "estimate",
       "basis": "My own framing over the pipeline's first month of operation, comparing anomaly-triggered oversampling layered on 5% uniform hash sampling against uniform sampling alone. Not an instrumented measurement.",
       "asOf": "2026-03-01",
-      "attribution": "co-designed",
-      "credit": "the platform engineering team",
+      "attribution": "self",
       "provenSlug": "production-evaluation-pipeline",
       "source": "vault://metrics.md#MET-027",
       "publish": true
@@ -539,7 +538,7 @@
       "display": "94%",
       "unit": "Clinical Safety PASS rate on the India Maternal Health production sample",
       "confidence": "exact",
-      "basis": "Production monitoring evaluation pipeline, after the danger-sign fix shipped.",
+      "basis": "PASS rate from the LLM judge's verdicts on the production sample, after the danger-sign fix shipped. Measured before the human annotation queue was deployed, so the judge was unaudited at the time. Sample size is not recorded.",
       "asOf": "2026-06-01",
       "attribution": "self",
       "provenSlug": "production-evaluation-pipeline",
@@ -1004,10 +1003,10 @@
 
     "journey_config_review_time": {
       "value": { "from": 3150, "to": 10 },
-      "display": "45–60 minutes → under 10 seconds",
+      "display": "45–60 minutes of manual review → under 10 seconds of automated diff",
       "unit": "to review one journey configuration graph",
-      "confidence": "exact",
-      "basis": "PR review timestamps before and after structural snapshot validation landed on journey JSON.",
+      "confidence": "approximate",
+      "basis": "Manual review time from PR review timestamps before structural snapshot validation landed on journey JSON. The after figure is the automated diff's duration; reviewer time on flagged changes was not measured.",
       "asOf": "2025-04-01",
       "attribution": "self",
       "provenSlug": "snapshot-testing-nondeterministic-ai",
@@ -1083,7 +1082,7 @@
     "robot_ceiling_erosion": {
       "value": { "smoke": { "from": 17, "to": 28 }, "regression": { "from": 39, "to": 65 } },
       "display": "28 minutes smoke and 65 minutes regression, up from 17 and 39 minutes",
-      "unit": "erosion of the pabot optimisation over roughly a year of suite growth",
+      "unit": "erosion of the pabot optimisation later in 2023 as the suite grew",
       "confidence": "approximate",
       "basis": "Jenkins build history across 2023. The optimisation did not fail; the framework re-authenticated a browser session per suite file regardless of worker count, so every new suite file bought back some of the time the tuning had saved.",
       "asOf": "2023-12-01",
@@ -1238,7 +1237,7 @@
 
     "botium_session_reach": {
       "value": 80,
-      "display": "80+ engineers",
+      "display": "80 engineers",
       "unit": "attendees at a company-wide chatbot-testing knowledge-sharing session",
       "confidence": "approximate",
       "basis": "First time the broader organisation had a structured overview of the chatbot testing tooling and methodology; produced adoption interest from another client team.",
@@ -1293,7 +1292,7 @@
       "display": "LCP ≤ 2000ms · FCP ≤ 1400ms · CLS ≤ 0.05 · TBT ≤ 150ms · ≤ 25 requests · 0 third-party",
       "unit": "Lighthouse CI performance budgets",
       "confidence": "exact",
-      "basis": "Enforced in lighthouserc.cjs. The build fails, not warns, if any budget is exceeded.",
+      "basis": "Asserted by lighthouserc.cjs in the pull-request check, which fails rather than warns if any budget is exceeded. Lighthouse does not run on the deploy.",
       "asOf": "2026-08-19",
       "attribution": "self",
       "source": "lighthouserc.cjs",
@@ -1305,7 +1304,7 @@
       "display": "Accessibility 1.00 · Best Practices 1.00 · SEO 1.00 · Performance ≥ 0.95",
       "unit": "Lighthouse CI category-score budgets",
       "confidence": "exact",
-      "basis": "Enforced in lighthouserc.cjs against every route in the sample set on every build.",
+      "basis": "Asserted by lighthouserc.cjs against every route in the sample set on every pull request.",
       "asOf": "2026-08-19",
       "attribution": "self",
       "source": "lighthouserc.cjs",

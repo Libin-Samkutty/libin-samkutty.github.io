@@ -4,7 +4,7 @@ title: Gate your two failure modes at two different thresholds
 shortTitle: Two failure modes, two thresholds
 description: A single accuracy target claims both of a classifier's failure modes cost the same. Here is how to price them separately and decide which one blocks a deploy.
 date: 2026-05-06
-dateModified: 2026-08-12
+dateModified: 2027-01-01
 metrics: [cache_eval_set, cache_thresholds, cache_precision_recall, cache_regression_catch, crisis_prompt_fp_testset]
 tags: [evaluation, thresholds, classifiers, caching]
 technical: true
@@ -37,13 +37,13 @@ A vector semantic cache sits in front of generation. A query comes in, gets embe
 
 So the harness that validates the cache is gated asymmetrically on purpose: {% metric "cache_thresholds" %}. That gap is not a compromise between two ideals. It is the two costs, written down.
 
-The evaluation set behind it is {% metric "cache_eval_set" %}, pulled from real production logs and labelled by hand. The measured baseline came in at {% metric "cache_precision_recall" %}.
+The evaluation set behind it was {% metric "cache_eval_set" %}, pulled from real production logs. The measured baseline came in at {% metric "cache_precision_recall" %}.
 
-Read those two numbers against their two thresholds and they say something specific and actionable: no wrong answers are being served, and cache hits are being left on the table. That is a tuning problem on the similarity threshold, not a safety problem. A single accuracy figure would have averaged the two into one number that looked broadly fine and told me nothing about which lever to reach for.
+Read those two numbers against their two thresholds and they say something specific and actionable: false hits are inside the tolerance we set for them, and cache hits are being left on the table. That is a tuning problem on the similarity threshold, not a safety problem. A single accuracy figure would have averaged the two into one number that looked broadly fine and told me nothing about which lever to reach for.
 
-The gate earned itself back the first time a classification-schema change went through. Precision dropped under the floor on a staging run, the harness exited non-zero, and the deploy stopped. After the fix, a re-run passed: {% metric "cache_regression_catch" %}.
+The gate proved itself the first time a classification-schema change went through. Precision dropped under the floor on a staging run, the harness exited non-zero, and the deploy was held. After the fix, a re-run passed: {% metric "cache_regression_catch" %}.
 
-Two honest notes. It ran manually via a Makefile target rather than in CI, because the staging cache sits inside a VPC our hosted runners could not reach. A validation tool does not need CI integration to prove real value. It just needs to run before the moment that matters. And the recall shortfall is still open: closing it means loosening the similarity threshold, which moves precision in the wrong direction at the same time, so it is a real trade rather than a free win.
+Two notes. It ran manually via a Makefile target rather than in CI, because the staging cache sat inside a VPC our hosted runners could not reach. A validation tool does not need CI integration to prove real value. It just needs to run before the moment that matters. And the recall shortfall was still open when I left: closing it meant loosening the similarity threshold, which moves precision in the wrong direction at the same time, so it is a real trade rather than a free win.
 
 ## Writing the thresholds down
 
@@ -58,7 +58,7 @@ Step four is the one teams skip, and it is the one that makes the asymmetry real
 
 ```python
 GATES = {
-    # A false hit is served to a user as an answer. This one stops the deploy.
+    # A false hit is served to a user as an answer. This one holds the deploy.
     "precision": Gate(floor=PRECISION_FLOOR, blocking=True),
     # A miss falls through to live generation. This one reports and moves on.
     "recall":    Gate(floor=RECALL_FLOOR,    blocking=False),
@@ -69,7 +69,7 @@ Two lines of configuration carrying the entire risk model of the component. Anyo
 
 ## The same reasoning runs the other way too
 
-Asymmetry does not always favour precision. On the same platform, a crisis and adverse-event detection layer is deliberately tuned the opposite way. Missing a genuine case is a reportable compliance event with no second reader; a false positive lands in a human review queue and costs someone a minute. Recall is the gate there, and precision is the thing you are allowed to improve. It only counts once you have proven recall did not move.
+Asymmetry does not always favour precision. On the same platform, a crisis and adverse-event detection layer was deliberately tuned the opposite way. Missing a genuine case was a reportable compliance event with no second reader; a false positive landed in a human review queue and cost someone a minute. Recall was the gate there, and precision was the thing we were allowed to improve. It only counted once we had proven recall did not move.
 
 That constraint made the tuning work narrower and harder than it looked. Any prompt change had to demonstrate that true-positive detection was unchanged before its false-positive gains counted at all: {% metric "crisis_prompt_fp_testset" %}, with detection of genuine cases holding steady across both versions.
 

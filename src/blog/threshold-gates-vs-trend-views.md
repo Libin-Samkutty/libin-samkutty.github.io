@@ -4,7 +4,7 @@ title: A threshold answers tonight, a trend answers next month
 shortTitle: Thresholds and trends
 description: A p95 crept toward its gate across six consecutive passing runs without ever failing one. Why a fixed threshold cannot catch that, and what to add beside it.
 date: 2025-11-01
-dateModified: 2026-08-12
+dateModified: 2027-01-01
 metrics: [nudge_api_latency_creep]
 tags: [performance, ci, observability, monitoring]
 technical: true
@@ -23,7 +23,7 @@ A threshold gate answers exactly one question: is tonight's run acceptable? It a
 
 The performance job I built ran nightly. A Python script compared each run's percentiles against a properties file and failed the build on breach. Simple, and it worked. It had already closed out an endpoint fix with an objective before-and-after rather than a developer's impression from a local `curl`.
 
-Then a campaign-trigger endpoint's p95 went {% metric "nudge_api_latency_creep" %}.
+Then a campaign-trigger endpoint's latency went {% metric "nudge_api_latency_creep" %}.
 
 Six consecutive builds. Six passes. Six perfectly correct green ticks. Nothing in any single report gave a reader anything to look at, because in each run, individually, there was nothing wrong.
 
@@ -42,10 +42,10 @@ The two artefacts answer different questions and you need both:
 | Question | Is this run acceptable? | Are we going somewhere bad? |
 | Input | One run | A sequence of runs |
 | Catches | Sudden jumps, broken deploys | Slow drift, gradual erosion |
-| Acts | Automatically, blocks the merge | Only when a person looks |
+| Acts | Automatically, fails the nightly build | Only when a person looks |
 | Fails by | Passing everything under the line | Nobody opening the dashboard |
 
-The last row is why the gate stays. A trend view has no teeth. It depends on a human looking on a day when they have time. The gate is what stops a fourfold regression at two in the morning.
+The last row is why the gate stays. A trend view has no teeth. It depends on a human looking on a day when they have time. The gate is what flags a fourfold regression by the next morning.
 
 ## What to add alongside the gate
 
@@ -65,6 +65,8 @@ def creeping(history, window=6, tolerance=1.10):
 
 That is deliberately dumber than proper change-point detection. A rule an engineer can hold in their head gets acted on; a statistically superior rule nobody trusts gets muted within a month. Start dumb, and only get clever once someone is reading the output.
 
+This catches a rise of more than the tolerance between two windows. A drift of one percent a run needs a longer baseline, such as a fixed reference from last month.
+
 **Separate infrastructure noise from signal, or the trend is unreadable.** Performance runs on shared CI agents are noisy, and noise defeats trend analysis faster than it defeats a gate. Two things helped: moving the job to a dedicated quiet window, and putting a fixed-cost calibration call at the head of every run. If the calibration number moved, every other number in that run moved for reasons unrelated to the code, and the run can be marked untrustworthy instead of quietly poisoning the baseline.
 
 **Keep the gate.** Trend views do not block deploys, and should not. The two together give you one automated defence against cliffs and one human-read defence against slopes.
@@ -78,11 +80,11 @@ Once you have the shape, it is everywhere in a pipeline:
 - **Evaluation pass rate.** Every nightly above the gate; the margin above it shrinking each week.
 - **Bundle size, memory ceiling, cost per request, error budget burn.** Same structure, different units.
 
-There is one question to ask of any gate you own: **if this degraded by one percent a week, how many weeks before anyone noticed?** If the honest answer is "the week it breached", you have a gate and no trend, and you are relying on the degradation being fast enough to be dramatic.
+There is one question to ask of any gate you own: **if this degraded by one percent a week, how many weeks before anyone noticed?** If the answer is "the week it breached", you have a gate and no trend, and you are relying on the degradation being fast enough to be dramatic.
 
 ## The rule
 
-A threshold answers whether tonight is acceptable. Only a trend answers whether you are heading somewhere unacceptable. Store the measurement, not just the verdict. You cannot reconstruct a trend from a history of green ticks, and a threshold was never going to tell you one was forming.
+Keep the gate for cliffs. Add a trend for slopes, and store every measurement so you can draw one.
 
 ---
 
