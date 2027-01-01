@@ -1,4 +1,4 @@
-Regenerated: Page text changed in the facts update (PR 38)
-Commit:      32b852902a546c2e3191140a9dc39a82f959d09c
-Ref:         refs/heads/feature/platform-quality-redesign
-Run:         https://github.com/Libin-Samkutty/libin-samkutty.github.io/actions/runs/53110948649
+Regenerated: New design (PR 39)
+Commit:      043909adf0a2b7aeb92d032f21515db80d5cf893
+Ref:         refs/heads/feature/new-identity
+Run:         https://github.com/Libin-Samkutty/libin-samkutty.github.io/actions/runs/53126735103
